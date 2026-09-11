@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Exotimo</string>
+    <string name="exotimo">Exotimo</string>
+    <string name="accueil">Accueil</string>
+    <string name="catalogue">Catalogue</string>
+    <string name="panier">Panier</string>
+    <string name="mes_commandes">Mes commandes</string>
+    <string name="mes_points">Mes points</string>
+    <string name="profil">Profil</string>
+    <string name="param_tres">Paramètres</string>
+    <string name="d_connexion">Déconnexion</string>
+    <string name="ouvrir">Ouvrir</string>
+    <string name="fermer">Fermer</string>
 </resources>
