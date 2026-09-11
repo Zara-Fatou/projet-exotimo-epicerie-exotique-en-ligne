@@ -1,2 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <!-- Palette EXOTIMO -->
+    <color name="vert_foret">#123C32</color>
+    <color name="orange_mangue">#E88932</color>
+    <color name="vert_tropical">#3F6B45</color>
+    <color name="dore_chaleureux">#D4A84F</color>
+    <color name="creme_ivoire">#F7F1E5</color>
+    <color name="brun_cacao">#4A3025</color>
+
+    <!-- Utilitaires -->
+    <color name="blanc">#FFFFFFFF</color>
+    <color name="noir">#FF000000</color>
+</resources>
