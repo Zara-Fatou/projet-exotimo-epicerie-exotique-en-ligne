@@ -1,6 +1,8 @@
 package com.example.exotimo.modeles;
 
-public class Client {
+import androidx.annotation.NonNull;
+
+public class Utilisateur {
 
     private int id;
     private String nom;
@@ -11,10 +13,10 @@ public class Client {
     private int points;
 
 
-    public Client() {
+    public Utilisateur() {
     }
 
-    public Client(int id, String nom, String prenom, String password, String adresse, String telephone, int points) {
+    public Utilisateur(int id, String nom, String prenom, String password, String adresse, String telephone, int points) {
         this.id = id;
         this.nom = nom;
         this.email = prenom;
@@ -76,6 +78,7 @@ public class Client {
         this.points = points;
     }
 
+    @NonNull
     @Override
     public String toString() {
         return "Client{" +
