@@ -1,4 +1,4 @@
-package com.example.exotimo.frangments;
+package com.example.exotimo.fragments;
 
 import androidx.fragment.app.Fragment;
 

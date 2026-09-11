@@ -1,5 +1,5 @@
 package com.example.exotimo.modeles;
 
-public class commande {
+public class Commande {
 
 }

@@ -1,6 +1,6 @@
 package com.example.exotimo.modeles;
 
-public class produits {
+public class Produit {
 
     private int id;
     private String nom;

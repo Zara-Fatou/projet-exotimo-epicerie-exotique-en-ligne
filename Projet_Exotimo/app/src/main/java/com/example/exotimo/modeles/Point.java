@@ -1,4 +1,4 @@
 package com.example.exotimo.modeles;
 
-public class Points {
+public class Point {
 }
