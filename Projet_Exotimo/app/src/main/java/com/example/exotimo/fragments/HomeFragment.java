@@ -25,6 +25,7 @@ public class HomeFragment extends Fragment {
         return inflater.inflate(R.layout.fragment_home, container, false);
     }
 
+
     @SuppressLint("SetTextI18n")
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -33,7 +34,7 @@ public class HomeFragment extends Fragment {
         if (getActivity() != null){
             TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
             if (toolbarTitle != null){
-                toolbarTitle.setText("Restaurants à proximité");
+                toolbarTitle.setText("Exotimo");
             }
         }
     }
