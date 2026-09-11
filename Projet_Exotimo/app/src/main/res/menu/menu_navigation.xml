@@ -9,7 +9,5 @@
         <item android:id="@+id/nav_profil" android:title="@string/profil" />
         <item android:id="@+id/nav_parametres" android:title="@string/param_tres" />
         <item android:id="@+id/nav_deconnexion" android:title="@string/d_connexion" />
-        <item android:id="@+id/nav_drawer_ouvrir" android:title="@string/ouvrir"/>
-        <item android:id="@+id/nav_drawer_fermer" android:title="@string/fermer"/>
     </group>
 </menu>
