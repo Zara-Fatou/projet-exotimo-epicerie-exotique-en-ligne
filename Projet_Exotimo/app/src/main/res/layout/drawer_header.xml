@@ -39,7 +39,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="@string/epicerie_et_repas_exotique_livre_chez_vous"
+        android:text="@string/epicerie_exotique_en_ligne"
         android:textColor="@color/orange_mangue"
         android:textSize="12sp" />
 
