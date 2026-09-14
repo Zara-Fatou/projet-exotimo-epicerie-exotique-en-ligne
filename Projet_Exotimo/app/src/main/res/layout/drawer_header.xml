@@ -21,11 +21,11 @@
             android:layout_height="48dp"
             android:layout_marginEnd="12dp"
             android:contentDescription="@string/exotimo"
-            android:src="@mipmap/ic_launcher_round" />
+            android:src="@drawable/logo_exotimo" />
 
         <TextView
             android:id="@+id/nom_app_header"
-            android:layout_width="89dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/exotimo"
             android:textColor="@color/creme_ivoire"

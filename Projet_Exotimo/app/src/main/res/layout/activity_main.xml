@@ -33,7 +33,7 @@
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:layout_marginEnd="8dp"
-                    android:src="@mipmap/ic_launcher_round"
+                    android:src="@drawable/logo_exotimo"
                     android:contentDescription="@string/exotimo" />
 
                 <TextView

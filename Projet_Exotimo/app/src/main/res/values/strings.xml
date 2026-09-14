@@ -14,10 +14,13 @@
     <string name="fermer">Fermer</string>
     <string name="inscription">INSCRIPTION</string>
     <string name="connexion">CONNEXION</string>
-    <string name="picerie_exotique">Épicerie exotique</string>
-    <string name="picerie_et_repas_exotique_livr_e_chez_vous">L\' épicerie et le restaurants qui vous font voyager</string>
+    <string name="epicerie_exotique">Épicerie exotique</string>
+    <string name="epicerie_exotique_en_ligne">Épicerie exotique en ligne</string>
+    <string name="epicerie_et_repas_exotique_livre_chez_vous">L\' épicerie et le restaurants qui vous font voyager</string>
     <string name="produit_vedette_1">Produit vedette 1</string>
     <string name="produit_vedette_2">Produit vedette 2</string>
-    <string name="plat_exotique_pr_par">Plat exotique préparé</string>
+    <string name="plat_exotique_prepare">Plat exotique préparé</string>
+    <string name="voir_plus">Voir plus</string>
+    <string name="voir_moins">Voir moins</string>
 
 </resources>
