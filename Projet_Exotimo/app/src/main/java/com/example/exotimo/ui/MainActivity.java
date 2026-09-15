@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         NavigationView navView = findViewById(R.id.nav_view);
 
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
-                this, drawerLayout, R.string.ouvrir, R.string.fermer);
+                this, drawerLayout, toolbar, R.string.ouvrir, R.string.fermer);
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
