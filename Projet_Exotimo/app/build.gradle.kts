@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.exotimo"
+    namespace = "com.exotimo.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.exotimo"
+        applicationId = "com.exotimo.app"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

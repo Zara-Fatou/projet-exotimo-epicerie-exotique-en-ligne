@@ -28,5 +28,10 @@
     <string name="se_connecter">SE CONNECTER</string>
     <string name="pas_de_compte">Pas encore de compte ? Inscrivez-vous</string>
     <string name="erreur_champs_vides">Veuillez remplir tous les champs</string>
+    <string name="titre_inscription">Inscription</string>
+    <string name="label_nom">Nom complet</string>
+    <string name="label_confirmer_mot_de_passe">Confirmer le mot de passe</string>
+    <string name="s_inscrire">S\'INSCRIRE</string>
+    <string name="deja_un_compte">Déjà un compte ? Connectez-vous</string>
 
 </resources>
