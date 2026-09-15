@@ -1,4 +1,6 @@
 package com.example.exotimo.fragments;
 
-public class SignUpFragment {
+import androidx.fragment.app.Fragment;
+
+public class SignUpFragment extends Fragment {
 }
