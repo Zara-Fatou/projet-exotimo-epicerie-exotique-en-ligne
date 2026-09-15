@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <group android:checkableBehavior="single">
-        <item android:id="@+id/nav_accueil" android:title="@string/accueil" />
-        <item android:id="@+id/nav_catalogue" android:title="@string/catalogue" />
-        <item android:id="@+id/nav_panier" android:title="@string/panier" />
-        <item android:id="@+id/nav_commandes" android:title="@string/mes_commandes" />
-        <item android:id="@+id/nav_points" android:title="@string/mes_points" />
-        <item android:id="@+id/nav_profil" android:title="@string/profil" />
-        <item android:id="@+id/nav_parametres" android:title="@string/param_tres" />
-        <item android:id="@+id/nav_deconnexion" android:title="@string/d_connexion" />
+        <item android:id="@+id/nav_accueil" android:icon="@drawable/ic_nav_accueil" android:title="@string/accueil" />
+        <item android:id="@+id/nav_catalogue" android:icon="@drawable/ic_nav_catalogue" android:title="@string/catalogue" />
+        <item android:id="@+id/nav_panier" android:icon="@drawable/ic_nav_panier" android:title="@string/panier" />
+        <item android:id="@+id/nav_commandes" android:icon="@drawable/ic_nav_commandes" android:title="@string/mes_commandes" />
+        <item android:id="@+id/nav_points" android:icon="@drawable/ic_nav_points" android:title="@string/mes_points" />
+        <item android:id="@+id/nav_profil" android:icon="@drawable/ic_nav_profil" android:title="@string/profil" />
+        <item android:id="@+id/nav_parametres" android:icon="@drawable/ic_nav_parametres" android:title="@string/param_tres" />
+        <item android:id="@+id/nav_deconnexion" android:icon="@drawable/ic_nav_deconnexion" android:title="@string/d_connexion" />
     </group>
 </menu>
