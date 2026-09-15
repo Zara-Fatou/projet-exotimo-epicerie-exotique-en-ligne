@@ -22,5 +22,11 @@
     <string name="plat_exotique_prepare">Plat exotique préparé</string>
     <string name="voir_plus">Voir plus</string>
     <string name="voir_moins">Voir moins</string>
+    <string name="titre_connexion">Connexion</string>
+    <string name="label_courriel">Courriel</string>
+    <string name="label_mot_de_passe">Mot de passe</string>
+    <string name="se_connecter">SE CONNECTER</string>
+    <string name="pas_de_compte">Pas encore de compte ? Inscrivez-vous</string>
+    <string name="erreur_champs_vides">Veuillez remplir tous les champs</string>
 
 </resources>
