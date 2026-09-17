@@ -1,4 +1,4 @@
-﻿package com.exotimo.app.modeles;
+package com.exotimo.app.modeles;
 
 import androidx.annotation.NonNull;
 

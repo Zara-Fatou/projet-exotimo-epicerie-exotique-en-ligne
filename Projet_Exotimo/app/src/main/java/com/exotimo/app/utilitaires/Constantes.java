@@ -1,4 +1,4 @@
-﻿package com.exotimo.app.utilitaires;
+package com.exotimo.app.utilitaires;
 
 public class Constantes {
 }

@@ -9,6 +9,8 @@ import com.exotimo.app.R;
 
 public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.CategorieViewHolder> {
 
+
+
     @NonNull
     @Override
     public CategorieViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

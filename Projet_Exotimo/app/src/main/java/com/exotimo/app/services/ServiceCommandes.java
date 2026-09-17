@@ -1,4 +1,4 @@
-﻿package com.exotimo.app.services;
+package com.exotimo.app.services;
 
 public class ServiceCommandes {
 }

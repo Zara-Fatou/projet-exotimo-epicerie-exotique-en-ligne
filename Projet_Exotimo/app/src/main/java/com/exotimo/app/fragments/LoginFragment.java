@@ -1,4 +1,4 @@
-﻿package com.exotimo.app.fragments;
+package com.exotimo.app.fragments;
 
 import android.os.Bundle;
 import android.text.TextUtils;

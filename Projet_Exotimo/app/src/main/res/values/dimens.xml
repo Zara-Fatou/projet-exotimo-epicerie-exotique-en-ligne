@@ -1,2 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <dimen name="marge_petite">8dp</dimen>
+    <dimen name="marge_moyenne">16dp</dimen>
+    <dimen name="marge_grande">24dp</dimen>
+    <dimen name="padding_champ">12dp</dimen>
+    <dimen name="rayon_petit">8dp</dimen>
+    <dimen name="rayon_moyen">12dp</dimen>
+    <dimen name="rayon_grand">16dp</dimen>
+</resources>

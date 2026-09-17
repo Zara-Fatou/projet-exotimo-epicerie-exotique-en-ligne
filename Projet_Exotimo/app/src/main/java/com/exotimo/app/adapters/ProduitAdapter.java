@@ -24,7 +24,8 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
 
     @Override
     public int getItemCount() {
-        return 0; // TODO: Remplacer par la taille de la liste de produits
+        return 0;
+        // TODO: Remplacer par la taille de la liste de produits
     }
 
     public static class ProduitViewHolder extends RecyclerView.ViewHolder {

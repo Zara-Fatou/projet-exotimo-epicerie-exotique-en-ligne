@@ -31,11 +31,29 @@ android {
     }
 }
 
+tasks.register("removeBom") {
+    doFirst {
+        fileTree("src/main/java").forEach { file ->
+            if (file.isFile && file.extension == "java") {
+                val text = file.readText(Charsets.UTF_8)
+                if (text.startsWith("\uFEFF")) {
+                    file.writeText(text.removePrefix("\uFEFF"), Charsets.UTF_8)
+                }
+            }
+        }
+    }
+}
+
+project.afterEvaluate {
+    tasks.findByName("preBuild")?.dependsOn("removeBom")
+}
+
 dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

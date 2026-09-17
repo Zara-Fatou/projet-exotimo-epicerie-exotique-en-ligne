@@ -1,4 +1,4 @@
-﻿package com.exotimo.app.fragments;
+package com.exotimo.app.fragments;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
@@ -26,7 +26,7 @@ public class HomeFragment extends Fragment {
     }
 
 
-    @SuppressLint("SetTextI18n")
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -34,7 +34,8 @@ public class HomeFragment extends Fragment {
         if (getActivity() != null){
             TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
             if (toolbarTitle != null){
-                toolbarTitle.setText("Exotimo");
+                toolbarTitle.setText(R.string.app_name);
+               
             }
         }
     }

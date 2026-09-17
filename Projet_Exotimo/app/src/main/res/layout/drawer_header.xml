@@ -1,46 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="160dp"
+    android:layout_height="100dp"
     android:orientation="vertical"
-    android:gravity="bottom"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="16dp"
     android:background="@color/vert_foret">
 
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
 
-        <ImageView
-            android:id="@+id/logo_header"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+        <FrameLayout
+            android:layout_width="52dp"
+            android:layout_height="52dp"
             android:layout_marginEnd="12dp"
-            android:contentDescription="@string/exotimo"
-            android:src="@drawable/logo_exotimo" />
+            android:background="@drawable/bg_badge_logo">
+
+            <ImageView
+                android:id="@+id/logo_header"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/logo_exotimo" />
+
+        </FrameLayout>
 
         <TextView
             android:id="@+id/nom_app_header"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/exotimo"
+            android:text="@string/app_name"
             android:textColor="@color/creme_ivoire"
             android:textSize="20sp"
             android:textStyle="bold" />
 
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/sous_titre_header"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/epicerie_exotique_en_ligne"
-        android:textColor="@color/orange_mangue"
-        android:textSize="12sp" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/dore_chaleureux" />
 
 </LinearLayout>

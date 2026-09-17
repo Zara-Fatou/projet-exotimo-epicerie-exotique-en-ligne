@@ -1,4 +1,4 @@
-﻿package com.exotimo.app.base_donnees;
+package com.exotimo.app.base_donnees;
 
 public class GestionnaireBaseDonnees {
 }

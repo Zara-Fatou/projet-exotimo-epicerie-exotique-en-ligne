@@ -1,4 +1,4 @@
-﻿package com.exotimo.app.gestes;
+package com.exotimo.app.gestes;
 
 public class GestionnaireGestes {
 }

@@ -30,17 +30,18 @@
 
                 <ImageView
                     android:id="@+id/logo_toolbar"
-                    android:layout_width="32dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="32dp"
+                    android:adjustViewBounds="true"
                     android:layout_marginEnd="8dp"
                     android:src="@drawable/logo_exotimo"
-                    android:contentDescription="@string/exotimo" />
+                    android:contentDescription="@string/app_name" />
 
                 <TextView
                     android:id="@+id/textView6"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/exotimo"
+                    android:text="@string/app_name"
                     android:textColor="@android:color/white"
                     android:textSize="20sp"
                     android:textStyle="bold" />

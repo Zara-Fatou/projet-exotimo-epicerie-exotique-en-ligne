@@ -1,10 +1,70 @@
-﻿package com.exotimo.app.modeles;
+package com.exotimo.app.modeles;
 
 public class Produit {
 
-    private int id;
-    private String nom;
-    private double prix;
+    public static final String CATEGORIE_REPAS = "Repas";
+    public static final String CATEGORIE_EPICERIE = "Epicerie";
+
+    private final int id;
+    private final String nom;
+    private final double prixBase;
+    private final int imageResId;
+    private final String categorie;
+
+    public Produit(int id, String nom, double prixBase, int imageResId, String categorie) {
+
+        this.id = id;
+        this.nom = nom;
+        this.prixBase = prixBase;
+        this.imageResId = imageResId;
+        this.categorie = categorie;
+    }
+
+
+
+    public int getId() {
+        return id;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public double getPrixBase() {
+        return prixBase;
+    }
+
+    public int getImageResId() {
+        return imageResId;
+    }
+
+    public String getCategorie() {
+        return categorie;
+    }
+    public boolean estRepas() {
+        return CATEGORIE_REPAS.equals(categorie);
+    }
+
+    public boolean estEpicerie() {
+        return CATEGORIE_EPICERIE.equals(categorie);
+
+    }
+
+    public  double getPrixParTaille(String taille){
+        if (!estRepas()) return prixBase;
+
+        switch (taille){
+            case "Petit":
+                return prixBase * 0.8;
+            case "Moyen":
+                return prixBase * 1.0;
+            case "Grand":
+                return prixBase * 1.2;
+            default:
+                return prixBase;
+        }
+    }
+
 
 
 }
