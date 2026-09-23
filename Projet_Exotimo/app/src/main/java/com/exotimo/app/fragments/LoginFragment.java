@@ -16,11 +16,7 @@ import androidx.fragment.app.Fragment;
 
 import com.exotimo.app.R;
 
-/**
- * Ã‰cran de connexion. Pour l'instant, valide seulement que les champs
- * ne sont pas vides â€” la vÃ©rification rÃ©elle (base de donnÃ©es) sera
- * branchÃ©e une fois ServiceAuthentification/GestionnaireBaseDonnees prÃªts.
- */
+
 public class LoginFragment extends Fragment {
 
     @Nullable

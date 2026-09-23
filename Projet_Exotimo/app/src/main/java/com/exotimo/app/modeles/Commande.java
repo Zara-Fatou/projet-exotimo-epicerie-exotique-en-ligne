@@ -1,13 +1,16 @@
 package com.exotimo.app.modeles;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Commande {
 
     private final int id;
-    private  final  int idClient;
+    private final int idClient;
     private final double montantPaye;
-    private  String date;
+    private String date;
     private final String statut;
-
+    private final List<ArticleCommande> articles = new ArrayList<>();
 
     public Commande(int id, int idClient, double montantPaye, String statut, String date) {
         this.id = id;
@@ -35,5 +38,22 @@ public class Commande {
 
     public double getMontantPaye() {
         return montantPaye;
+    }
+
+    public void ajouterArticle(ArticleCommande article) {
+        articles.add(article);
+    }
+
+    public List<ArticleCommande> getArticles() {
+        return articles;
+    }
+
+
+    public double calculerTotal() {
+        double total = 0;
+        for (ArticleCommande article : articles) {
+            total += article.getSousTotal();
+        }
+        return total;
     }
 }

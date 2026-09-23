@@ -65,6 +65,13 @@ public class Produit {
         }
     }
 
+    /*
+    Afficher les details du produit
+     */
+    public String afficherDetails() {
+        return nom + " - " + String.format("%.2f $", prixBase);
+    }
+
 
 
 }
