@@ -73,8 +73,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     }
 
     /**
-     * AppelÃ©e quand l'utilisateur clique sur un item du menu tiroir.
-     * DÃ©termine quel Fragment afficher selon l'item sÃ©lectionnÃ©, puis ferme le tiroir.
+     * Appel quand l'utilisateur clique sur un item du menu tiroir.
+     * Determine quel Fragment afficher selon l'item selectionne, puis ferme le tiroir.
      */
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             fragment = new ProfilFragment();
         } else if (id==R.id.nav_parametres) {
 
-            // TODO: Ã©cran ParamÃ¨tres, Ã  crÃ©er plus tard
+            // TODO: ecran Parametres,A creer plus tard
 
         } else if (id==R.id.nav_deconnexion) {
             //TODO : GestionnaireSession a complter.
@@ -124,7 +124,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     }
 
     /**
-     * Si le tiroir est ouvert, le bouton retour le ferme au lieu de quitter l'Ã©cran.
+     * Si le tiroir est ouvert, le bouton retour le ferme au lieu de quitter l'ecran.
      */
     @Override
     public void onBackPressed(){

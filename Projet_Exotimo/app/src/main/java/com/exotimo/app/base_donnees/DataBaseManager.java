@@ -1,0 +1,74 @@
+package com.exotimo.app.base_donnees;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class DataBaseManager extends SQLiteOpenHelper {
+
+    private static DataBaseManager instance;
+
+    private DataBaseManager(Context context) {
+        super(context.getApplicationContext(),
+                DataBaseConfig.NOM_BASE_DONNEES,
+                null,
+                DataBaseConfig.VERSION_BASE_DONNEES);
+    }
+
+    public static synchronized DataBaseManager getInstance(Context context) {
+        if (instance == null) {
+            instance = new DataBaseManager(context);
+        }
+        return instance;
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE " + DataBaseConfig.TABLE_UTILISATEURS + " (" +
+                DataBaseConfig.COL_UTIL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                DataBaseConfig.COL_UTIL_NOM + " TEXT NOT NULL, " +
+                DataBaseConfig.COL_UTIL_EMAIL + " TEXT NOT NULL UNIQUE, " +
+                DataBaseConfig.COL_UTIL_PASSWORD + " TEXT NOT NULL, " +
+                DataBaseConfig.COL_UTIL_ADRESSE + " TEXT, " +
+                DataBaseConfig.COL_UTIL_TELEPHONE + " TEXT, " +
+                DataBaseConfig.COL_UTIL_POINTS + " INTEGER DEFAULT 0)");
+
+        db.execSQL("CREATE TABLE " + DataBaseConfig.TABLE_PRODUITS + " (" +
+                DataBaseConfig.COL_PROD_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                DataBaseConfig.COL_PROD_NOM + " TEXT NOT NULL, " +
+                DataBaseConfig.COL_PROD_PRIX_BASE + " REAL NOT NULL, " +
+                DataBaseConfig.COL_PROD_IMAGE_RES_ID + " INTEGER, " +
+                DataBaseConfig.COL_PROD_CATEGORIE + " TEXT NOT NULL, " +
+                DataBaseConfig.COL_PROD_UNITE + " TEXT, " +
+                DataBaseConfig.COL_PROD_TEMPS_PREPARATION + " INTEGER)");
+
+        db.execSQL("CREATE TABLE " + DataBaseConfig.TABLE_COMMANDES + " (" +
+                DataBaseConfig.COL_CMD_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                DataBaseConfig.COL_CMD_ID_CLIENT + " INTEGER NOT NULL, " +
+                DataBaseConfig.COL_CMD_MONTANT_PAYE + " REAL NOT NULL, " +
+                DataBaseConfig.COL_CMD_STATUT + " TEXT NOT NULL, " +
+                DataBaseConfig.COL_CMD_DATE + " TEXT NOT NULL, " +
+                "FOREIGN KEY(" + DataBaseConfig.COL_CMD_ID_CLIENT + ") REFERENCES " +
+                DataBaseConfig.TABLE_UTILISATEURS + "(" + DataBaseConfig.COL_UTIL_ID + "))");
+
+        db.execSQL("CREATE TABLE " + DataBaseConfig.TABLE_ARTICLES_COMMANDE + " (" +
+                DataBaseConfig.COL_ART_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                DataBaseConfig.COL_ART_ID_COMMANDE + " INTEGER NOT NULL, " +
+                DataBaseConfig.COL_ART_ID_PRODUIT + " INTEGER NOT NULL, " +
+                DataBaseConfig.COL_ART_QUANTITE + " INTEGER NOT NULL, " +
+                DataBaseConfig.COL_ART_TAILLE + " TEXT, " +
+                "FOREIGN KEY(" + DataBaseConfig.COL_ART_ID_COMMANDE + ") REFERENCES " +
+                DataBaseConfig.TABLE_COMMANDES + "(" + DataBaseConfig.COL_CMD_ID + "), " +
+                "FOREIGN KEY(" + DataBaseConfig.COL_ART_ID_PRODUIT + ") REFERENCES " +
+                DataBaseConfig.TABLE_PRODUITS + "(" + DataBaseConfig.COL_PROD_ID + "))");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_ARTICLES_COMMANDE);
+        db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_COMMANDES);
+        db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_PRODUITS);
+        db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_UTILISATEURS);
+        onCreate(db);
+    }
+}
