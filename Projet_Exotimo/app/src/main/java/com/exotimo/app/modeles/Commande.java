@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Commande {
 
-    private final int id;
+    private int id;
     private final int idClient;
     private final double montantPaye;
     private String date;
@@ -22,6 +22,10 @@ public class Commande {
 
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public int getIdClient() {

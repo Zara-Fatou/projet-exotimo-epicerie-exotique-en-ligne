@@ -3,6 +3,7 @@ package com.exotimo.app.ui;
 
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.widget.Toast;
 import androidx.appcompat.widget.Toolbar;
 
 import androidx.activity.EdgeToEdge;
@@ -136,6 +137,72 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             super.onBackPressed();
         }
     }
+
+    
+    /**
+     * Méthode appelée depuis LoginFragment pour lancer l'activité principale
+     */
+    public void demarrerMainActivity() {
+        // On démarre l'activité principale
+        // Ici c'est déjà la MainActivity, donc on ne fait rien de spécial
+        // On pourrait fermer l'activité de connexion si elle existait
+    }
+
+    /**
+     * Méthode appelée depuis LoginFragment pour afficher un message
+     */
+    public void afficherMessage(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    public void navigateToCatalogue() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, new CatalogueFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    public void navigateToCart() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, new PanierFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    public void navigateToOrders() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, new OrdersFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    public void navigateToPoints() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, new PointFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    public void navigateToProfile() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, new ProfilFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    
+    public void logout() {
+    // TODO: Implémenter la déconnexion
+    // Par exemple :
+    // getSharedPreferences("SESSION", MODE_PRIVATE).edit().clear().apply();
+    // startActivity(new Intent(this, LoginActivity.class));
+    // finish();
+}
 
 
 

@@ -14,6 +14,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.exotimo.app.R;
 import com.exotimo.app.adapters.ProduitAdapter;
 import com.exotimo.app.utilitaires.DonneesDemo;
+import com.exotimo.app.utilitaires.GestionnaireSession;
+import com.exotimo.app.utilitaires.TypeService;
 
 public class CatalogueFragment extends Fragment {
 
@@ -33,9 +35,12 @@ public class CatalogueFragment extends Fragment {
         RecyclerView listeProduits = view.findViewById(R.id.liste_produits);
         listeProduits.setLayoutManager(new GridLayoutManager(getContext(), 2));
 
-        // TODO: remplacer par le vrai choix epicerie/restaurant une fois
-        // GestionnaireSession en place (pour l'instant on affiche l'épicerie par défaut)
-        ProduitAdapter adapter = new ProduitAdapter(DonneesDemo.creerCatalogueEpicerie());
+        ProduitAdapter adapter;
+        if (GestionnaireSession.getServiceChoisi() == TypeService.RESTAURANT) {
+            adapter = new ProduitAdapter(DonneesDemo.creerCatalogueRestaurant());
+        } else {
+            adapter = new ProduitAdapter(DonneesDemo.creerCatalogueEpicerie());
+        }
         listeProduits.setAdapter(adapter);
     }
 }
