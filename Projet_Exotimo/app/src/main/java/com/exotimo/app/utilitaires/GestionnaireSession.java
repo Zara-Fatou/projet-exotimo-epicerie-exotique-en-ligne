@@ -1,14 +1,9 @@
 package com.exotimo.app.utilitaires;
 
-
-
 public class GestionnaireSession {
-    
 
-  
-}
     private static Integer idUtilisateurConnecte = null;
-    private static TypeService serviceChoisi = TypeService.EPICERIE; // valeur par défaut
+    private static TypeService serviceChoisi = TypeService.EPICERIE;
 
     public static boolean estConnecte() {
         return idUtilisateurConnecte != null;

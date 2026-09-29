@@ -3,35 +3,57 @@ package com.exotimo.app.utilitaires;
 import android.text.TextUtils;
 
 import java.util.regex.Pattern;
-public class Validation {
 
-    // Lettres (avec accents), espaces et traits d'union - pour nom, prénom, adresse...
-    private static final Pattern PATTERN_TEXTE =
-            Pattern.compile("^[A-Za-zÀ-ÿ]+([ '-][A-Za-zÀ-ÿ]+)*$");
+public final class Validation {
 
-    // Chiffres, espaces et traits d'union - pour le téléphone
+    private Validation() {}
+
+    // Nom de personne : lettres, espaces, apostrophes, traits d'union
+    private static final Pattern PATTERN_NOM =
+            Pattern.compile("^\\p{L}+([ '’-]\\p{L}+)*$");
+
+    // Nom d'entreprise : autorise aussi chiffres, & et points
+    private static final Pattern PATTERN_ENTREPRISE =
+            Pattern.compile("^[\\p{L}\\p{N}][\\p{L}\\p{N} &.'’-]*$");
+
+    // Adresse : lettres, chiffres, espaces et ponctuation courante
+    private static final Pattern PATTERN_ADRESSE =
+            Pattern.compile("^[\\p{L}\\p{N}][\\p{L}\\p{N} ,.'’#/-]*$");
+
     private static final Pattern PATTERN_TELEPHONE =
-            Pattern.compile("^[0-9]+([ -][0-9]+)*$");
+            Pattern.compile("^\\+?[0-9 ()-]+$");
 
     private static final Pattern PATTERN_EMAIL =
             Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
-    public static boolean estTexteValide(String valeur, int longueurMax) {
+    private static boolean correspond(String valeur, int longueurMax, Pattern pattern) {
         if (TextUtils.isEmpty(valeur)) return false;
-        if (valeur.trim().length() > longueurMax) return false;
-        return PATTERN_TEXTE.matcher(valeur.trim()).matches();
+        String v = valeur.trim();
+        return v.length() <= longueurMax && pattern.matcher(v).matches();
     }
 
-    public static boolean estTelephoneValide(String telephone) {
-        if (TextUtils.isEmpty(telephone)) return false;
-        if (telephone.trim().length() > Constantes.LONGUEUR_MAX_TELEPHONE) return false;
-        return PATTERN_TELEPHONE.matcher(telephone.trim()).matches();
+    public static boolean estNomValide(String nom) {
+        return correspond(nom, Constantes.LONGUEUR_MAX_NOM, PATTERN_NOM);
+    }
+
+    public static boolean estNomEntrepriseValide(String nom) {
+        return correspond(nom, Constantes.LONGUEUR_MAX_NOM, PATTERN_ENTREPRISE);
+    }
+
+    public static boolean estAdresseValide(String adresse) {
+        return correspond(adresse, Constantes.LONGUEUR_MAX_ADRESSE, PATTERN_ADRESSE);
     }
 
     public static boolean estEmailValide(String email) {
-        if (TextUtils.isEmpty(email)) return false;
-        if (email.trim().length() > Constantes.LONGUEUR_MAX_EMAIL) return false;
-        return PATTERN_EMAIL.matcher(email.trim()).matches();
+        return correspond(email, Constantes.LONGUEUR_MAX_EMAIL, PATTERN_EMAIL);
+    }
+
+    public static boolean estTelephoneValide(String telephone) {
+        if (!correspond(telephone, Constantes.LONGUEUR_MAX_TELEPHONE, PATTERN_TELEPHONE)) {
+            return false;
+        }
+        int chiffres = telephone.replaceAll("\\D", "").length();
+        return chiffres >= 10 && chiffres <= 15;
     }
 
     public static boolean estMotDePasseValide(String motDePasse) {
@@ -39,14 +61,5 @@ public class Validation {
         int longueur = motDePasse.length();
         return longueur >= Constantes.LONGUEUR_MIN_MOT_DE_PASSE
                 && longueur <= Constantes.LONGUEUR_MAX_MOT_DE_PASSE;
-    }
-
-    public static boolean estNomValide(String nom) {
-        return estTexteValide(nom, Constantes.LONGUEUR_MAX_NOM);
-
-    }
-
-    public static boolean estAdresseValide(String adresse) {
-        return estTexteValide(adresse, Constantes.LONGUEUR_MAX_ADRESSE);
     }
 }
