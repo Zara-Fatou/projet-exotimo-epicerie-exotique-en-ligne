@@ -90,7 +90,7 @@ public class DataBaseManager extends SQLiteOpenHelper {
         values.put(DataBaseConfig.COL_UTIL_EMAIL, email);
         values.put(DataBaseConfig.COL_UTIL_PASSWORD, password);
         // Note: typeUtilisateur n'est pas dans la table utilisateurs par defaut, 
-        // on l'ignore ou on l'ajoute plus tard si necessaire.
+        // je l'ignore ou on l'ajoute plus tard si necessaire.
         return db.insert(DataBaseConfig.TABLE_UTILISATEURS, null, values);
     }
 
