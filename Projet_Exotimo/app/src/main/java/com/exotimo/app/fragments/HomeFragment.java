@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -35,8 +36,30 @@ public class HomeFragment extends Fragment {
             TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
             if (toolbarTitle != null){
                 toolbarTitle.setText(R.string.app_name);
-               
             }
+        }
+
+        Button btnConnexion = view.findViewById(R.id.btn_connexion);
+        Button btnInscription = view.findViewById(R.id.btn_inscription);
+
+        if (btnConnexion != null) {
+            btnConnexion.setOnClickListener(v -> {
+                getParentFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_container, new LoginFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
+
+        if (btnInscription != null) {
+            btnInscription.setOnClickListener(v -> {
+                getParentFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_container, new SignUpFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
         }
     }
 
