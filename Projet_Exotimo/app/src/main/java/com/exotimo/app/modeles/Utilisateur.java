@@ -85,10 +85,9 @@ public class Utilisateur {
     @NonNull
     @Override
     public String toString() {
-        return "Client{" +
-                "nom='" + nom + '\'' +
-                ", email='" + email + '\'' +
-                ", telephone='" + telephone + '\'' +
-                '}';
+        return "Client : " + 
+                "nom : '" + nom + "', " +
+                "email : '" + email + "', " +
+                "telephone : '" + telephone + "'";
     }
 }

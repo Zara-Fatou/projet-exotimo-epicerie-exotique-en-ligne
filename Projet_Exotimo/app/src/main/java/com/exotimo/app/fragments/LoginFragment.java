@@ -15,6 +15,10 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.exotimo.app.R;
+import com.exotimo.app.base_donnees.DataBaseManager;
+import com.exotimo.app.utilitaires.GestionnaireSession;
+import com.exotimo.app.ui.MainActivity;
+import android.content.Intent;
 
 
 public class LoginFragment extends Fragment {
@@ -44,7 +48,20 @@ public class LoginFragment extends Fragment {
                 return;
             }
 
-            // TODO: brancher ServiceAuthentification une fois la base de donnÃ©es prÃªte.
+            DataBaseManager dbManager = DataBaseManager.getInstance(requireContext());
+            long userId = dbManager.verifierUtilisateur(courriel, motDePasse);
+            if (userId != -1) {
+                GestionnaireSession.connecter((int) userId);
+                Toast.makeText(requireContext(), "Connexion réussie", Toast.LENGTH_SHORT).show();
+                
+                Intent intent = new Intent(getContext(), MainActivity.class);
+                startActivity(intent);
+                if (getActivity() != null) {
+                    getActivity().finish();
+                }
+            } else {
+                Toast.makeText(requireContext(), "Email ou mot de passe incorrect", Toast.LENGTH_SHORT).show();
+            }
         });
 
         lienInscription.setOnClickListener(v ->

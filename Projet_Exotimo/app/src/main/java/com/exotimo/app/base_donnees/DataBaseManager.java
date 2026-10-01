@@ -93,4 +93,19 @@ public class DataBaseManager extends SQLiteOpenHelper {
         // on l'ignore ou on l'ajoute plus tard si necessaire.
         return db.insert(DataBaseConfig.TABLE_UTILISATEURS, null, values);
     }
+
+    public long verifierUtilisateur(String email, String password) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        android.database.Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS,
+                new String[]{DataBaseConfig.COL_UTIL_ID},
+                DataBaseConfig.COL_UTIL_EMAIL + "=? AND " + DataBaseConfig.COL_UTIL_PASSWORD + "=?",
+                new String[]{email, password}, null, null, null);
+        
+        long id = -1;
+        if (cursor.moveToFirst()) {
+            id = cursor.getLong(0);
+        }
+        cursor.close();
+        return id;
+    }
 }
