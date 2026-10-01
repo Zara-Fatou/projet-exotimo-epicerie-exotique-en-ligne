@@ -9,7 +9,6 @@ import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Toast;
-import android.content.Intent;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 
@@ -105,12 +104,11 @@ public class SignUpFragment extends Fragment {
                     GestionnaireSession.connecter((int) id);
                     Toast.makeText(getContext(), "Inscription réussie", Toast.LENGTH_SHORT).show();
 
-                    // Redirection vers l'activité principale
-                    Intent intent = new Intent(getContext(), MainActivity.class);
-                    startActivity(intent);
-                    if (getActivity() != null) {
-                        getActivity().finish();
-                    }
+                    // Redirection vers ChoixServiceFragment
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragment_container, new ChoixServiceFragment())
+                            .commit();
                 } else {
                     Toast.makeText(getContext(), "Erreur d'inscription", Toast.LENGTH_SHORT).show();
                 }

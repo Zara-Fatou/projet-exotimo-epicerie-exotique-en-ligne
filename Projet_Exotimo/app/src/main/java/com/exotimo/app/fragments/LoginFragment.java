@@ -18,7 +18,6 @@ import com.exotimo.app.R;
 import com.exotimo.app.base_donnees.DataBaseManager;
 import com.exotimo.app.utilitaires.GestionnaireSession;
 import com.exotimo.app.ui.MainActivity;
-import android.content.Intent;
 
 
 public class LoginFragment extends Fragment {
@@ -54,11 +53,10 @@ public class LoginFragment extends Fragment {
                 GestionnaireSession.connecter((int) userId);
                 Toast.makeText(requireContext(), "Connexion réussie", Toast.LENGTH_SHORT).show();
                 
-                Intent intent = new Intent(getContext(), MainActivity.class);
-                startActivity(intent);
-                if (getActivity() != null) {
-                    getActivity().finish();
-                }
+                getParentFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_container, new ChoixServiceFragment())
+                        .commit();
             } else {
                 Toast.makeText(requireContext(), "Email ou mot de passe incorrect", Toast.LENGTH_SHORT).show();
             }
