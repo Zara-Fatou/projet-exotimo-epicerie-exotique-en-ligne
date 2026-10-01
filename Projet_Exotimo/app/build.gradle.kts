@@ -29,11 +29,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 tasks.register("removeBom") {
     doFirst {
-        fileTree("src/main/java").forEach { file ->
+        fileTree("src").forEach { file ->
             if (file.isFile && file.extension == "java") {
                 val text = file.readText(Charsets.UTF_8)
                 if (text.startsWith("\uFEFF")) {

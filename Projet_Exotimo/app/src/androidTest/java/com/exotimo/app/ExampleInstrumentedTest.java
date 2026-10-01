@@ -1,4 +1,4 @@
-﻿package com.exotimo.app;
+package com.exotimo.app;
 
 import android.content.Context;
 

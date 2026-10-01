@@ -1,8 +1,24 @@
 package com.exotimo.app.fragments;
 
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.Toast;
+import android.content.Intent;
+import androidx.annotation.NonNull;
+
 import androidx.fragment.app.Fragment;
+import com.exotimo.app.R;
+import com.exotimo.app.ui.MainActivity;
+import com.exotimo.app.base_donnees.DataBaseManager;
 import com.exotimo.app.utilitaires.Constantes;
 import com.exotimo.app.utilitaires.Validation;
+import com.exotimo.app.utilitaires.GestionnaireSession;
 
 public class SignUpFragment extends Fragment {
     private EditText editTextNom; 
@@ -10,16 +26,12 @@ public class SignUpFragment extends Fragment {
     private EditText editTextEmail;
     private EditText editTextPassword;
     private EditText editTextConfirmPassword;
-    private RadioGroup radioGroupTypeUtilisateur;
-    private RadioButton radioButtonParticulier;
-    private RadioButton radioButtonEntreprise;
-
-    private DatabaseHelper databaseHelper;
+    private DataBaseManager databaseHelper;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        databaseHelper = new DatabaseHelper(getContext());
+        databaseHelper = DataBaseManager.getInstance(getContext());
     }
 
     @Override
@@ -27,17 +39,14 @@ public class SignUpFragment extends Fragment {
             @NonNull LayoutInflater inflater,
             ViewGroup container,
             Bundle savedInstanceState) {
-        View root = inflater.inflate(R.layout.fragment_sign_up, container, false);
+        View root = inflater.inflate(R.layout.fragment_signup, container, false);
 
-        editTextNom = root.findViewById(R.id.editTextNom);
-        editTextEmail = root.findViewById(R.id.editTextEmail);
-        editTextPassword = root.findViewById(R.id.editTextPassword);
-        editTextConfirmPassword = root.findViewById(R.id.editTextConfirmPassword);
-        radioGroupTypeUtilisateur = root.findViewById(R.id.radioGroupTypeUtilisateur);
-        radioButtonParticulier = root.findViewById(R.id.radioButtonParticulier);
-        radioButtonEntreprise = root.findViewById(R.id.radioButtonEntreprise);
+        editTextNom = root.findViewById(R.id.champ_nom);
+        editTextEmail = root.findViewById(R.id.champ_courriel);
+        editTextPassword = root.findViewById(R.id.champ_mot_de_passe);
+        editTextConfirmPassword = root.findViewById(R.id.champ_confirmer_mot_de_passe);
 
-        Button buttonSignUp = root.findViewById(R.id.buttonSignUp);
+        Button buttonSignUp = root.findViewById(R.id.btn_s_inscrire);
 
         buttonSignUp.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -47,11 +56,8 @@ public class SignUpFragment extends Fragment {
                 String password = editTextPassword.getText().toString().trim();
                 String confirmPassword = editTextConfirmPassword.getText().toString().trim();
 
-                // Détermination du type d'utilisateur
-                String typeUtilisateur = "particulier"; // valeur par défaut
-                if (radioGroupTypeUtilisateur.getCheckedRadioButtonId() == R.id.radioButtonEntreprise) {
-                    typeUtilisateur = "entreprise";
-                }
+                // Détermination du type d'utilisateur (par défaut car pas de radio boutons)
+                String typeUtilisateur = "particulier";
 
                 // Validation des champs
                 if (nom.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {

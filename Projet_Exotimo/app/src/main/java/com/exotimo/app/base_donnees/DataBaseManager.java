@@ -71,4 +71,26 @@ public class DataBaseManager extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_UTILISATEURS);
         onCreate(db);
     }
+
+    public boolean checkUserEmail(String email) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        android.database.Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS,
+                new String[]{DataBaseConfig.COL_UTIL_ID},
+                DataBaseConfig.COL_UTIL_EMAIL + "=?",
+                new String[]{email}, null, null, null);
+        boolean exists = (cursor.getCount() > 0);
+        cursor.close();
+        return exists;
+    }
+
+    public long insertUser(String nom, String email, String password, String typeUtilisateur) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(DataBaseConfig.COL_UTIL_NOM, nom);
+        values.put(DataBaseConfig.COL_UTIL_EMAIL, email);
+        values.put(DataBaseConfig.COL_UTIL_PASSWORD, password);
+        // Note: typeUtilisateur n'est pas dans la table utilisateurs par defaut, 
+        // on l'ignore ou on l'ajoute plus tard si necessaire.
+        return db.insert(DataBaseConfig.TABLE_UTILISATEURS, null, values);
+    }
 }
