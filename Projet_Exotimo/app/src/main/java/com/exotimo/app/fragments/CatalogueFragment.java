@@ -10,6 +10,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import android.widget.ImageButton;
+import android.widget.TextView;
 
 import com.exotimo.app.R;
 import com.exotimo.app.adapters.ProduitAdapter;
@@ -35,10 +37,23 @@ public class CatalogueFragment extends Fragment {
         RecyclerView listeProduits = view.findViewById(R.id.liste_produits);
         listeProduits.setLayoutManager(new GridLayoutManager(getContext(), 2));
 
+        ImageButton btnRetour = view.findViewById(R.id.btn_retour_choix);
+        if (btnRetour != null) {
+            btnRetour.setOnClickListener(v -> {
+                if (getActivity() != null) {
+                    getActivity().onBackPressed();
+                }
+            });
+        }
+        
+        TextView tvTitre = view.findViewById(R.id.tv_titre_catalogue);
+
         ProduitAdapter adapter;
         if (GestionnaireSession.getServiceChoisi() == TypeService.RESTAURANT) {
+            if (tvTitre != null) tvTitre.setText("Catalogue Restaurant");
             adapter = new ProduitAdapter(DonneesDemo.creerCatalogueRestaurant());
         } else {
+            if (tvTitre != null) tvTitre.setText("Catalogue Épicerie");
             adapter = new ProduitAdapter(DonneesDemo.creerCatalogueEpicerie());
         }
         listeProduits.setAdapter(adapter);

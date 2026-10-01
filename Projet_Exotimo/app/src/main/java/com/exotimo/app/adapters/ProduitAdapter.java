@@ -12,6 +12,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.exotimo.app.R;
 import com.exotimo.app.modeles.Produit;
+import com.exotimo.app.utilitaires.GestionnairePanier;
+import android.widget.Toast;
 
 import java.util.List;
 import java.util.Locale;
@@ -37,6 +39,11 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
         holder.nomProduit.setText(produit.getNom());
         holder.prixProduit.setText(String.format(Locale.CANADA, "%.2f $", produit.getPrixBase()));
         holder.imageProduit.setImageResource(produit.getImageResId());
+        
+        holder.btnAjouterPanier.setOnClickListener(v -> {
+            GestionnairePanier.ajouterProduit(produit, 1, "Moyen");
+            Toast.makeText(v.getContext(), produit.getNom() + " ajouté au panier", Toast.LENGTH_SHORT).show();
+        });
     }
 
     @Override
