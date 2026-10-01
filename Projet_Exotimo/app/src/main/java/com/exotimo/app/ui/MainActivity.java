@@ -22,6 +22,8 @@ import com.exotimo.app.fragments.OrdersFragment;
 import com.exotimo.app.fragments.PanierFragment;
 import com.exotimo.app.fragments.PointFragment;
 import com.exotimo.app.fragments.ProfilFragment;
+import com.exotimo.app.fragments.ChoixServiceFragment;
+import com.exotimo.app.utilitaires.GestionnaireSession;
 import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
@@ -56,19 +58,15 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         navView.setNavigationItemSelectedListener(this);
 
         if (savedInstanceState == null){
-            chargerFragment(new HomeFragment());
-            navView.setCheckedItem(R.id.nav_accueil);
-        }
-
-
-
-
-
-        if (savedInstanceState == null){
-            getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.fragment_container, new HomeFragment())
-                    .commit();
-
+            if (GestionnaireSession.estConnecte()) {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new ChoixServiceFragment())
+                        .commit();
+            } else {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new HomeFragment())
+                        .commit();
+            }
             navView.setCheckedItem(R.id.nav_accueil);
         }
     }
@@ -84,7 +82,11 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         int id = item.getItemId();
 
         if (id==R.id.nav_accueil){
-            fragment = new HomeFragment();
+            if (GestionnaireSession.estConnecte()) {
+                fragment = new ChoixServiceFragment();
+            } else {
+                fragment = new HomeFragment();
+            }
         }else if (id==R.id.nav_catalogue){
             fragment = new CatalogueFragment();
         } else if (id==R.id.nav_panier) {

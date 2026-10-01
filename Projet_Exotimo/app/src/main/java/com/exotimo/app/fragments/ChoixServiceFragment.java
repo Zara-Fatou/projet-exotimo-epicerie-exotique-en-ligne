@@ -13,6 +13,7 @@ import com.exotimo.app.databinding.FragmentChoixServiceBinding;
 import com.exotimo.app.utilitaires.GestionnaireSession;
 import android.widget.TextView;
 import com.exotimo.app.utilitaires.TypeService;
+import com.exotimo.app.ui.MainActivity;
 
 public class ChoixServiceFragment extends Fragment {
 
@@ -41,16 +42,16 @@ public class ChoixServiceFragment extends Fragment {
         // Bouton Epicerie
         binding.carteEpicerie.setOnClickListener(v -> {
             GestionnaireSession.setServiceChoisi(TypeService.EPICERIE);
-            if (getActivity() != null) {
-                getActivity().onBackPressed();
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).navigateToCatalogue();
             }
         });
 
         // Bouton Traiteur
         binding.carteRestaurant.setOnClickListener(v -> {
             GestionnaireSession.setServiceChoisi(TypeService.RESTAURANT);
-            if (getActivity() != null) {
-                getActivity().onBackPressed();
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).navigateToCatalogue();
             }
         });
     }
