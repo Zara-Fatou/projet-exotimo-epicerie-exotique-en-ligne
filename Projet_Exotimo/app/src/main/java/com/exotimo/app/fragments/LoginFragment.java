@@ -65,7 +65,7 @@ public class LoginFragment extends Fragment {
         lienInscription.setOnClickListener(v ->
                 getParentFragmentManager()
                         .beginTransaction()
-                        .replace(R.id.fragment_container, new SignUpFragment())
+                        .replace(R.id.fragment_container, new ChoixServiceFragment())
                         .addToBackStack(null)
                         .commit());
     }
