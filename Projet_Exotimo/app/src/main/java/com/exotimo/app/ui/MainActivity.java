@@ -88,7 +88,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 fragment = new HomeFragment();
             }
         }else if (id==R.id.nav_catalogue){
-            fragment = new CatalogueFragment();
+            fragment = new ChoixServiceFragment();
         } else if (id==R.id.nav_panier) {
             fragment = new PanierFragment();
         } else if (id==R.id.nav_commandes) {

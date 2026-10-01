@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Exotimo</string>
     <string name="accueil">Accueil</string>
-    <string name="catalogue">Catalogue</string>
+    <string name="catalogue">Choix Catalogue</string>
     <string name="panier">Panier</string>
     <string name="mes_commandes">Mes commandes</string>
     <string name="mes_points">Mes points</string>
