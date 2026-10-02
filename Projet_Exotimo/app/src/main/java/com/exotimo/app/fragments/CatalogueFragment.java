@@ -14,6 +14,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import com.exotimo.app.R;
+import com.exotimo.app.ui.MainActivity;
 import com.exotimo.app.adapters.ProduitAdapter;
 import com.exotimo.app.utilitaires.DonneesDemo;
 import com.exotimo.app.utilitaires.GestionnaireSession;
@@ -42,6 +43,15 @@ public class CatalogueFragment extends Fragment {
             btnRetour.setOnClickListener(v -> {
                 if (getActivity() != null) {
                     getActivity().onBackPressed();
+                }
+            });
+        }
+        
+        ImageButton btnAllerPanier = view.findViewById(R.id.btn_aller_panier);
+        if (btnAllerPanier != null) {
+            btnAllerPanier.setOnClickListener(v -> {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).navigateToCart();
                 }
             });
         }

@@ -1,0 +1,96 @@
+package com.exotimo.app.adapters;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.exotimo.app.R;
+import com.exotimo.app.modeles.ArticleCommande;
+import com.exotimo.app.modeles.Produit;
+
+import java.util.List;
+import java.util.Locale;
+
+public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierViewHolder> {
+
+    private final List<ArticleCommande> articles;
+    private final OnArticleChangeListener listener;
+
+    public interface OnArticleChangeListener {
+        void onArticleChanged();
+    }
+
+    public PanierAdapter(List<ArticleCommande> articles, OnArticleChangeListener listener) {
+        this.articles = articles;
+        this.listener = listener;
+    }
+
+    @NonNull
+    @Override
+    public PanierViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_panier, parent, false);
+        return new PanierViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull PanierViewHolder holder, int position) {
+        ArticleCommande article = articles.get(position);
+        Produit produit = article.getProduit();
+
+        holder.nomArticle.setText(produit.getNom());
+        holder.prixArticle.setText(String.format(Locale.CANADA, "%.2f $", article.getSousTotal()));
+        holder.imageArticle.setImageResource(produit.getImageResId());
+        holder.quantiteArticle.setText(String.valueOf(article.getQuantite()));
+
+        holder.btnDiminuer.setOnClickListener(v -> {
+            int qte = article.getQuantite();
+            if (qte > 1) {
+                article.setQuantite(qte - 1);
+                notifyItemChanged(position);
+                listener.onArticleChanged();
+            } else {
+                articles.remove(position);
+                notifyItemRemoved(position);
+                notifyItemRangeChanged(position, articles.size());
+                listener.onArticleChanged();
+            }
+        });
+
+        holder.btnAugmenter.setOnClickListener(v -> {
+            article.setQuantite(article.getQuantite() + 1);
+            notifyItemChanged(position);
+            listener.onArticleChanged();
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return articles.size();
+    }
+
+    public static class PanierViewHolder extends RecyclerView.ViewHolder {
+
+        ImageView imageArticle;
+        TextView nomArticle;
+        TextView prixArticle;
+        TextView quantiteArticle;
+        Button btnDiminuer;
+        Button btnAugmenter;
+
+        public PanierViewHolder(@NonNull View itemView) {
+            super(itemView);
+            imageArticle = itemView.findViewById(R.id.image_article);
+            nomArticle = itemView.findViewById(R.id.nom_article);
+            prixArticle = itemView.findViewById(R.id.prix_article);
+            quantiteArticle = itemView.findViewById(R.id.quantite_article);
+            btnDiminuer = itemView.findViewById(R.id.btn_diminuer);
+            btnAugmenter = itemView.findViewById(R.id.btn_augmenter);
+        }
+    }
+}

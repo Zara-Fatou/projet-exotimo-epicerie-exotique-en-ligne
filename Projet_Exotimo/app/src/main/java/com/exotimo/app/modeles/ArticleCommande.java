@@ -3,7 +3,7 @@ package com.exotimo.app.modeles;
 public class ArticleCommande {
 
     private final Produit produit;
-    private final int quantite;
+    private int quantite;
     private final String taille; // "Petit", "Moyen", "Grand" - utile seulement pour un Repas
 
     public ArticleCommande(Produit produit, int quantite, String taille) {
@@ -18,6 +18,10 @@ public class ArticleCommande {
 
     public int getQuantite() {
         return quantite;
+    }
+
+    public void setQuantite(int quantite) {
+        this.quantite = quantite;
     }
 
     public String getTaille() {

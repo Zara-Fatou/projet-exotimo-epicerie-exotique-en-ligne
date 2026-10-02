@@ -24,13 +24,23 @@
             
         <TextView
             android:id="@+id/tv_titre_catalogue"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:text="Catalogue"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="@android:color/black" />
+            
+        <ImageButton
+            android:id="@+id/btn_aller_panier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_nav_panier"
+            android:padding="8dp"
+            android:contentDescription="Aller au panier" />
     </LinearLayout>
 
     <EditText
