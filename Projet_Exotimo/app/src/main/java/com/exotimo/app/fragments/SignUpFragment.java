@@ -6,32 +6,29 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.Toast;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import androidx.fragment.app.Fragment;
 import com.exotimo.app.R;
-import com.exotimo.app.ui.MainActivity;
-import com.exotimo.app.base_donnees.DataBaseManager;
+import com.exotimo.app.services.ServiceAuthentification;
 import com.exotimo.app.utilitaires.Constantes;
 import com.exotimo.app.utilitaires.Validation;
 import com.exotimo.app.utilitaires.GestionnaireSession;
 
 public class SignUpFragment extends Fragment {
-    private EditText editTextNom; 
+    private EditText editTextNom;
 
     private EditText editTextEmail;
     private EditText editTextPassword;
     private EditText editTextConfirmPassword;
-    private DataBaseManager databaseHelper;
+    private ServiceAuthentification serviceAuthentification;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        databaseHelper = DataBaseManager.getInstance(getContext());
+        serviceAuthentification = new ServiceAuthentification(getContext());
     }
 
     @Override
@@ -56,10 +53,8 @@ public class SignUpFragment extends Fragment {
                 String password = editTextPassword.getText().toString().trim();
                 String confirmPassword = editTextConfirmPassword.getText().toString().trim();
 
-                // Détermination du type d'utilisateur (par défaut car pas de radio boutons)
                 String typeUtilisateur = "particulier";
 
-                // Validation des champs
                 if (nom.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
                     Toast.makeText(getContext(), "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
                     return;
@@ -78,33 +73,28 @@ public class SignUpFragment extends Fragment {
 
                 if (!Validation.estMotDePasseValide(password)) {
                     Toast.makeText(getContext(), "Le mot de passe doit faire entre " +
-                     Constantes.LONGUEUR_MIN_MOT_DE_PASSE + 
-                    " et " + Constantes.LONGUEUR_MAX_MOT_DE_PASSE +
-                     " caractères", Toast.LENGTH_SHORT).show();
+                            Constantes.LONGUEUR_MIN_MOT_DE_PASSE +
+                            " et " + Constantes.LONGUEUR_MAX_MOT_DE_PASSE +
+                            " caractères", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                // Vérification si les mots de passe correspondent
                 if (!password.equals(confirmPassword)) {
                     Toast.makeText(getContext(), "Les mots de passe ne correspondent pas", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                // Vérification si l'email existe déjà
-                if (databaseHelper.checkUserEmail(email)) {
+                if (serviceAuthentification.emailDejaUtilise(email)) {
                     Toast.makeText(getContext(), "Cet email est déjà utilisé", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                // Enregistrement de l'utilisateur
-                long id = databaseHelper.insertUser(nom, email, password, typeUtilisateur);
+                long id = serviceAuthentification.inscrire(nom, email, password);
 
                 if (id != -1) {
-                    // Enregistrement réussi, connexion automatique
                     GestionnaireSession.connecter((int) id);
                     Toast.makeText(getContext(), "Inscription réussie", Toast.LENGTH_SHORT).show();
 
-                    // Redirection vers ChoixServiceFragment
                     getParentFragmentManager()
                             .beginTransaction()
                             .replace(R.id.fragment_container, new ChoixServiceFragment())

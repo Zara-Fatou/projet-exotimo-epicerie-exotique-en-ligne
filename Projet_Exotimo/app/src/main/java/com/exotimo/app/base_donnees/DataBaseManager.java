@@ -1,8 +1,12 @@
 package com.exotimo.app.base_donnees;
 
+import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import com.exotimo.app.modeles.Utilisateur;
 
 public class DataBaseManager extends SQLiteOpenHelper {
 
@@ -74,7 +78,7 @@ public class DataBaseManager extends SQLiteOpenHelper {
 
     public boolean checkUserEmail(String email) {
         SQLiteDatabase db = this.getReadableDatabase();
-        android.database.Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS,
+        Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS,
                 new String[]{DataBaseConfig.COL_UTIL_ID},
                 DataBaseConfig.COL_UTIL_EMAIL + "=?",
                 new String[]{email}, null, null, null);
@@ -85,27 +89,89 @@ public class DataBaseManager extends SQLiteOpenHelper {
 
     public long insertUser(String nom, String email, String password, String typeUtilisateur) {
         SQLiteDatabase db = this.getWritableDatabase();
-        android.content.ContentValues values = new android.content.ContentValues();
+        ContentValues values = new ContentValues();
         values.put(DataBaseConfig.COL_UTIL_NOM, nom);
         values.put(DataBaseConfig.COL_UTIL_EMAIL, email);
         values.put(DataBaseConfig.COL_UTIL_PASSWORD, password);
-        // Note: typeUtilisateur n'est pas dans la table utilisateurs par defaut, 
+        // Note: typeUtilisateur n'est pas dans la table utilisateurs par defaut,
         // je l'ignore ou on l'ajoute plus tard si necessaire.
         return db.insert(DataBaseConfig.TABLE_UTILISATEURS, null, values);
     }
 
     public long verifierUtilisateur(String email, String password) {
         SQLiteDatabase db = this.getReadableDatabase();
-        android.database.Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS,
+        Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS,
                 new String[]{DataBaseConfig.COL_UTIL_ID},
                 DataBaseConfig.COL_UTIL_EMAIL + "=? AND " + DataBaseConfig.COL_UTIL_PASSWORD + "=?",
                 new String[]{email, password}, null, null, null);
-        
+
         long id = -1;
         if (cursor.moveToFirst()) {
             id = cursor.getLong(0);
         }
         cursor.close();
         return id;
+    }
+
+    public Utilisateur obtenirUtilisateurParEmail(String email) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS, null,
+                DataBaseConfig.COL_UTIL_EMAIL + "=?", new String[]{email},
+                null, null, null);
+
+        Utilisateur utilisateur = null;
+        if (cursor.moveToFirst()) {
+            utilisateur = new Utilisateur();
+            utilisateur.setId(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ID)));
+            utilisateur.setNom(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_NOM)));
+            utilisateur.setEmail(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_EMAIL)));
+            utilisateur.setPassword(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_PASSWORD)));
+            utilisateur.setAdresse(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ADRESSE)));
+            utilisateur.setTelephone(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_TELEPHONE)));
+            utilisateur.setPoints(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_POINTS)));
+        }
+        cursor.close();
+        return utilisateur;
+    }
+
+    public Utilisateur obtenirUtilisateurParId(int id) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS, null,
+                DataBaseConfig.COL_UTIL_ID + "=?", new String[]{String.valueOf(id)},
+                null, null, null);
+
+        Utilisateur utilisateur = null;
+        if (cursor.moveToFirst()) {
+            utilisateur = new Utilisateur();
+            utilisateur.setId(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ID)));
+            utilisateur.setNom(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_NOM)));
+            utilisateur.setEmail(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_EMAIL)));
+            utilisateur.setPassword(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_PASSWORD)));
+            utilisateur.setAdresse(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ADRESSE)));
+            utilisateur.setTelephone(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_TELEPHONE)));
+            utilisateur.setPoints(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_POINTS)));
+        }
+        cursor.close();
+        return utilisateur;
+    }
+
+    public boolean mettreAJourUtilisateur(Utilisateur utilisateur) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(DataBaseConfig.COL_UTIL_NOM, utilisateur.getNom());
+        values.put(DataBaseConfig.COL_UTIL_ADRESSE, utilisateur.getAdresse());
+        values.put(DataBaseConfig.COL_UTIL_TELEPHONE, utilisateur.getTelephone());
+        int lignesAffectees = db.update(DataBaseConfig.TABLE_UTILISATEURS, values,
+                DataBaseConfig.COL_UTIL_ID + "=?", new String[]{String.valueOf(utilisateur.getId())});
+        return lignesAffectees > 0;
+    }
+
+    public boolean mettreAJourPoints(int id, int nouveauSolde) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(DataBaseConfig.COL_UTIL_POINTS, nouveauSolde);
+        int lignesAffectees = db.update(DataBaseConfig.TABLE_UTILISATEURS, values,
+                DataBaseConfig.COL_UTIL_ID + "=?", new String[]{String.valueOf(id)});
+        return lignesAffectees > 0;
     }
 }

@@ -15,9 +15,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.exotimo.app.R;
-import com.exotimo.app.base_donnees.DataBaseManager;
+import com.exotimo.app.services.ServiceAuthentification;
 import com.exotimo.app.utilitaires.GestionnaireSession;
-import com.exotimo.app.ui.MainActivity;
 
 
 public class LoginFragment extends Fragment {
@@ -25,7 +24,7 @@ public class LoginFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
-                              @Nullable Bundle savedInstanceState) {
+                             @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_login, container, false);
     }
 
@@ -38,6 +37,8 @@ public class LoginFragment extends Fragment {
         Button boutonSeConnecter = view.findViewById(R.id.btn_se_connecter);
         TextView lienInscription = view.findViewById(R.id.lien_inscription);
 
+        ServiceAuthentification serviceAuth = new ServiceAuthentification(requireContext());
+
         boutonSeConnecter.setOnClickListener(v -> {
             String courriel = champCourriel.getText().toString().trim();
             String motDePasse = champMotDePasse.getText().toString().trim();
@@ -47,12 +48,11 @@ public class LoginFragment extends Fragment {
                 return;
             }
 
-            DataBaseManager dbManager = DataBaseManager.getInstance(requireContext());
-            long userId = dbManager.verifierUtilisateur(courriel, motDePasse);
+            long userId = serviceAuth.connecter(courriel, motDePasse);
             if (userId != -1) {
                 GestionnaireSession.connecter((int) userId);
                 Toast.makeText(requireContext(), "Connexion réussie", Toast.LENGTH_SHORT).show();
-                
+
                 getParentFragmentManager()
                         .beginTransaction()
                         .replace(R.id.fragment_container, new ChoixServiceFragment())

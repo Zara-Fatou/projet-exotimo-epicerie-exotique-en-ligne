@@ -16,10 +16,10 @@ public class Utilisateur {
     public Utilisateur() {
     }
 
-    public Utilisateur(int id, String nom, String prenom, String password, String adresse, String telephone, int points) {
+    public Utilisateur(int id, String nom, String email, String password, String adresse, String telephone, int points) {
         this.id = id;
         this.nom = nom;
-        this.email = prenom;
+        this.email = email;
         this.password = password;
         this.adresse = adresse;
         this.telephone = telephone;

@@ -1,25 +1,31 @@
 package com.exotimo.app.services;
 
-import com.exotimo.app.modeles.Utilisateur;
+import android.content.Context;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.exotimo.app.base_donnees.DataBaseManager;
 
 public class ServiceAuthentification {
 
-    private final Map<String, String> utilisateursBDD = new HashMap<>();
+    private final DataBaseManager dataBaseManager;
 
-    public ServiceAuthentification(){
-        initialiserUtilisateursDemo();
-    }
-    
-
-    private void initialiserUtilisateursDemo() {
-
-        // email 	-> motDePasse
-        utilisateursBDD.put("[EMAIL_ADDRESS]", "Motdepasse1");
-        utilisateursBDD.put("[EMAIL_ADDRESS]", "ExotimoPass");
-
+    public ServiceAuthentification(Context context) {
+        this.dataBaseManager = DataBaseManager.getInstance(context);
     }
 
+    public boolean emailDejaUtilise(String email) {
+        return dataBaseManager.checkUserEmail(email);
+    }
+
+    // Retourne l'id du nouvel utilisateur, ou -1 si l'email existe déjà
+    public long inscrire(String nom, String email, String password) {
+        if (dataBaseManager.checkUserEmail(email)) {
+            return -1;
+        }
+        return dataBaseManager.insertUser(nom, email, password, "particulier");
+    }
+
+    // Retourne l'id de l'utilisateur si les identifiants sont valides, sinon -1
+    public long connecter(String email, String password) {
+        return dataBaseManager.verifierUtilisateur(email, password);
+    }
 }
