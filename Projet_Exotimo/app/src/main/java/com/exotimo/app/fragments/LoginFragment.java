@@ -58,6 +58,10 @@ public class LoginFragment extends Fragment {
                 GestionnaireSession.connecter((int) userId);
                 Toast.makeText(requireContext(), "Connexion réussie", Toast.LENGTH_SHORT).show();
 
+                if (getActivity() instanceof com.exotimo.app.ui.MainActivity) {
+                    ((com.exotimo.app.ui.MainActivity) getActivity()).updateMenuVisibility();
+                }
+
                 getParentFragmentManager()
                         .beginTransaction()
                         .replace(R.id.fragment_container, new ChoixServiceFragment())
@@ -70,7 +74,7 @@ public class LoginFragment extends Fragment {
         lienInscription.setOnClickListener(v ->
                 getParentFragmentManager()
                         .beginTransaction()
-                        .replace(R.id.fragment_container, new ChoixServiceFragment())
+                        .replace(R.id.fragment_container, new SignUpFragment())
                         .addToBackStack(null)
                         .commit());
     }

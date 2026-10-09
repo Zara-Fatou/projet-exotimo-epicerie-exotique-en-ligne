@@ -3,6 +3,7 @@ package com.exotimo.app.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -13,6 +14,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.exotimo.app.R;
+import com.exotimo.app.gestes.GestionnaireGestes;
 import com.exotimo.app.modeles.Produit;
 import com.exotimo.app.utilitaires.GestionnairePanier;
 
@@ -30,9 +32,15 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
     // le choix de taille survive au recyclage des vues du RecyclerView.
     private final String[] taillesSelectionnees;
 
+    // Pareil pour l'état zoomé/dézoomé de l'image (voir onBindViewHolder) :
+    // un double-tap sur l'image d'un produit l'agrandit, un second la ramène
+    // à sa taille normale.
+    private final boolean[] zoomActif;
+
     public ProduitAdapter(List<Produit> produits) {
         this.produits = produits;
         this.taillesSelectionnees = new String[produits.size()];
+        this.zoomActif = new boolean[produits.size()];
         for (int i = 0; i < taillesSelectionnees.length; i++) {
             taillesSelectionnees[i] = TAILLE_PAR_DEFAUT;
         }
@@ -50,6 +58,12 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
         Produit produit = produits.get(position);
         holder.nomProduit.setText(produit.getNom());
         holder.imageProduit.setImageResource(produit.getImageResId());
+        // Remet l'image à son état zoomé/normal réel pour CETTE position,
+        // car la vue peut avoir été recyclée depuis un autre produit.
+        holder.imageProduit.clearAnimation();
+        float echelle = zoomActif[position] ? 1.3f : 1.0f;
+        holder.imageProduit.setScaleX(echelle);
+        holder.imageProduit.setScaleY(echelle);
 
         if (produit.estRepas()) {
             holder.ligneTaille.setVisibility(View.VISIBLE);
@@ -85,6 +99,23 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
                     : produit.getNom() + " ajouté au panier";
             Toast.makeText(v.getContext(), message, Toast.LENGTH_SHORT).show();
         });
+
+        // Double-tap sur l'image : zoome (agrandit) ou dézoome, selon l'état
+        // courant. Utilise le détecteur de gestes centralisé plutôt que de
+        // gérer les MotionEvent à la main ici.
+        GestionnaireGestes gestionnaireGestes = new GestionnaireGestes(
+                holder.imageProduit.getContext(),
+                new GestionnaireGestes.Callback() {
+                    @Override
+                    public void onDoubleTap() {
+                        boolean zoomer = !zoomActif[position];
+                        zoomActif[position] = zoomer;
+                        int animation = zoomer ? R.anim.zoom_in : R.anim.zoom_out;
+                        holder.imageProduit.startAnimation(
+                                AnimationUtils.loadAnimation(holder.imageProduit.getContext(), animation));
+                    }
+                });
+        holder.imageProduit.setOnTouchListener((v, event) -> gestionnaireGestes.onTouchEvent(event));
     }
 
     /** Met à jour le prix affiché et l'apparence des 3 boutons de taille selon la sélection. */

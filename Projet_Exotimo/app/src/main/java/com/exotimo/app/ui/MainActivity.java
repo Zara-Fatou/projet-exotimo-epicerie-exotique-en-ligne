@@ -2,7 +2,10 @@ package com.exotimo.app.ui;
 
 
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.appcompat.widget.Toolbar;
 
@@ -57,6 +60,15 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
         navView.setNavigationItemSelectedListener(this);
 
+        ImageView iconProfilToolbar = findViewById(R.id.icon_profil_toolbar);
+        if (iconProfilToolbar != null) {
+            iconProfilToolbar.setOnClickListener(v -> {
+                if (GestionnaireSession.estConnecte()) {
+                    navigateToProfile();
+                }
+            });
+        }
+
         if (savedInstanceState == null){
             if (GestionnaireSession.estConnecte()) {
                 getSupportFragmentManager().beginTransaction()
@@ -68,6 +80,29 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                         .commit();
             }
             navView.setCheckedItem(R.id.nav_accueil);
+        }
+
+        updateMenuVisibility();
+    }
+
+    public void updateMenuVisibility() {
+        NavigationView navView = findViewById(R.id.nav_view);
+        if (navView != null) {
+            Menu menu = navView.getMenu();
+            boolean estConnecte = GestionnaireSession.estConnecte();
+
+            if (menu.findItem(R.id.nav_catalogue) != null) menu.findItem(R.id.nav_catalogue).setVisible(estConnecte);
+            if (menu.findItem(R.id.nav_panier) != null) menu.findItem(R.id.nav_panier).setVisible(estConnecte);
+            if (menu.findItem(R.id.nav_commandes) != null) menu.findItem(R.id.nav_commandes).setVisible(estConnecte);
+            if (menu.findItem(R.id.nav_points) != null) menu.findItem(R.id.nav_points).setVisible(estConnecte);
+            if (menu.findItem(R.id.nav_profil) != null) menu.findItem(R.id.nav_profil).setVisible(estConnecte);
+            if (menu.findItem(R.id.nav_parametres) != null) menu.findItem(R.id.nav_parametres).setVisible(estConnecte);
+            if (menu.findItem(R.id.nav_deconnexion) != null) menu.findItem(R.id.nav_deconnexion).setVisible(estConnecte);
+        }
+        
+        ImageView iconProfilToolbar = findViewById(R.id.icon_profil_toolbar);
+        if (iconProfilToolbar != null) {
+            iconProfilToolbar.setVisibility(GestionnaireSession.estConnecte() ? View.VISIBLE : View.GONE);
         }
     }
 
@@ -102,8 +137,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             // TODO: ecran Parametres,A creer plus tard
 
         } else if (id==R.id.nav_deconnexion) {
-            //TODO : GestionnaireSession a complter.
-
+            logout();
+            return true;
         }
 
         if (fragment != null){
@@ -199,12 +234,11 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     
     public void logout() {
-    // TODO: Implémenter la déconnexion
-    // Par exemple :
-    // getSharedPreferences("SESSION", MODE_PRIVATE).edit().clear().apply();
-    // startActivity(new Intent(this, LoginActivity.class));
-    // finish();
-}
+        GestionnaireSession.deconnecter();
+        updateMenuVisibility();
+        chargerFragment(new HomeFragment());
+        Toast.makeText(this, "Vous avez été déconnecté", Toast.LENGTH_SHORT).show();
+    }
 
 
 

@@ -8,7 +8,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import android.widget.TextView;
 import com.exotimo.app.R;
+import com.exotimo.app.modeles.Utilisateur;
+import com.exotimo.app.services.ServiceUtilisateur;
 
 public class PointFragment extends Fragment {
 
@@ -23,9 +26,19 @@ public class PointFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        android.widget.TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
         if (toolbarTitle != null) {
             toolbarTitle.setText(R.string.mes_points);
+        }
+
+        TextView valeurPoints = view.findViewById(R.id.valeur_points);
+        ServiceUtilisateur service = new ServiceUtilisateur(requireContext());
+        Utilisateur user = service.getUtilisateurConnecte();
+
+        if (user != null) {
+            valeurPoints.setText(String.valueOf(user.getPoints()));
+        } else {
+            valeurPoints.setText("0");
         }
     }
 }

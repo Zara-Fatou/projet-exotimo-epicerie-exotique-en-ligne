@@ -12,6 +12,10 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import android.widget.ImageButton;
 import android.widget.TextView;
+import android.view.MotionEvent;
+import android.view.animation.AnimationUtils;
+
+import com.exotimo.app.gestes.GestionnaireGestes;
 
 import com.exotimo.app.R;
 import com.exotimo.app.ui.MainActivity;
@@ -34,6 +38,9 @@ public class CatalogueFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // Animation d'entrée de l'écran (fondu + léger glissement vers le haut).
+        view.startAnimation(AnimationUtils.loadAnimation(requireContext(), R.anim.apparition));
 
         RecyclerView listeProduits = view.findViewById(R.id.liste_produits);
         listeProduits.setLayoutManager(new GridLayoutManager(getContext(), 2));
@@ -73,5 +80,31 @@ public class CatalogueFragment extends Fragment {
             adapter = new ProduitAdapter(serviceProduits.obtenirCatalogueEpicerie());
         }
         listeProduits.setAdapter(adapter);
+
+        GestionnaireGestes gestionnaireGestes = new GestionnaireGestes(requireContext(), new GestionnaireGestes.Callback() {
+            @Override
+            public void onSwipeDroite() {
+                if (getActivity() != null) {
+                    getActivity().onBackPressed();
+                }
+            }
+
+            @Override
+            public void onSwipeGauche() {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).navigateToCart();
+                }
+            }
+        });
+
+        view.setOnTouchListener((v, event) -> {
+            gestionnaireGestes.onTouchEvent(event);
+            return true;
+        });
+
+        listeProduits.setOnTouchListener((v, event) -> {
+            gestionnaireGestes.onTouchEvent(event);
+            return false;
+        });
     }
 }

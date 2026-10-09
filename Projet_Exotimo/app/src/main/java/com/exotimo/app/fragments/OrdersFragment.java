@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import android.widget.TextView;
 
+import com.exotimo.app.R;
 import com.exotimo.app.adapters.CommandeAdapter;
 import com.exotimo.app.databinding.FragmentOrdersBinding;
 import com.exotimo.app.modeles.Commande;

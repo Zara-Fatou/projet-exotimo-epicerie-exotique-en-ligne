@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.widget.TextView;
 import android.widget.Toast;
+import android.app.AlertDialog;
 
 import com.exotimo.app.R;
 import com.exotimo.app.adapters.PanierAdapter;
@@ -70,17 +71,24 @@ public class PanierFragment extends Fragment implements PanierAdapter.OnArticleC
                 return;
             }
 
-            ServiceCommandes serviceCommandes = new ServiceCommandes(requireContext());
-            long idCommande = serviceCommandes.passerCommande(idUtilisateur, articles);
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("Passez à la caisse")
+                    .setMessage("Voulez-vous vraiment valider cette commande ?")
+                    .setPositiveButton("Oui", (dialog, which) -> {
+                        ServiceCommandes serviceCommandes = new ServiceCommandes(requireContext());
+                        long idCommande = serviceCommandes.passerCommande(idUtilisateur, articles);
 
-            if (idCommande != -1) {
-                Toast.makeText(getContext(), "Commande validée !", Toast.LENGTH_SHORT).show();
-                GestionnairePanier.viderPanier();
-                adapter.notifyDataSetChanged();
-                mettreAJourTotaux();
-            } else {
-                Toast.makeText(getContext(), "Erreur lors de la commande", Toast.LENGTH_SHORT).show();
-            }
+                        if (idCommande != -1) {
+                            Toast.makeText(getContext(), "Commande validée !", Toast.LENGTH_SHORT).show();
+                            GestionnairePanier.viderPanier();
+                            adapter.notifyDataSetChanged();
+                            mettreAJourTotaux();
+                        } else {
+                            Toast.makeText(getContext(), "Erreur lors de la commande", Toast.LENGTH_SHORT).show();
+                        }
+                    })
+                    .setNegativeButton("Non", null)
+                    .show();
         });
 
         mettreAJourTotaux();

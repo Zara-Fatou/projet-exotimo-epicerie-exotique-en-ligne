@@ -48,6 +48,17 @@
 
             </LinearLayout>
 
+            <ImageView
+                android:id="@+id/icon_profil_toolbar"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="16dp"
+                android:src="@drawable/ic_nav_profil"
+                android:contentDescription="@string/profil"
+                app:tint="@android:color/white"
+                android:visibility="gone" />
+
         </androidx.appcompat.widget.Toolbar>
 
 

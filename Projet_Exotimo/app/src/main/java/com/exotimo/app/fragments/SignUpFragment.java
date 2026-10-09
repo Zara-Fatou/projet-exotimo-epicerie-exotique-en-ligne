@@ -95,6 +95,10 @@ public class SignUpFragment extends Fragment {
                     GestionnaireSession.connecter((int) id);
                     Toast.makeText(getContext(), "Inscription réussie", Toast.LENGTH_SHORT).show();
 
+                    if (getActivity() instanceof com.exotimo.app.ui.MainActivity) {
+                        ((com.exotimo.app.ui.MainActivity) getActivity()).updateMenuVisibility();
+                    }
+
                     getParentFragmentManager()
                             .beginTransaction()
                             .replace(R.id.fragment_container, new ChoixServiceFragment())
