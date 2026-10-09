@@ -16,7 +16,7 @@ import android.widget.TextView;
 import com.exotimo.app.R;
 import com.exotimo.app.ui.MainActivity;
 import com.exotimo.app.adapters.ProduitAdapter;
-import com.exotimo.app.utilitaires.DonneesDemo;
+import com.exotimo.app.services.ServiceProduits;
 import com.exotimo.app.utilitaires.GestionnaireSession;
 import com.exotimo.app.utilitaires.TypeService;
 
@@ -38,6 +38,11 @@ public class CatalogueFragment extends Fragment {
         RecyclerView listeProduits = view.findViewById(R.id.liste_produits);
         listeProduits.setLayoutManager(new GridLayoutManager(getContext(), 2));
 
+        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        if (toolbarTitle != null) {
+            toolbarTitle.setText(R.string.catalogue);
+        }
+
         ImageButton btnRetour = view.findViewById(R.id.btn_retour_choix);
         if (btnRetour != null) {
             btnRetour.setOnClickListener(v -> {
@@ -46,7 +51,7 @@ public class CatalogueFragment extends Fragment {
                 }
             });
         }
-        
+
         ImageButton btnAllerPanier = view.findViewById(R.id.btn_aller_panier);
         if (btnAllerPanier != null) {
             btnAllerPanier.setOnClickListener(v -> {
@@ -55,16 +60,17 @@ public class CatalogueFragment extends Fragment {
                 }
             });
         }
-        
+
         TextView tvTitre = view.findViewById(R.id.tv_titre_catalogue);
 
+        ServiceProduits serviceProduits = new ServiceProduits(requireContext());
         ProduitAdapter adapter;
         if (GestionnaireSession.getServiceChoisi() == TypeService.RESTAURANT) {
             if (tvTitre != null) tvTitre.setText("Catalogue Restaurant");
-            adapter = new ProduitAdapter(DonneesDemo.creerCatalogueRestaurant());
+            adapter = new ProduitAdapter(serviceProduits.obtenirCatalogueRestaurant());
         } else {
             if (tvTitre != null) tvTitre.setText("Catalogue Épicerie");
-            adapter = new ProduitAdapter(DonneesDemo.creerCatalogueEpicerie());
+            adapter = new ProduitAdapter(serviceProduits.obtenirCatalogueEpicerie());
         }
         listeProduits.setAdapter(adapter);
     }

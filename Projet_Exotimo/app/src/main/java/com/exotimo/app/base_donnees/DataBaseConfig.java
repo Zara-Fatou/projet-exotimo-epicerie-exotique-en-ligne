@@ -3,7 +3,8 @@ package com.exotimo.app.base_donnees;
 public class DataBaseConfig {
 
     public static final String NOM_BASE_DONNEES = "exotimo.db";
-    public static final int VERSION_BASE_DONNEES = 1;
+    public static final int VERSION_BASE_DONNEES = 2;
+
 
     // Table Utilisateurs
     public static final String TABLE_UTILISATEURS = "utilisateurs";

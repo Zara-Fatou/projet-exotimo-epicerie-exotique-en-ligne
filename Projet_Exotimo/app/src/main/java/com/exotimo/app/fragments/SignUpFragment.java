@@ -119,4 +119,13 @@ public class SignUpFragment extends Fragment {
 
         return root;
     }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @androidx.annotation.Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        if (toolbarTitle != null) {
+            toolbarTitle.setText(R.string.titre_inscription);
+        }
+    }
 }

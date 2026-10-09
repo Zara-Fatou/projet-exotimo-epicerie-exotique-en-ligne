@@ -36,6 +36,16 @@
             android:ellipsize="end" />
 
         <TextView
+            android:id="@+id/taille_article"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Taille : Moyen"
+            android:textColor="@color/brun_cacao"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/prix_article"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

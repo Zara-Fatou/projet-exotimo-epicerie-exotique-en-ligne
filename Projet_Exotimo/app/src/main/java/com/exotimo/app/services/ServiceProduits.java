@@ -1,19 +1,29 @@
 package com.exotimo.app.services;
 
+import android.content.Context;
+
+import com.exotimo.app.base_donnees.DataBaseManager;
 import com.exotimo.app.modeles.Produit;
-import java.util.ArrayList;
+
 import java.util.List;
 
 public class ServiceProduits {
-    private final List<Produit> produitsBDD = new ArrayList<>();
 
+    private final DataBaseManager dataBaseManager;
 
-    public ServiceProduits() {
-        initialiserProduitsDemo();
+    public ServiceProduits(Context context) {
+        this.dataBaseManager = DataBaseManager.getInstance(context);
     }
 
-    private void initialiserProduitsDemo() {
-        // TODO: Initialize products
+    public List<Produit> obtenirCatalogueEpicerie() {
+        return dataBaseManager.obtenirProduitsParCategorie(Produit.CATEGORIE_EPICERIE);
     }
 
+    public List<Produit> obtenirCatalogueRestaurant() {
+        return dataBaseManager.obtenirProduitsParCategorie(Produit.CATEGORIE_REPAS);
+    }
+
+    public Produit obtenirProduitParId(int id) {
+        return dataBaseManager.obtenirProduitParId(id);
+    }
 }

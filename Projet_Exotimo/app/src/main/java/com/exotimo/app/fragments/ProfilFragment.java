@@ -19,4 +19,13 @@ public class ProfilFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_profil, container, false);
     }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        android.widget.TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        if (toolbarTitle != null) {
+            toolbarTitle.setText(R.string.profil);
+        }
+    }
 }

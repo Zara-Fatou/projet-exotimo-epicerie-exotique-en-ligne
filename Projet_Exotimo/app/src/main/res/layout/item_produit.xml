@@ -28,6 +28,79 @@
         android:maxLines="2"
         android:ellipsize="end" />
 
+    <!--
+         Sélecteur de taille : visible seulement pour les plats (Repas).
+         Les produits d'épicerie sont vendus à l'unité/au poids, donc pas
+         de taille pour eux (voir Produit.estRepas() / adapters.ProduitAdapter).
+    -->
+    <LinearLayout
+        android:id="@+id/ligne_taille"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_taille_petit"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:text="P"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:contentDescription="Petit"
+            android:background="@drawable/bg_bouton_contour"
+            android:textColor="@color/vert_foret"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btn_taille_moyen"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:text="M"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:contentDescription="Moyen"
+            android:background="@drawable/bg_bouton_vert"
+            android:textColor="@color/creme_ivoire"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btn_taille_grand"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
+            android:layout_weight="1"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:text="G"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:contentDescription="Grand"
+            android:background="@drawable/bg_bouton_contour"
+            android:textColor="@color/vert_foret"
+            app:backgroundTint="@null" />
+
+    </LinearLayout>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

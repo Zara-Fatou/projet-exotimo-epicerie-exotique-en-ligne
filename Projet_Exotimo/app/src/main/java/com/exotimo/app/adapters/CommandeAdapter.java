@@ -3,11 +3,24 @@ package com.exotimo.app.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.exotimo.app.R;
+import com.exotimo.app.modeles.Commande;
+
+import java.util.List;
+import java.util.Locale;
 
 public class CommandeAdapter extends RecyclerView.Adapter<CommandeAdapter.CommandeViewHolder> {
+
+    private final List<Commande> commandes;
+
+    public CommandeAdapter(List<Commande> commandes) {
+        this.commandes = commandes;
+    }
 
     @NonNull
     @Override
@@ -18,18 +31,37 @@ public class CommandeAdapter extends RecyclerView.Adapter<CommandeAdapter.Comman
 
     @Override
     public void onBindViewHolder(@NonNull CommandeViewHolder holder, int position) {
-        // TODO: Lier les données de la commande
+        Commande commande = commandes.get(position);
+
+        holder.numeroCommande.setText("Commande #" + commande.getId());
+        holder.statutCommande.setText(commande.getStatut());
+        holder.dateCommande.setText(commande.getDate());
+
+        int nbArticles = commande.getArticles().size();
+        holder.resumeArticles.setText(nbArticles + (nbArticles > 1 ? " articles" : " article"));
+        holder.totalCommande.setText(String.format(Locale.CANADA, "%.2f $", commande.getMontantPaye()));
     }
 
     @Override
     public int getItemCount() {
-        return 0; // TODO: Remplacer par la taille de la liste de commandes
+        return commandes.size();
     }
 
     public static class CommandeViewHolder extends RecyclerView.ViewHolder {
+
+        TextView numeroCommande;
+        TextView statutCommande;
+        TextView dateCommande;
+        TextView resumeArticles;
+        TextView totalCommande;
+
         public CommandeViewHolder(@NonNull View itemView) {
             super(itemView);
-            // TODO: Initialiser les vues (findViewById)
+            numeroCommande = itemView.findViewById(R.id.numero_commande);
+            statutCommande = itemView.findViewById(R.id.statut_commande);
+            dateCommande = itemView.findViewById(R.id.date_commande);
+            resumeArticles = itemView.findViewById(R.id.resume_articles);
+            totalCommande = itemView.findViewById(R.id.total_commande);
         }
     }
 }

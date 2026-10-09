@@ -32,6 +32,11 @@ public class LoginFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        if (toolbarTitle != null) {
+            toolbarTitle.setText(R.string.titre_connexion);
+        }
+
         EditText champCourriel = view.findViewById(R.id.champ_courriel);
         EditText champMotDePasse = view.findViewById(R.id.champ_mot_de_passe);
         Button boutonSeConnecter = view.findViewById(R.id.btn_se_connecter);

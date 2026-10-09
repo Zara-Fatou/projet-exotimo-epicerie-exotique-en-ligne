@@ -48,6 +48,15 @@ public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierView
         holder.imageArticle.setImageResource(produit.getImageResId());
         holder.quantiteArticle.setText(String.valueOf(article.getQuantite()));
 
+        // La taille n'a de sens que pour un plat (Repas) ; un produit
+        // d'épicerie n'a pas de taille (article.getTaille() est null).
+        if (produit.estRepas() && article.getTaille() != null) {
+            holder.tailleArticle.setVisibility(View.VISIBLE);
+            holder.tailleArticle.setText("Taille : " + article.getTaille());
+        } else {
+            holder.tailleArticle.setVisibility(View.GONE);
+        }
+
         holder.btnDiminuer.setOnClickListener(v -> {
             int qte = article.getQuantite();
             if (qte > 1) {
@@ -78,6 +87,7 @@ public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierView
 
         ImageView imageArticle;
         TextView nomArticle;
+        TextView tailleArticle;
         TextView prixArticle;
         TextView quantiteArticle;
         Button btnDiminuer;
@@ -87,6 +97,7 @@ public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierView
             super(itemView);
             imageArticle = itemView.findViewById(R.id.image_article);
             nomArticle = itemView.findViewById(R.id.nom_article);
+            tailleArticle = itemView.findViewById(R.id.taille_article);
             prixArticle = itemView.findViewById(R.id.prix_article);
             quantiteArticle = itemView.findViewById(R.id.quantite_article);
             btnDiminuer = itemView.findViewById(R.id.btn_diminuer);

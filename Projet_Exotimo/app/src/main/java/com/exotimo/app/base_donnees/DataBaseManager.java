@@ -6,7 +6,16 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.exotimo.app.modeles.ArticleCommande;
+import com.exotimo.app.modeles.Commande;
+import com.exotimo.app.modeles.Epicerie;
+import com.exotimo.app.modeles.Produit;
+import com.exotimo.app.modeles.Repas;
 import com.exotimo.app.modeles.Utilisateur;
+import com.exotimo.app.utilitaires.DonneesDemo;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class DataBaseManager extends SQLiteOpenHelper {
 
@@ -65,6 +74,8 @@ public class DataBaseManager extends SQLiteOpenHelper {
                 DataBaseConfig.TABLE_COMMANDES + "(" + DataBaseConfig.COL_CMD_ID + "), " +
                 "FOREIGN KEY(" + DataBaseConfig.COL_ART_ID_PRODUIT + ") REFERENCES " +
                 DataBaseConfig.TABLE_PRODUITS + "(" + DataBaseConfig.COL_PROD_ID + "))");
+
+        seedProduitsInitiaux(db);
     }
 
     @Override
@@ -75,6 +86,8 @@ public class DataBaseManager extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_UTILISATEURS);
         onCreate(db);
     }
+
+    // ---------- Utilisateurs ----------
 
     public boolean checkUserEmail(String email) {
         SQLiteDatabase db = this.getReadableDatabase();
@@ -93,8 +106,6 @@ public class DataBaseManager extends SQLiteOpenHelper {
         values.put(DataBaseConfig.COL_UTIL_NOM, nom);
         values.put(DataBaseConfig.COL_UTIL_EMAIL, email);
         values.put(DataBaseConfig.COL_UTIL_PASSWORD, password);
-        // Note: typeUtilisateur n'est pas dans la table utilisateurs par defaut,
-        // je l'ignore ou on l'ajoute plus tard si necessaire.
         return db.insert(DataBaseConfig.TABLE_UTILISATEURS, null, values);
     }
 
@@ -113,27 +124,6 @@ public class DataBaseManager extends SQLiteOpenHelper {
         return id;
     }
 
-    public Utilisateur obtenirUtilisateurParEmail(String email) {
-        SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS, null,
-                DataBaseConfig.COL_UTIL_EMAIL + "=?", new String[]{email},
-                null, null, null);
-
-        Utilisateur utilisateur = null;
-        if (cursor.moveToFirst()) {
-            utilisateur = new Utilisateur();
-            utilisateur.setId(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ID)));
-            utilisateur.setNom(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_NOM)));
-            utilisateur.setEmail(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_EMAIL)));
-            utilisateur.setPassword(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_PASSWORD)));
-            utilisateur.setAdresse(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ADRESSE)));
-            utilisateur.setTelephone(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_TELEPHONE)));
-            utilisateur.setPoints(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_POINTS)));
-        }
-        cursor.close();
-        return utilisateur;
-    }
-
     public Utilisateur obtenirUtilisateurParId(int id) {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS, null,
@@ -142,16 +132,35 @@ public class DataBaseManager extends SQLiteOpenHelper {
 
         Utilisateur utilisateur = null;
         if (cursor.moveToFirst()) {
-            utilisateur = new Utilisateur();
-            utilisateur.setId(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ID)));
-            utilisateur.setNom(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_NOM)));
-            utilisateur.setEmail(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_EMAIL)));
-            utilisateur.setPassword(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_PASSWORD)));
-            utilisateur.setAdresse(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ADRESSE)));
-            utilisateur.setTelephone(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_TELEPHONE)));
-            utilisateur.setPoints(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_POINTS)));
+            utilisateur = creerUtilisateurDepuisCursor(cursor);
         }
         cursor.close();
+        return utilisateur;
+    }
+
+    public Utilisateur obtenirUtilisateurParEmail(String email) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(DataBaseConfig.TABLE_UTILISATEURS, null,
+                DataBaseConfig.COL_UTIL_EMAIL + "=?", new String[]{email},
+                null, null, null);
+
+        Utilisateur utilisateur = null;
+        if (cursor.moveToFirst()) {
+            utilisateur = creerUtilisateurDepuisCursor(cursor);
+        }
+        cursor.close();
+        return utilisateur;
+    }
+
+    private Utilisateur creerUtilisateurDepuisCursor(Cursor cursor) {
+        Utilisateur utilisateur = new Utilisateur();
+        utilisateur.setId(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ID)));
+        utilisateur.setNom(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_NOM)));
+        utilisateur.setEmail(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_EMAIL)));
+        utilisateur.setPassword(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_PASSWORD)));
+        utilisateur.setAdresse(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_ADRESSE)));
+        utilisateur.setTelephone(cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_TELEPHONE)));
+        utilisateur.setPoints(cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_UTIL_POINTS)));
         return utilisateur;
     }
 
@@ -173,5 +182,143 @@ public class DataBaseManager extends SQLiteOpenHelper {
         int lignesAffectees = db.update(DataBaseConfig.TABLE_UTILISATEURS, values,
                 DataBaseConfig.COL_UTIL_ID + "=?", new String[]{String.valueOf(id)});
         return lignesAffectees > 0;
+    }
+
+    // ---------- Produits ----------
+
+    private void seedProduitsInitiaux(SQLiteDatabase db) {
+        for (Produit produit : DonneesDemo.creerCatalogueRestaurant()) {
+            insererProduitDansDb(db, produit);
+        }
+        for (Produit produit : DonneesDemo.creerCatalogueEpicerie()) {
+            insererProduitDansDb(db, produit);
+        }
+    }
+
+    private void insererProduitDansDb(SQLiteDatabase db, Produit produit) {
+        ContentValues values = new ContentValues();
+        values.put(DataBaseConfig.COL_PROD_NOM, produit.getNom());
+        values.put(DataBaseConfig.COL_PROD_PRIX_BASE, produit.getPrixBase());
+        values.put(DataBaseConfig.COL_PROD_IMAGE_RES_ID, produit.getImageResId());
+        values.put(DataBaseConfig.COL_PROD_CATEGORIE, produit.getCategorie());
+
+        if (produit instanceof Epicerie) {
+            values.put(DataBaseConfig.COL_PROD_UNITE, ((Epicerie) produit).getUnite());
+        } else if (produit instanceof Repas) {
+            values.put(DataBaseConfig.COL_PROD_TEMPS_PREPARATION, ((Repas) produit).getTempsPreparationMinutes());
+        }
+        db.insert(DataBaseConfig.TABLE_PRODUITS, null, values);
+    }
+
+    public List<Produit> obtenirProduitsParCategorie(String categorie) {
+        List<Produit> produits = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(DataBaseConfig.TABLE_PRODUITS, null,
+                DataBaseConfig.COL_PROD_CATEGORIE + "=?", new String[]{categorie},
+                null, null, null);
+
+        while (cursor.moveToNext()) {
+            produits.add(creerProduitDepuisCursor(cursor));
+        }
+        cursor.close();
+        return produits;
+    }
+
+    public Produit obtenirProduitParId(int id) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(DataBaseConfig.TABLE_PRODUITS, null,
+                DataBaseConfig.COL_PROD_ID + "=?", new String[]{String.valueOf(id)},
+                null, null, null);
+
+        Produit produit = null;
+        if (cursor.moveToFirst()) {
+            produit = creerProduitDepuisCursor(cursor);
+        }
+        cursor.close();
+        return produit;
+    }
+
+    // on reconstruit soit une Epicerie soit un Repas selon la
+    // colonne categorie, et le reste de l'appli ne manipule plus qu'un Produit.
+    private Produit creerProduitDepuisCursor(Cursor cursor) {
+        int id = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_ID));
+        String nom = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_NOM));
+        double prixBase = cursor.getDouble(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_PRIX_BASE));
+        int imageResId = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_IMAGE_RES_ID));
+        String categorie = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_CATEGORIE));
+
+        if (Produit.CATEGORIE_REPAS.equals(categorie)) {
+            int temps = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_TEMPS_PREPARATION));
+            return new Repas(id, nom, prixBase, imageResId, temps);
+        } else {
+            String unite = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_UNITE));
+            return new Epicerie(id, nom, prixBase, imageResId, unite);
+        }
+    }
+
+    // ---------- Commandes ----------
+
+    public long insererCommande(int idClient, double montantPaye, String statut, String date) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(DataBaseConfig.COL_CMD_ID_CLIENT, idClient);
+        values.put(DataBaseConfig.COL_CMD_MONTANT_PAYE, montantPaye);
+        values.put(DataBaseConfig.COL_CMD_STATUT, statut);
+        values.put(DataBaseConfig.COL_CMD_DATE, date);
+        return db.insert(DataBaseConfig.TABLE_COMMANDES, null, values);
+    }
+
+    public long insererArticleCommande(int idCommande, int idProduit, int quantite, String taille) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(DataBaseConfig.COL_ART_ID_COMMANDE, idCommande);
+        values.put(DataBaseConfig.COL_ART_ID_PRODUIT, idProduit);
+        values.put(DataBaseConfig.COL_ART_QUANTITE, quantite);
+        values.put(DataBaseConfig.COL_ART_TAILLE, taille);
+        return db.insert(DataBaseConfig.TABLE_ARTICLES_COMMANDE, null, values);
+    }
+
+    public List<Commande> obtenirCommandesParClient(int idClient) {
+        List<Commande> commandes = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(DataBaseConfig.TABLE_COMMANDES, null,
+                DataBaseConfig.COL_CMD_ID_CLIENT + "=?", new String[]{String.valueOf(idClient)},
+                null, null, DataBaseConfig.COL_CMD_ID + " DESC");
+
+        while (cursor.moveToNext()) {
+            int id = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_ID));
+            double montantPaye = cursor.getDouble(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_MONTANT_PAYE));
+            String statut = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_STATUT));
+            String date = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_DATE));
+            Commande commande = new Commande(id, idClient, montantPaye, statut, date);
+
+            for (ArticleCommande article : obtenirArticlesParCommande(id)) {
+                commande.ajouterArticle(article);
+            }
+            commandes.add(commande);
+        }
+        cursor.close();
+        return commandes;
+    }
+
+    public List<ArticleCommande> obtenirArticlesParCommande(int idCommande) {
+        List<ArticleCommande> articles = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(DataBaseConfig.TABLE_ARTICLES_COMMANDE, null,
+                DataBaseConfig.COL_ART_ID_COMMANDE + "=?", new String[]{String.valueOf(idCommande)},
+                null, null, null);
+
+        while (cursor.moveToNext()) {
+            int idProduit = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_ART_ID_PRODUIT));
+            int quantite = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_ART_QUANTITE));
+            String taille = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_ART_TAILLE));
+
+            Produit produit = obtenirProduitParId(idProduit);
+            if (produit != null) {
+                articles.add(new ArticleCommande(produit, quantite, taille));
+            }
+        }
+        cursor.close();
+        return articles;
     }
 }
