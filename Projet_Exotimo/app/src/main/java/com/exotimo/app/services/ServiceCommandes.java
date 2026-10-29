@@ -13,21 +13,29 @@ import java.util.Locale;
 
 public class ServiceCommandes {
 
+    private final Context context;
     private final DataBaseManager dataBaseManager;
 
     public ServiceCommandes(Context context) {
+        this.context = context;
         this.dataBaseManager = DataBaseManager.getInstance(context);
     }
 
     public long passerCommande(int idClient, List<ArticleCommande> articles) {
+        return passerCommande(idClient, articles, 5.00);
+    }
+
+    public long passerCommande(int idClient, List<ArticleCommande> articles, double fraisLivraison) {
         if (articles == null || articles.isEmpty()) {
             return -1;
         }
 
-        double total = 0;
+        double sousTotal = 0;
         for (ArticleCommande article : articles) {
-            total += article.getSousTotal();
+            sousTotal += article.getSousTotal();
         }
+
+        double total = sousTotal + (sousTotal > 0 ? fraisLivraison : 0.0);
 
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.CANADA).format(new Date());
         long idCommande = dataBaseManager.insererCommande(idClient, total, "En attente", date);
@@ -36,6 +44,13 @@ public class ServiceCommandes {
             for (ArticleCommande article : articles) {
                 dataBaseManager.insererArticleCommande((int) idCommande,
                         article.getProduit().getId(), article.getQuantite(), article.getTaille());
+            }
+
+            // Programme de fidélité : 10 $ = 100 points (10 points par dollar)
+            int pointsGagnes = (int) Math.round(sousTotal * 10);
+            if (pointsGagnes > 0 && context != null) {
+                ServiceUtilisateur serviceUtilisateur = new ServiceUtilisateur(context);
+                serviceUtilisateur.crediterPoints(idClient, pointsGagnes);
             }
         }
         return idCommande;

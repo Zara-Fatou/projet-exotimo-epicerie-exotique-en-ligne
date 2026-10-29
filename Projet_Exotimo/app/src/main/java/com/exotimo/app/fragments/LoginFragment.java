@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment;
 import com.exotimo.app.R;
 import com.exotimo.app.services.ServiceAuthentification;
 import com.exotimo.app.utilitaires.GestionnaireSession;
+import com.exotimo.app.utilitaires.Validation;
 
 
 public class LoginFragment extends Fragment {
@@ -45,11 +46,27 @@ public class LoginFragment extends Fragment {
         ServiceAuthentification serviceAuth = new ServiceAuthentification(requireContext());
 
         boutonSeConnecter.setOnClickListener(v -> {
+            champCourriel.setError(null);
+            champMotDePasse.setError(null);
+
             String courriel = champCourriel.getText().toString().trim();
             String motDePasse = champMotDePasse.getText().toString().trim();
 
-            if (TextUtils.isEmpty(courriel) || TextUtils.isEmpty(motDePasse)) {
-                Toast.makeText(requireContext(), R.string.erreur_champs_vides, Toast.LENGTH_SHORT).show();
+            if (TextUtils.isEmpty(courriel)) {
+                champCourriel.setError(getString(R.string.erreur_champs_vides));
+                champCourriel.requestFocus();
+                return;
+            }
+
+            if (TextUtils.isEmpty(motDePasse)) {
+                champMotDePasse.setError(getString(R.string.erreur_champs_vides));
+                champMotDePasse.requestFocus();
+                return;
+            }
+
+            if (!Validation.estEmailValide(courriel)) {
+                champCourriel.setError("Adresse courriel invalide");
+                champCourriel.requestFocus();
                 return;
             }
 

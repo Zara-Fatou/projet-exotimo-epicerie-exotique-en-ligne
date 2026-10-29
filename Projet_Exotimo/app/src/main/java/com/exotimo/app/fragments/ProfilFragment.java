@@ -17,6 +17,10 @@ import com.exotimo.app.modeles.Utilisateur;
 import com.exotimo.app.services.ServiceUtilisateur;
 import com.exotimo.app.ui.MainActivity;
 
+import android.widget.EditText;
+import androidx.appcompat.app.AlertDialog;
+import com.exotimo.app.utilitaires.Validation;
+
 public class ProfilFragment extends Fragment {
 
     @Nullable
@@ -55,7 +59,39 @@ public class ProfilFragment extends Fragment {
         });
 
         btnModifier.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Fonctionnalité de modification à venir", Toast.LENGTH_SHORT).show();
+            if (user == null) {
+                Toast.makeText(requireContext(), "Aucun utilisateur connecté", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            EditText inputNom = new EditText(requireContext());
+            inputNom.setText(user.getNom());
+            inputNom.setHint("Nom complet");
+            if (user.getNom() != null) {
+                inputNom.setSelection(user.getNom().length());
+            }
+
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.modifier_profil)
+                    .setMessage("Modifier votre nom :")
+                    .setView(inputNom)
+                    .setPositiveButton("Enregistrer", (dialog, which) -> {
+                        String nouveauNom = inputNom.getText().toString().trim();
+                        if (Validation.estNomValide(nouveauNom)) {
+                            user.setNom(nouveauNom);
+                            boolean succes = service.modifierUtilisateur(user);
+                            if (succes) {
+                                tvNom.setText(nouveauNom);
+                                Toast.makeText(requireContext(), "Profil mis à jour !", Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(requireContext(), "Erreur lors de la mise à jour", Toast.LENGTH_SHORT).show();
+                            }
+                        } else {
+                            Toast.makeText(requireContext(), "Nom invalide : lettres et traits d'union uniquement", Toast.LENGTH_LONG).show();
+                        }
+                    })
+                    .setNegativeButton("Annuler", null)
+                    .show();
         });
     }
 }

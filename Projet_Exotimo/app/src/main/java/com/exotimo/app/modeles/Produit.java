@@ -51,7 +51,7 @@ public class Produit {
     }
 
     public  double getPrixParTaille(String taille){
-        if (!estRepas()) return prixBase;
+        if (!estRepas() || taille == null) return prixBase;
 
         switch (taille){
             case "Petit":

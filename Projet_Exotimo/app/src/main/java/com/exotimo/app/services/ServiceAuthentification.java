@@ -16,7 +16,7 @@ public class ServiceAuthentification {
         return dataBaseManager.checkUserEmail(email);
     }
 
-    // Retourne l'id du nouvel utilisateur, ou -1 si l'email existe déjà
+    // Retourne l'id du nouvel utilisateur, ou -1 si l'email existe deja
     public long inscrire(String nom, String email, String password) {
         if (dataBaseManager.checkUserEmail(email)) {
             return -1;

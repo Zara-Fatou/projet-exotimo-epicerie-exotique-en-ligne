@@ -32,7 +32,7 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
     // le choix de taille survive au recyclage des vues du RecyclerView.
     private final String[] taillesSelectionnees;
 
-    // Pareil pour l'état zoomé/dézoomé de l'image (voir onBindViewHolder) :
+    // Pareil pour l'état zoomé/dézoomé de l'image :
     // un double-tap sur l'image d'un produit l'agrandit, un second la ramène
     // à sa taille normale.
     private final boolean[] zoomActif;
@@ -58,7 +58,8 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
         Produit produit = produits.get(position);
         holder.nomProduit.setText(produit.getNom());
         holder.imageProduit.setImageResource(produit.getImageResId());
-        // Remet l'image à son état zoomé/normal réel pour CETTE position,
+
+        // Remet l'image à son état zoomé/normal réel pour cette position,
         // car la vue peut avoir été recyclée depuis un autre produit.
         holder.imageProduit.clearAnimation();
         float echelle = zoomActif[position] ? 1.3f : 1.0f;

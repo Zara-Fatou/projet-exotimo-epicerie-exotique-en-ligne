@@ -1,7 +1,5 @@
 package com.exotimo.app.utilitaires;
 
-import android.text.TextUtils;
-
 import java.util.regex.Pattern;
 
 public final class Validation {
@@ -10,7 +8,7 @@ public final class Validation {
 
     // Nom de personne : lettres, espaces, apostrophes, traits d'union
     private static final Pattern PATTERN_NOM =
-            Pattern.compile("^\\p{L}+([ '’-]\\p{L}+)*$");
+            Pattern.compile("^[\\p{L}]+([ '’-][\\p{L}]+)*$");
 
     // Nom d'entreprise : autorise aussi chiffres, & et points
     private static final Pattern PATTERN_ENTREPRISE =
@@ -27,7 +25,7 @@ public final class Validation {
             Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
     private static boolean correspond(String valeur, int longueurMax, Pattern pattern) {
-        if (TextUtils.isEmpty(valeur)) return false;
+        if (valeur == null || valeur.trim().isEmpty()) return false;
         String v = valeur.trim();
         return v.length() <= longueurMax && pattern.matcher(v).matches();
     }
@@ -57,7 +55,7 @@ public final class Validation {
     }
 
     public static boolean estMotDePasseValide(String motDePasse) {
-        if (TextUtils.isEmpty(motDePasse)) return false;
+        if (motDePasse == null) return false;
         int longueur = motDePasse.length();
         return longueur >= Constantes.LONGUEUR_MIN_MOT_DE_PASSE
                 && longueur <= Constantes.LONGUEUR_MAX_MOT_DE_PASSE;

@@ -25,7 +25,8 @@ public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.Cate
 
     @Override
     public int getItemCount() {
-        return 0; // TODO: Remplacer par la taille de la liste de catégories
+        return 0; 
+        // TODO: Remplacer par la taille de la liste de catégories
     }
 
     public static class CategorieViewHolder extends RecyclerView.ViewHolder {

@@ -58,22 +58,28 @@ public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierView
         }
 
         holder.btnDiminuer.setOnClickListener(v -> {
-            int qte = article.getQuantite();
+            int currentPos = holder.getBindingAdapterPosition();
+            if (currentPos == RecyclerView.NO_POSITION || currentPos >= articles.size()) return;
+            ArticleCommande item = articles.get(currentPos);
+            int qte = item.getQuantite();
             if (qte > 1) {
-                article.setQuantite(qte - 1);
-                notifyItemChanged(position);
+                item.setQuantite(qte - 1);
+                notifyItemChanged(currentPos);
                 listener.onArticleChanged();
             } else {
-                articles.remove(position);
-                notifyItemRemoved(position);
-                notifyItemRangeChanged(position, articles.size());
+                articles.remove(currentPos);
+                notifyItemRemoved(currentPos);
+                notifyItemRangeChanged(currentPos, articles.size() - currentPos);
                 listener.onArticleChanged();
             }
         });
 
         holder.btnAugmenter.setOnClickListener(v -> {
-            article.setQuantite(article.getQuantite() + 1);
-            notifyItemChanged(position);
+            int currentPos = holder.getBindingAdapterPosition();
+            if (currentPos == RecyclerView.NO_POSITION || currentPos >= articles.size()) return;
+            ArticleCommande item = articles.get(currentPos);
+            item.setQuantite(item.getQuantite() + 1);
+            notifyItemChanged(currentPos);
             listener.onArticleChanged();
         });
     }

@@ -48,6 +48,11 @@ public class SignUpFragment extends Fragment {
         buttonSignUp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                editTextNom.setError(null);
+                editTextEmail.setError(null);
+                editTextPassword.setError(null);
+                editTextConfirmPassword.setError(null);
+
                 String nom = editTextNom.getText().toString().trim();
                 String email = editTextEmail.getText().toString().trim();
                 String password = editTextPassword.getText().toString().trim();
@@ -55,36 +60,63 @@ public class SignUpFragment extends Fragment {
 
                 String typeUtilisateur = "particulier";
 
-                if (nom.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-                    Toast.makeText(getContext(), "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
+                if (nom.isEmpty()) {
+                    editTextNom.setError("Veuillez entrer votre nom");
+                    editTextNom.requestFocus();
+                    return;
+                }
+                if (email.isEmpty()) {
+                    editTextEmail.setError("Veuillez entrer votre adresse courriel");
+                    editTextEmail.requestFocus();
+                    return;
+                }
+                if (password.isEmpty()) {
+                    editTextPassword.setError("Veuillez entrer votre mot de passe");
+                    editTextPassword.requestFocus();
+                    return;
+                }
+                if (confirmPassword.isEmpty()) {
+                    editTextConfirmPassword.setError("Veuillez confirmer votre mot de passe");
+                    editTextConfirmPassword.requestFocus();
                     return;
                 }
 
                 boolean nomValide = typeUtilisateur.equals("entreprise") ? Validation.estNomEntrepriseValide(nom) : Validation.estNomValide(nom);
                 if (!nomValide) {
+                    editTextNom.setError("Le nom doit contenir uniquement des lettres et tirets");
+                    editTextNom.requestFocus();
                     Toast.makeText(getContext(), "Le nom est invalide", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!Validation.estEmailValide(email)) {
+                    editTextEmail.setError("L'adresse courriel est invalide");
+                    editTextEmail.requestFocus();
                     Toast.makeText(getContext(), "L'email est invalide", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!Validation.estMotDePasseValide(password)) {
-                    Toast.makeText(getContext(), "Le mot de passe doit faire entre " +
+                    String msg = "Le mot de passe doit faire entre " +
                             Constantes.LONGUEUR_MIN_MOT_DE_PASSE +
                             " et " + Constantes.LONGUEUR_MAX_MOT_DE_PASSE +
-                            " caractères", Toast.LENGTH_SHORT).show();
+                            " caractères";
+                    editTextPassword.setError(msg);
+                    editTextPassword.requestFocus();
+                    Toast.makeText(getContext(), msg, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!password.equals(confirmPassword)) {
+                    editTextConfirmPassword.setError("Les mots de passe ne correspondent pas");
+                    editTextConfirmPassword.requestFocus();
                     Toast.makeText(getContext(), "Les mots de passe ne correspondent pas", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (serviceAuthentification.emailDejaUtilise(email)) {
+                    editTextEmail.setError("Cet email est déjà utilisé");
+                    editTextEmail.requestFocus();
                     Toast.makeText(getContext(), "Cet email est déjà utilisé", Toast.LENGTH_SHORT).show();
                     return;
                 }
