@@ -119,11 +119,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         int id = item.getItemId();
 
         if (id==R.id.nav_accueil){
-            if (GestionnaireSession.estConnecte()) {
-                fragment = new ChoixServiceFragment();
-            } else {
-                fragment = new HomeFragment();
-            }
+            fragment = new HomeFragment();
         }else if (id==R.id.nav_catalogue){
             fragment = new ChoixServiceFragment();
         } else if (id==R.id.nav_panier) {

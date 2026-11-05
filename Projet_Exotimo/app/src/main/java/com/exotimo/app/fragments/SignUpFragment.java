@@ -138,7 +138,7 @@ public class SignUpFragment extends Fragment {
 
                             getParentFragmentManager()
                                     .beginTransaction()
-                                    .replace(R.id.fragment_container, new ChoixServiceFragment())
+                                    .replace(R.id.fragment_container, new HomeFragment())
                                     .commit();
                         } else {
                             Toast.makeText(getContext(), "Erreur d'inscription", Toast.LENGTH_SHORT).show();

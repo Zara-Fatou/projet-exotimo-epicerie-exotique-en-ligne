@@ -88,7 +88,7 @@ public class PanierFragment extends Fragment implements PanierAdapter.OnArticleC
 
             new AlertDialog.Builder(requireContext())
                     .setTitle("Passez à la caisse")
-                    .setMessage("Voulez-vous vraiment valider cette commande ?")
+                    .setMessage("Passez à la caisse.")
                     .setPositiveButton("Oui", (dialog, which) -> {
                         ServiceCommandes serviceCommandes = new ServiceCommandes(requireContext());
                         double sousTotal = GestionnairePanier.getTotal();

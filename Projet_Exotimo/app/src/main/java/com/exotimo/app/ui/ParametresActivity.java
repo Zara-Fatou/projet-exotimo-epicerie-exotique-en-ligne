@@ -2,6 +2,7 @@ package com.exotimo.app.ui;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.MotionEvent;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -26,6 +27,7 @@ import java.util.concurrent.Executors;
 
 import com.exotimo.app.R;
 import com.exotimo.app.base_donnees.DataBaseManager;
+import com.exotimo.app.gestes.GestionnaireGestes;
 import com.exotimo.app.modeles.Utilisateur;
 import com.exotimo.app.utilitaires.Constantes;
 import com.exotimo.app.utilitaires.GestionnaireSession;
@@ -54,6 +56,7 @@ public class ParametresActivity extends AppCompatActivity {
     private Switch switchTheme, switchNotifications;
     private Spinner spinnerLangue;
     private SharedPreferences prefs;
+    private GestionnaireGestes gestionnaireGestes;
 
     private int utilisateurId;
 
@@ -61,6 +64,18 @@ public class ParametresActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_parametres);
+
+        gestionnaireGestes = new GestionnaireGestes(this, new GestionnaireGestes.Callback() {
+            @Override
+            public void onSwipeDroite() {
+                finish();
+            }
+
+            @Override
+            public void onSwipeGauche() {
+                finish();
+            }
+        });
 
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
 
@@ -284,6 +299,14 @@ public class ParametresActivity extends AppCompatActivity {
         }
         lecteur.close();
         return resultat.toString();
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (gestionnaireGestes != null) {
+            gestionnaireGestes.onTouchEvent(ev);
+        }
+        return super.dispatchTouchEvent(ev);
     }
 
     @Override
