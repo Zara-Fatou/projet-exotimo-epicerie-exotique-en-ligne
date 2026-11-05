@@ -39,6 +39,7 @@
     <string name="commander">COMMANDER</string>
     <string name="voir_le_panier">Voir le panier</string>
     <string name="points_disponibles">points disponibles</string>
+    <string name="utiliser_vos_points">Utiliser vos points ?</string>
     <string name="comment_ca_marche">Comment ça marche</string>
     <string name="explication_points">10 $ dépensés = 100 points. 100 points = 0,75 $ de rabais sur votre prochaine commande.</string>
     <string name="modifier_profil">Modifier le profil</string>

@@ -3,6 +3,7 @@ package com.exotimo.app;
 import com.exotimo.app.modeles.ArticleCommande;
 import com.exotimo.app.modeles.Produit;
 import com.exotimo.app.modeles.Repas;
+import com.exotimo.app.utilitaires.Constantes;
 import com.exotimo.app.utilitaires.GestionnairePanier;
 
 import org.junit.Before;
@@ -65,5 +66,16 @@ public class GestionnairePanierTest {
         GestionnairePanier.ajouterProduit(p1, -3, null);
 
         assertTrue(GestionnairePanier.getArticles().isEmpty());
+    }
+
+    @Test
+    public void testProgrammePointsAccumulationEtUtilisation() {
+        // Accumulation : 10 $ dépensés = 100 points (10 points par dollar)
+        assertEquals(10, Constantes.POINTS_PAR_DOLLAR_DEPENSE);
+        assertEquals(100, (int) Math.round(10.0 * Constantes.POINTS_PAR_DOLLAR_DEPENSE));
+
+        // Utilisation : 100 points = 0,75 $ de rabais (0,0075 $ par point)
+        assertEquals(0.0075, Constantes.VALEUR_DOLLAR_PAR_POINT, 0.00001);
+        assertEquals(0.75, 100 * Constantes.VALEUR_DOLLAR_PAR_POINT, 0.0001);
     }
 }

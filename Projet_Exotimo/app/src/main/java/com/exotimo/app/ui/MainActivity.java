@@ -39,6 +39,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        GestionnaireSession.initialiser(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
@@ -132,9 +133,13 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         } else if (id==R.id.nav_points){
             fragment = new PointFragment();
         } else if (id==R.id.nav_profil) {
-            fragment = new ProfilFragment();
+            navigateToProfile();
+            drawerLayout.closeDrawers();
+            return true;
         } else if (id==R.id.nav_parametres) {
             startActivity(new Intent(this, ParametresActivity.class));
+            drawerLayout.closeDrawers();
+            return true;
         } else if (id==R.id.nav_deconnexion) {
             logout();
             return true;
@@ -224,16 +229,11 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     }
 
     public void navigateToProfile() {
-        getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.fragment_container, new ProfilFragment())
-                .addToBackStack(null)
-                .commit();
+        startActivity(new Intent(this, ParametresActivity.class));
     }
 
-    
     public void logout() {
-        GestionnaireSession.deconnecter();
+        GestionnaireSession.deconnecter(this);
         updateMenuVisibility();
         chargerFragment(new HomeFragment());
         Toast.makeText(this, "Vous avez été déconnecté", Toast.LENGTH_SHORT).show();

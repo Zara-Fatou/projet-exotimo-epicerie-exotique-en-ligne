@@ -17,11 +17,17 @@ public class Constantes {
     public static final int CODE_REQUETE_CONNEXION = 100;
     public static final int CODE_REQUETE_PAIEMENT = 200;
 
-    // --- Programme de points : 10$ dépensés = 100 points ---
+    // --- Programme de points ---
+    // Accumulation : 10 $ dépensés = 100 points (10 points par dollar)
     public static final double MONTANT_DOLLARS_REFERENCE = 10.0;
     public static final int POINTS_REFERENCE = 100;
+    public static final int POINTS_PAR_DOLLAR_DEPENSE =
+            (int) (POINTS_REFERENCE / MONTANT_DOLLARS_REFERENCE);
+
+    // Utilisation : 100 points = 0,75 $ de rabais (0,0075 $ par point)
+    public static final double RABAIS_DOLLARS_PAR_TRANCHE = 0.75;
     public static final double VALEUR_DOLLAR_PAR_POINT =
-            MONTANT_DOLLARS_REFERENCE / POINTS_REFERENCE;
+            RABAIS_DOLLARS_PAR_TRANCHE / POINTS_REFERENCE;
 
     // --- Tailles des plats ---
     // Les tailles sont représentées par de simples String ("Petit", "Moyen",

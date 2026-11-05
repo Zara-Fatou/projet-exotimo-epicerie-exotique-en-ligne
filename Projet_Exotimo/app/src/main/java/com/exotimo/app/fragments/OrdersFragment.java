@@ -15,6 +15,7 @@ import com.exotimo.app.R;
 import com.exotimo.app.adapters.CommandeAdapter;
 import com.exotimo.app.databinding.FragmentOrdersBinding;
 import com.exotimo.app.modeles.Commande;
+import com.exotimo.app.reseau.Callback;
 import com.exotimo.app.services.ServiceCommandes;
 import com.exotimo.app.utilitaires.GestionnaireSession;
 
@@ -44,13 +45,30 @@ public class OrdersFragment extends Fragment {
 
         binding.listeCommandes.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        List<Commande> commandes = new ArrayList<>();
         Integer idUtilisateur = GestionnaireSession.getIdUtilisateurConnecte();
         if (idUtilisateur != null) {
             ServiceCommandes serviceCommandes = new ServiceCommandes(requireContext());
-            commandes = serviceCommandes.getCommandesUtilisateur(idUtilisateur);
-        }
+            // Affichage immédiat des commandes en cache local
+            List<Commande> commandesLocales = serviceCommandes.getCommandesUtilisateur(idUtilisateur);
+            binding.listeCommandes.setAdapter(new CommandeAdapter(commandesLocales));
 
-        binding.listeCommandes.setAdapter(new CommandeAdapter(commandes));
+            // Actualisation asynchrone depuis l'API distante
+            serviceCommandes.getCommandesUtilisateurAsync(idUtilisateur, new Callback<List<Commande>>() {
+                @Override
+                public void onSucces(List<Commande> resultat) {
+                    if (!isAdded()) return;
+                    if (resultat != null && !resultat.isEmpty()) {
+                        binding.listeCommandes.setAdapter(new CommandeAdapter(resultat));
+                    }
+                }
+
+                @Override
+                public void onErreur(String message) {
+                    // Maintien des données locales
+                }
+            });
+        } else {
+            binding.listeCommandes.setAdapter(new CommandeAdapter(new ArrayList<>()));
+        }
     }
 }

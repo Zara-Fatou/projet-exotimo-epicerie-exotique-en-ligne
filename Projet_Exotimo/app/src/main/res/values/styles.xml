@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Style réutilisable pour les titres principaux d'écran -->
+    <style name="TitreEcran">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/vert_foret</item>
+        <item name="android:layout_marginBottom">24dp</item>
+    </style>
+
+    <!-- Style réutilisable pour les champs de saisie de texte -->
+    <style name="ChampTexte">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_champ_texte</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/brun_cacao</item>
+        <item name="android:textColorHint">@color/texte_secondaire</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
+    <!-- Style réutilisable pour le bouton d'action principale (vert forêt) -->
+    <style name="BoutonPrincipal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_bouton_vert</item>
+        <item name="android:textColor">@color/creme_ivoire</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:gravity">center</item>
+        <item name="backgroundTint">@null</item>
+    </style>
+
+    <!-- Style réutilisable pour le bouton d'action secondaire (orange mangue) -->
+    <style name="BoutonSecondaire">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_bouton_orange</item>
+        <item name="android:textColor">@color/creme_ivoire</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:gravity">center</item>
+        <item name="backgroundTint">@null</item>
+    </style>
+
+    <!-- Style réutilisable pour les boutons avec bordure de contour -->
+    <style name="BoutonContour">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_bouton_contour</item>
+        <item name="android:textColor">@color/vert_foret</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+</resources>
+

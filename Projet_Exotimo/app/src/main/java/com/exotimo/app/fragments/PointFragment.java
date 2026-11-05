@@ -11,7 +11,11 @@ import androidx.fragment.app.Fragment;
 import android.widget.TextView;
 import com.exotimo.app.R;
 import com.exotimo.app.modeles.Utilisateur;
+import com.exotimo.app.reseau.Callback;
 import com.exotimo.app.services.ServiceUtilisateur;
+import com.exotimo.app.utilitaires.Constantes;
+
+import java.util.Locale;
 
 public class PointFragment extends Fragment {
 
@@ -32,13 +36,35 @@ public class PointFragment extends Fragment {
         }
 
         TextView valeurPoints = view.findViewById(R.id.valeur_points);
+        TextView valeurEquivalent = view.findViewById(R.id.valeur_equivalent_dollars);
         ServiceUtilisateur service = new ServiceUtilisateur(requireContext());
         Utilisateur user = service.getUtilisateurConnecte();
 
-        if (user != null) {
-            valeurPoints.setText(String.valueOf(user.getPoints()));
-        } else {
-            valeurPoints.setText("0");
+        int points = (user != null) ? user.getPoints() : 0;
+        afficherSoldePoints(valeurPoints, valeurEquivalent, points);
+
+        // Rafraîchir les informations de l'utilisateur
+        service.getUtilisateurConnecteAsync(new Callback<Utilisateur>() {
+            @Override
+            public void onSucces(Utilisateur distant) {
+                if (!isAdded()) return;
+                if (distant != null) {
+                    afficherSoldePoints(valeurPoints, valeurEquivalent, distant.getPoints());
+                }
+            }
+
+            @Override
+            public void onErreur(String message) {
+                // Maintien de la valeur locale
+            }
+        });
+    }
+
+    private void afficherSoldePoints(TextView tvPoints, TextView tvEquivalent, int points) {
+        tvPoints.setText(String.valueOf(points));
+        if (tvEquivalent != null) {
+            double equivalent = points * Constantes.VALEUR_DOLLAR_PAR_POINT;
+            tvEquivalent.setText(String.format(Locale.CANADA, "Équivalent : %.2f $", equivalent));
         }
     }
 }

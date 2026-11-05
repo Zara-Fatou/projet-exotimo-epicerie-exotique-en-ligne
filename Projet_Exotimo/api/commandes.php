@@ -81,7 +81,7 @@ switch ($methode) {
         $conn->begin_transaction();
 
         try {
-            // 1. Calculer le total à partir des prix actuels des produits
+            // 1. Calculer le total à partir des prix actuels et des tailles
             $total = 0;
             $lignesAVerifier = [];
 
@@ -103,7 +103,24 @@ switch ($methode) {
                     throw new Exception("Produit introuvable (id=$produitId)");
                 }
 
-                $prixUnitaire = floatval($produit['prix']);
+                $prixBase = floatval($produit['prix']);
+
+                // Réconciliation taille et prix unitaire personnalisé
+                if (isset($article['prix_unitaire'])) {
+                    $prixUnitaire = floatval($article['prix_unitaire']);
+                } else if (isset($article['taille'])) {
+                    $taille = strtolower($article['taille']);
+                    if ($taille === 'petit') {
+                        $prixUnitaire = $prixBase * 0.8;
+                    } else if ($taille === 'grand') {
+                        $prixUnitaire = $prixBase * 1.2;
+                    } else {
+                        $prixUnitaire = $prixBase;
+                    }
+                } else {
+                    $prixUnitaire = $prixBase;
+                }
+
                 $total += $prixUnitaire * $quantite;
 
                 $lignesAVerifier[] = [
@@ -111,6 +128,12 @@ switch ($methode) {
                     'quantite' => $quantite,
                     'prix_unitaire' => $prixUnitaire
                 ];
+            }
+
+            // Frais de livraison optionnels
+            $fraisLivraison = isset($donnees['frais_livraison']) ? floatval($donnees['frais_livraison']) : 0.0;
+            if ($total > 0) {
+                $total += $fraisLivraison;
             }
 
             // 2. Créer la commande

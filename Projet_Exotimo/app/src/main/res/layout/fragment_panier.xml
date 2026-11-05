@@ -61,7 +61,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="4dp"
             android:orientation="horizontal">
 
             <TextView
@@ -78,6 +78,32 @@
                 android:layout_height="wrap_content"
                 android:text="0,00 $"
                 android:textColor="@color/brun_cacao"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/checkbox_utiliser_points"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/utiliser_vos_points"
+                android:textColor="@color/brun_cacao"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/valeur_equivalent_points"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 pts (0,00 $)"
+                android:textColor="@color/vert_foret"
                 android:textSize="14sp" />
 
         </LinearLayout>
@@ -110,15 +136,10 @@
 
         <Button
             android:id="@+id/btn_commander"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_bouton_vert"
+            style="@style/BoutonPrincipal"
             android:paddingTop="14dp"
             android:paddingBottom="14dp"
-            android:text="@string/commander"
-            android:textColor="@color/creme_ivoire"
-            android:textStyle="bold"
-            app:backgroundTint="@null" />
+            android:text="@string/commander" />
 
     </LinearLayout>
 

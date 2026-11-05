@@ -25,8 +25,8 @@ switch ($methode) {
             // Tous les produits (filtre optionnel par catégorie : ?categorie=plats)
             if (isset($_GET['categorie'])) {
                 $categorie = $_GET['categorie'];
-                $stmt = $conn->prepare("SELECT * FROM produits WHERE categorie = ? ORDER BY nom");
-                $stmt->bind_param("s", $categorie);
+                $stmt = $conn->prepare("SELECT * FROM produits WHERE LOWER(categorie) = LOWER(?) OR (LOWER(?) = 'repas' AND LOWER(categorie) = 'plats') ORDER BY nom");
+                $stmt->bind_param("ss", $categorie, $categorie);
                 $stmt->execute();
                 $resultat = $stmt->get_result();
             } else {

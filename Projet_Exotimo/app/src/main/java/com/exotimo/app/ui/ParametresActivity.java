@@ -25,38 +25,36 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import com.exotimo.app.R;
+import com.exotimo.app.base_donnees.DataBaseManager;
+import com.exotimo.app.modeles.Utilisateur;
+import com.exotimo.app.utilitaires.Constantes;
 import com.exotimo.app.utilitaires.GestionnaireSession;
+import com.exotimo.app.utilitaires.Validation;
 
 /**
- * Écran Paramètres.
+ * Écran Modifier le profil et paramètres de l'application.
  *
- * Deux types de données sont gérés ici :
- *  1. Préférences locales (thème, langue, notifications) — stockées dans SharedPreferences,
- *     appliquées immédiatement sans appel réseau.
- *  2. Profil utilisateur (nom, email, téléphone, mot de passe, adresse) — synchronisé
- *     avec le serveur via clients.php (méthodes GET et PUT).
+ * Permet de mettre à jour le profil (nom, email, téléphone, mot de passe, adresse)
+ * et de configurer les préférences locales (thème sombre, notifications, langue).
  */
 public class ParametresActivity extends AppCompatActivity {
 
-    // URL de base de l'API
+    // URL de l'API distante
     private static final String API_BASE_URL = "https://exotimodb.free.je/api/";
 
-    // Noms des clés utilisées dans SharedPreferences
+    // Préférences partagées
     private static final String PREFS_NAME         = "preferences_app";
     private static final String PREF_THEME_SOMBRE  = "theme_sombre";
     private static final String PREF_NOTIFICATIONS = "notifications_actives";
     private static final String PREF_LANGUE        = "langue";
 
-    // Exécuteur pour les appels réseau en arrière-plan (hors thread UI)
     private final ExecutorService executeur = Executors.newSingleThreadExecutor();
 
-    // Champs de l'interface
     private EditText editNom, editEmail, editTelephone, editMotDePasse, editAdresse;
     private Switch switchTheme, switchNotifications;
     private Spinner spinnerLangue;
     private SharedPreferences prefs;
 
-    // Id de l'utilisateur connecté, lu depuis GestionnaireSession
     private int utilisateurId;
 
     @Override
@@ -66,11 +64,16 @@ public class ParametresActivity extends AppCompatActivity {
 
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
 
-        // Récupérer l'id de l'utilisateur connecté via GestionnaireSession
-        Integer id = GestionnaireSession.getIdUtilisateurConnecte();
+        // Lecture de la session persistée
+        Integer id = GestionnaireSession.getIdUtilisateurConnecte(this);
         utilisateurId = (id != null) ? id : -1;
 
-        // Rattacher les vues de l'interface
+        if (utilisateurId <= 0) {
+            Toast.makeText(this, "Veuillez vous connecter pour modifier votre profil", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
         editNom             = findViewById(R.id.editNom);
         editEmail           = findViewById(R.id.editEmail);
         editTelephone       = findViewById(R.id.editTelephone);
@@ -81,6 +84,15 @@ public class ParametresActivity extends AppCompatActivity {
         spinnerLangue       = findViewById(R.id.spinnerLangue);
         Button btnEnregistrerProfil = findViewById(R.id.btnEnregistrerProfil);
 
+        // Pré-remplissage immédiat depuis la base locale SQLite
+        Utilisateur localUser = DataBaseManager.getInstance(this).obtenirUtilisateurParId(utilisateurId);
+        if (localUser != null) {
+            if (localUser.getNom() != null) editNom.setText(localUser.getNom());
+            if (localUser.getEmail() != null) editEmail.setText(localUser.getEmail());
+            if (localUser.getTelephone() != null) editTelephone.setText(localUser.getTelephone());
+            if (localUser.getAdresse() != null) editAdresse.setText(localUser.getAdresse());
+        }
+
         configurerPreferences();
         chargerProfil();
 
@@ -88,12 +100,10 @@ public class ParametresActivity extends AppCompatActivity {
     }
 
     // -----------------------------------------------------------------------
-    // Préférences locales (thème, langue, notifications)
+    // Préférences locales
     // -----------------------------------------------------------------------
 
     private void configurerPreferences() {
-
-        // --- Thème jour / nuit ---
         boolean themeSombre = prefs.getBoolean(PREF_THEME_SOMBRE, false);
         switchTheme.setChecked(themeSombre);
         switchTheme.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -103,21 +113,18 @@ public class ParametresActivity extends AppCompatActivity {
             );
         });
 
-        // --- Notifications ---
         boolean notifs = prefs.getBoolean(PREF_NOTIFICATIONS, true);
         switchNotifications.setChecked(notifs);
         switchNotifications.setOnCheckedChangeListener((buttonView, isChecked) ->
                 prefs.edit().putBoolean(PREF_NOTIFICATIONS, isChecked).apply()
         );
 
-        // --- Langue ---
         String[] langues = {"Français", "English"};
         String[] codes   = {"fr", "en"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_dropdown_item, langues);
         spinnerLangue.setAdapter(adapter);
 
-        // Sélectionner la langue actuellement sauvegardée
         String codeActuel = prefs.getString(PREF_LANGUE, "fr");
         for (int i = 0; i < codes.length; i++) {
             if (codes[i].equals(codeActuel)) {
@@ -132,10 +139,8 @@ public class ParametresActivity extends AppCompatActivity {
                 String nouveauCode = codes[position];
                 if (!nouveauCode.equals(prefs.getString(PREF_LANGUE, "fr"))) {
                     prefs.edit().putString(PREF_LANGUE, nouveauCode).apply();
-                    // Le changement de locale prend effet au prochain démarrage de l'app.
-                    // Pour un changement immédiat, appliquer la Locale ici et appeler recreate().
                     Toast.makeText(ParametresActivity.this,
-                            "Redémarre l'app pour appliquer la langue", Toast.LENGTH_SHORT).show();
+                            "Redémarrez l'application pour appliquer la langue", Toast.LENGTH_SHORT).show();
                 }
             }
 
@@ -145,10 +150,9 @@ public class ParametresActivity extends AppCompatActivity {
     }
 
     // -----------------------------------------------------------------------
-    // Profil utilisateur — communication avec clients.php
+    // Profil utilisateur (API distante)
     // -----------------------------------------------------------------------
 
-    /** Charge le profil du client depuis le serveur et remplit les champs. */
     private void chargerProfil() {
         if (utilisateurId <= 0) return;
 
@@ -162,22 +166,27 @@ public class ParametresActivity extends AppCompatActivity {
                 JSONObject client = new JSONObject(reponse);
 
                 runOnUiThread(() -> {
-                    editNom.setText(client.optString("nom", ""));
-                    editEmail.setText(client.optString("email", ""));
-                    editTelephone.setText(client.optString("telephone", ""));
-                    editAdresse.setText(client.optString("adresse", ""));
+                    String nom = client.optString("nom", "");
+                    String email = client.optString("email", "");
+                    String tel = client.optString("telephone", "");
+                    String adr = client.optString("adresse", "");
+
+                    editNom.setText(nom);
+                    editEmail.setText(email);
+                    editTelephone.setText(tel);
+                    editAdresse.setText(adr);
+
+                    Utilisateur u = new Utilisateur(utilisateurId, nom, email, "", adr, tel, 0);
+                    DataBaseManager.getInstance(ParametresActivity.this).mettreAJourUtilisateur(u);
                 });
             } catch (Exception e) {
-                runOnUiThread(() ->
-                        Toast.makeText(this,
-                                "Impossible de charger le profil : " + e.getMessage(),
-                                Toast.LENGTH_LONG).show()
-                );
+                runOnUiThread(() -> {
+                    // Les données locales restent affichées en cas d'erreur réseau
+                });
             }
         });
     }
 
-    /** Envoie les modifications du profil au serveur via une requête PUT. */
     private void enregistrerProfil() {
         String nom        = editNom.getText().toString().trim();
         String email      = editEmail.getText().toString().trim();
@@ -185,9 +194,33 @@ public class ParametresActivity extends AppCompatActivity {
         String motDePasse = editMotDePasse.getText().toString().trim();
         String adresse    = editAdresse.getText().toString().trim();
 
-        // Nom et email sont obligatoires
-        if (nom.isEmpty() || email.isEmpty()) {
-            Toast.makeText(this, "Le nom et l'email sont obligatoires", Toast.LENGTH_SHORT).show();
+        if (nom.isEmpty()) {
+            editNom.setError("Le nom est obligatoire");
+            editNom.requestFocus();
+            return;
+        }
+        if (!Validation.estNomValide(nom)) {
+            editNom.setError("Nom invalide");
+            editNom.requestFocus();
+            return;
+        }
+
+        if (email.isEmpty()) {
+            editEmail.setError("L'email est obligatoire");
+            editEmail.requestFocus();
+            return;
+        }
+        if (!Validation.estEmailValide(email)) {
+            editEmail.setError("Email invalide");
+            editEmail.requestFocus();
+            return;
+        }
+
+        if (!motDePasse.isEmpty() && !Validation.estMotDePasseValide(motDePasse)) {
+            editMotDePasse.setError("Le mot de passe doit faire entre "
+                    + Constantes.LONGUEUR_MIN_MOT_DE_PASSE + " et "
+                    + Constantes.LONGUEUR_MAX_MOT_DE_PASSE + " caractères");
+            editMotDePasse.requestFocus();
             return;
         }
 
@@ -199,7 +232,6 @@ public class ParametresActivity extends AppCompatActivity {
                 corps.put("email",     email);
                 corps.put("telephone", telephone);
                 corps.put("adresse",   adresse);
-                // Le mot de passe n'est inclus que si l'utilisateur en saisit un nouveau
                 if (!motDePasse.isEmpty()) {
                     corps.put("mot_de_passe", motDePasse);
                 }
@@ -220,27 +252,24 @@ public class ParametresActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     if (code == 200) {
                         Toast.makeText(this, "Profil enregistré", Toast.LENGTH_SHORT).show();
-                        editMotDePasse.setText(""); // vider le champ mot de passe après sauvegarde
+                        editMotDePasse.setText("");
+                        Utilisateur u = new Utilisateur(utilisateurId, nom, email, motDePasse, adresse, telephone, 0);
+                        DataBaseManager.getInstance(ParametresActivity.this).mettreAJourUtilisateur(u);
                     } else {
                         Toast.makeText(this, "Erreur : " + reponse, Toast.LENGTH_LONG).show();
                     }
                 });
             } catch (Exception e) {
-                runOnUiThread(() ->
-                        Toast.makeText(this, "Erreur réseau : " + e.getMessage(), Toast.LENGTH_LONG).show()
-                );
+                runOnUiThread(() -> {
+                    // Repli local en cas d'absence de réseau
+                    Utilisateur u = new Utilisateur(utilisateurId, nom, email, motDePasse, adresse, telephone, 0);
+                    DataBaseManager.getInstance(ParametresActivity.this).mettreAJourUtilisateur(u);
+                    Toast.makeText(this, "Profil enregistré localement (mode hors ligne)", Toast.LENGTH_SHORT).show();
+                });
             }
         });
     }
 
-    // -----------------------------------------------------------------------
-    // Utilitaires
-    // -----------------------------------------------------------------------
-
-    /**
-     * Lit le corps de la réponse HTTP.
-     * En cas d'erreur (code >= 400), lit le flux d'erreur plutôt que le flux normal.
-     */
     private String lireReponse(HttpURLConnection connexion) throws IOException {
         int code = connexion.getResponseCode();
         InputStreamReader flux = new InputStreamReader(
@@ -260,7 +289,6 @@ public class ParametresActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // Arrêter l'exécuteur pour éviter les fuites mémoire
         executeur.shutdown();
     }
 }

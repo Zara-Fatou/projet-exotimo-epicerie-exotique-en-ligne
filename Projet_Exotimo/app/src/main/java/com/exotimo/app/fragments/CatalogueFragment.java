@@ -20,7 +20,11 @@ import com.exotimo.app.gestes.GestionnaireGestes;
 import com.exotimo.app.R;
 import com.exotimo.app.ui.MainActivity;
 import com.exotimo.app.adapters.ProduitAdapter;
+import com.exotimo.app.modeles.Produit;
+import com.exotimo.app.reseau.Callback;
 import com.exotimo.app.services.ServiceProduits;
+
+import java.util.List;
 import com.exotimo.app.utilitaires.GestionnaireSession;
 import com.exotimo.app.utilitaires.TypeService;
 
@@ -71,15 +75,32 @@ public class CatalogueFragment extends Fragment {
         TextView tvTitre = view.findViewById(R.id.tv_titre_catalogue);
 
         ServiceProduits serviceProduits = new ServiceProduits(requireContext());
-        ProduitAdapter adapter;
-        if (GestionnaireSession.getServiceChoisi() == TypeService.RESTAURANT) {
-            if (tvTitre != null) tvTitre.setText("Catalogue Restaurant");
-            adapter = new ProduitAdapter(serviceProduits.obtenirCatalogueRestaurant());
-        } else {
-            if (tvTitre != null) tvTitre.setText("Catalogue Épicerie");
-            adapter = new ProduitAdapter(serviceProduits.obtenirCatalogueEpicerie());
+        TypeService serviceChoisi = GestionnaireSession.getServiceChoisi();
+        if (tvTitre != null) {
+            tvTitre.setText(serviceChoisi == TypeService.RESTAURANT ? "Catalogue Restaurant" : "Catalogue Épicerie");
         }
-        listeProduits.setAdapter(adapter);
+
+        // Chargement immédiat du cache local pour une interface réactive
+        List<Produit> produitsInitiaux = (serviceChoisi == TypeService.RESTAURANT)
+                ? serviceProduits.obtenirCatalogueRestaurant()
+                : serviceProduits.obtenirCatalogueEpicerie();
+        listeProduits.setAdapter(new ProduitAdapter(produitsInitiaux));
+
+        // Actualisation asynchrone depuis l'API distante
+        serviceProduits.obtenirCatalogueAsync(serviceChoisi, new Callback<List<Produit>>() {
+            @Override
+            public void onSucces(List<Produit> resultat) {
+                if (!isAdded()) return;
+                if (resultat != null && !resultat.isEmpty()) {
+                    listeProduits.setAdapter(new ProduitAdapter(resultat));
+                }
+            }
+
+            @Override
+            public void onErreur(String message) {
+                // Les données locales restent affichées en cas d'erreur réseau
+            }
+        });
 
         GestionnaireGestes gestionnaireGestes = new GestionnaireGestes(requireContext(), new GestionnaireGestes.Callback() {
             @Override

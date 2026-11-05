@@ -7,6 +7,17 @@ $methode = $_SERVER['REQUEST_METHOD'];
 switch ($methode) {
 
     case 'GET':
+        if (isset($_GET['check_email'])) {
+            $email = $_GET['check_email'];
+            $stmt = $conn->prepare("SELECT id FROM utilisateurs WHERE email = ?");
+            $stmt->bind_param("s", $email);
+            $stmt->execute();
+            $existe = $stmt->get_result()->num_rows > 0;
+            $stmt->close();
+            echo json_encode(["existe" => $existe]);
+            break;
+        }
+
         if (isset($_GET['id'])) {
             // Un seul client
             $id = intval($_GET['id']);
@@ -36,6 +47,33 @@ switch ($methode) {
     case 'POST':
         $donnees = lireJSON();
 
+        // Réconciliation : Vérification des identifiants (action login)
+        if ((isset($_GET['action']) && $_GET['action'] === 'login') || (isset($donnees['action']) && $donnees['action'] === 'login')) {
+            $email = $donnees['email'] ?? '';
+            $mdp = $donnees['mot_de_passe'] ?? ($donnees['password'] ?? '');
+
+            if (empty($email) || empty($mdp)) {
+                http_response_code(400);
+                echo json_encode(["erreur" => "Email et mot de passe requis"]);
+                break;
+            }
+
+            $stmt = $conn->prepare("SELECT id, nom, email, mot_de_passe, telephone, adresse FROM utilisateurs WHERE email = ?");
+            $stmt->bind_param("s", $email);
+            $stmt->execute();
+            $client = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+
+            if ($client && (password_verify($mdp, $client['mot_de_passe']) || $client['mot_de_passe'] === $mdp)) {
+                unset($client['mot_de_passe']);
+                echo json_encode(["succes" => true, "id" => intval($client['id']), "utilisateur" => $client]);
+            } else {
+                http_response_code(401);
+                echo json_encode(["erreur" => "Email ou mot de passe incorrect"]);
+            }
+            break;
+        }
+
         if (empty($donnees['nom']) || empty($donnees['email'])) {
             http_response_code(400);
             echo json_encode(["erreur" => "Les champs 'nom' et 'email' sont obligatoires"]);
@@ -50,7 +88,9 @@ switch ($methode) {
 
         $nom = $donnees['nom'];
         $email = $donnees['email'];
-        $motDePasse = isset($donnees['mot_de_passe']) ? password_hash($donnees['mot_de_passe'], PASSWORD_DEFAULT) : null;
+        // Réconciliation : Accepter mot_de_passe ou password
+        $mdpClair = $donnees['mot_de_passe'] ?? ($donnees['password'] ?? null);
+        $motDePasse = $mdpClair ? password_hash($mdpClair, PASSWORD_DEFAULT) : null;
         $telephone = $donnees['telephone'] ?? null;
         $adresse = $donnees['adresse'] ?? null;
 

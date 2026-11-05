@@ -14,6 +14,7 @@ import android.widget.Toast;
 
 import com.exotimo.app.R;
 import com.exotimo.app.modeles.Utilisateur;
+import com.exotimo.app.reseau.Callback;
 import com.exotimo.app.services.ServiceUtilisateur;
 import com.exotimo.app.ui.MainActivity;
 
@@ -45,12 +46,30 @@ public class ProfilFragment extends Fragment {
         Button btnModifier = view.findViewById(R.id.btn_modifier_profil);
 
         ServiceUtilisateur service = new ServiceUtilisateur(requireContext());
-        Utilisateur user = service.getUtilisateurConnecte();
+        final Utilisateur[] userHolder = new Utilisateur[]{ service.getUtilisateurConnecte() };
 
-        if (user != null) {
-            tvNom.setText(user.getNom());
-            tvEmail.setText(user.getEmail());
+        if (userHolder[0] != null) {
+            tvNom.setText(userHolder[0].getNom());
+            tvEmail.setText(userHolder[0].getEmail());
         }
+
+        // Rafraîchir depuis le serveur
+        service.getUtilisateurConnecteAsync(new Callback<Utilisateur>() {
+            @Override
+            public void onSucces(Utilisateur distant) {
+                if (!isAdded()) return;
+                if (distant != null) {
+                    userHolder[0] = distant;
+                    tvNom.setText(distant.getNom());
+                    tvEmail.setText(distant.getEmail());
+                }
+            }
+
+            @Override
+            public void onErreur(String message) {
+                // Maintenir l'affichage local
+            }
+        });
 
         btnDeconnexion.setOnClickListener(v -> {
             if (getActivity() instanceof MainActivity) {
@@ -59,39 +78,7 @@ public class ProfilFragment extends Fragment {
         });
 
         btnModifier.setOnClickListener(v -> {
-            if (user == null) {
-                Toast.makeText(requireContext(), "Aucun utilisateur connecté", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            EditText inputNom = new EditText(requireContext());
-            inputNom.setText(user.getNom());
-            inputNom.setHint("Nom complet");
-            if (user.getNom() != null) {
-                inputNom.setSelection(user.getNom().length());
-            }
-
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.modifier_profil)
-                    .setMessage("Modifier votre nom :")
-                    .setView(inputNom)
-                    .setPositiveButton("Enregistrer", (dialog, which) -> {
-                        String nouveauNom = inputNom.getText().toString().trim();
-                        if (Validation.estNomValide(nouveauNom)) {
-                            user.setNom(nouveauNom);
-                            boolean succes = service.modifierUtilisateur(user);
-                            if (succes) {
-                                tvNom.setText(nouveauNom);
-                                Toast.makeText(requireContext(), "Profil mis à jour !", Toast.LENGTH_SHORT).show();
-                            } else {
-                                Toast.makeText(requireContext(), "Erreur lors de la mise à jour", Toast.LENGTH_SHORT).show();
-                            }
-                        } else {
-                            Toast.makeText(requireContext(), "Nom invalide : lettres et traits d'union uniquement", Toast.LENGTH_LONG).show();
-                        }
-                    })
-                    .setNegativeButton("Annuler", null)
-                    .show();
+            startActivity(new android.content.Intent(requireContext(), com.exotimo.app.ui.ParametresActivity.class));
         });
     }
 }

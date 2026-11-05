@@ -15,6 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.exotimo.app.R;
+import com.exotimo.app.reseau.Callback;
 import com.exotimo.app.services.ServiceAuthentification;
 import com.exotimo.app.utilitaires.GestionnaireSession;
 import com.exotimo.app.utilitaires.Validation;
@@ -70,22 +71,36 @@ public class LoginFragment extends Fragment {
                 return;
             }
 
-            long userId = serviceAuth.connecter(courriel, motDePasse);
-            if (userId != -1) {
-                GestionnaireSession.connecter((int) userId);
-                Toast.makeText(requireContext(), "Connexion réussie", Toast.LENGTH_SHORT).show();
+            boutonSeConnecter.setEnabled(false);
+            serviceAuth.connecterAsync(courriel, motDePasse, new Callback<Long>() {
+                @Override
+                public void onSucces(Long userId) {
+                    if (!isAdded()) return;
+                    boutonSeConnecter.setEnabled(true);
+                    if (userId != null && userId != -1) {
+                        GestionnaireSession.connecter(requireContext(), userId.intValue());
+                        Toast.makeText(requireContext(), "Connexion réussie", Toast.LENGTH_SHORT).show();
 
-                if (getActivity() instanceof com.exotimo.app.ui.MainActivity) {
-                    ((com.exotimo.app.ui.MainActivity) getActivity()).updateMenuVisibility();
+                        if (getActivity() instanceof com.exotimo.app.ui.MainActivity) {
+                            ((com.exotimo.app.ui.MainActivity) getActivity()).updateMenuVisibility();
+                        }
+
+                        getParentFragmentManager()
+                                .beginTransaction()
+                                .replace(R.id.fragment_container, new ChoixServiceFragment())
+                                .commit();
+                    } else {
+                        Toast.makeText(requireContext(), "Email ou mot de passe incorrect", Toast.LENGTH_SHORT).show();
+                    }
                 }
 
-                getParentFragmentManager()
-                        .beginTransaction()
-                        .replace(R.id.fragment_container, new ChoixServiceFragment())
-                        .commit();
-            } else {
-                Toast.makeText(requireContext(), "Email ou mot de passe incorrect", Toast.LENGTH_SHORT).show();
-            }
+                @Override
+                public void onErreur(String message) {
+                    if (!isAdded()) return;
+                    boutonSeConnecter.setEnabled(true);
+                    Toast.makeText(requireContext(), message != null ? message : "Email ou mot de passe incorrect", Toast.LENGTH_SHORT).show();
+                }
+            });
         });
 
         lienInscription.setOnClickListener(v ->

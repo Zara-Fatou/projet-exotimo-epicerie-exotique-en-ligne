@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 
 import androidx.fragment.app.Fragment;
 import com.exotimo.app.R;
+import com.exotimo.app.reseau.Callback;
 import com.exotimo.app.services.ServiceAuthentification;
 import com.exotimo.app.utilitaires.Constantes;
 import com.exotimo.app.utilitaires.Validation;
@@ -121,23 +122,36 @@ public class SignUpFragment extends Fragment {
                     return;
                 }
 
-                long id = serviceAuthentification.inscrire(nom, email, password);
+                buttonSignUp.setEnabled(false);
+                serviceAuthentification.inscrireAsync(nom, email, password, new Callback<Long>() {
+                    @Override
+                    public void onSucces(Long id) {
+                        if (!isAdded()) return;
+                        buttonSignUp.setEnabled(true);
+                        if (id != null && id != -1) {
+                            GestionnaireSession.connecter(requireContext(), id.intValue());
+                            Toast.makeText(getContext(), "Inscription réussie", Toast.LENGTH_SHORT).show();
 
-                if (id != -1) {
-                    GestionnaireSession.connecter((int) id);
-                    Toast.makeText(getContext(), "Inscription réussie", Toast.LENGTH_SHORT).show();
+                            if (getActivity() instanceof com.exotimo.app.ui.MainActivity) {
+                                ((com.exotimo.app.ui.MainActivity) getActivity()).updateMenuVisibility();
+                            }
 
-                    if (getActivity() instanceof com.exotimo.app.ui.MainActivity) {
-                        ((com.exotimo.app.ui.MainActivity) getActivity()).updateMenuVisibility();
+                            getParentFragmentManager()
+                                    .beginTransaction()
+                                    .replace(R.id.fragment_container, new ChoixServiceFragment())
+                                    .commit();
+                        } else {
+                            Toast.makeText(getContext(), "Erreur d'inscription", Toast.LENGTH_SHORT).show();
+                        }
                     }
 
-                    getParentFragmentManager()
-                            .beginTransaction()
-                            .replace(R.id.fragment_container, new ChoixServiceFragment())
-                            .commit();
-                } else {
-                    Toast.makeText(getContext(), "Erreur d'inscription", Toast.LENGTH_SHORT).show();
-                }
+                    @Override
+                    public void onErreur(String message) {
+                        if (!isAdded()) return;
+                        buttonSignUp.setEnabled(true);
+                        Toast.makeText(getContext(), message != null ? message : "Erreur d'inscription", Toast.LENGTH_SHORT).show();
+                    }
+                });
             }
         });
 

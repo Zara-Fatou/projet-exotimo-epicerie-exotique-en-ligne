@@ -46,6 +46,16 @@
                 android:textColor="@color/creme_ivoire"
                 android:textSize="14sp" />
 
+            <TextView
+                android:id="@+id/valeur_equivalent_dollars"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Équivalent : 0,00 $"
+                android:textColor="@color/dore_chaleureux"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
         </LinearLayout>
 
         <TextView
