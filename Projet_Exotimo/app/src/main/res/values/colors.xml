@@ -11,4 +11,9 @@
     <!-- Utilitaires -->
     <color name="blanc">#FFFFFFFF</color>
     <color name="noir">#FF000000</color>
+
+    <!-- Cartes et fonds secondaires -->
+    <color name="fond_carte">#FFFFFF</color>
+    <color name="bordure_carte">#E0D8C8</color>
+    <color name="texte_secondaire">#7A6A60</color>
 </resources>

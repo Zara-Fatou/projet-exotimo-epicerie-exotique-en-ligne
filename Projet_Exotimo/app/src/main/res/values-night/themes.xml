@@ -1,7 +1,24 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Thème de base pour le mode sombre -->
     <style name="Base.Theme.Exotimo" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/vert_foret</item>
+        <item name="colorOnPrimary">@color/blanc</item>
+
+        <item name="colorSecondary">@color/orange_mangue</item>
+        <item name="colorOnSecondary">@color/noir</item>
+
+        <item name="colorTertiary">@color/vert_tropical</item>
+        <item name="colorOnTertiary">@color/blanc</item>
+
+        <item name="colorSecondaryContainer">@color/dore_chaleureux</item>
+        <item name="colorOnSecondaryContainer">@color/noir</item>
+
+        <item name="android:colorBackground">@color/creme_ivoire</item>
+        <item name="colorOnBackground">@color/brun_cacao</item>
+
+        <item name="colorSurface">@color/creme_ivoire</item>
+        <item name="colorOnSurface">@color/brun_cacao</item>
     </style>
+
+    <style name="Theme.Exotimo" parent="Base.Theme.Exotimo" />
 </resources>

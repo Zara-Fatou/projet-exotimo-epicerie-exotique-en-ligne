@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette EXOTIMO pour le mode sombre -->
+    <color name="vert_foret">#2E6B5A</color>
+    <color name="orange_mangue">#FFA756</color>
+    <color name="vert_tropical">#5C9E65</color>
+    <color name="dore_chaleureux">#E6BE6E</color>
+    <color name="creme_ivoire">#121212</color>
+    <color name="brun_cacao">#EDEDED</color>
+
+    <!-- Utilitaires -->
+    <color name="blanc">#FFFFFFFF</color>
+    <color name="noir">#FF000000</color>
+
+    <!-- Cartes et fonds secondaires (mode sombre) -->
+    <color name="fond_carte">#1E1E1E</color>
+    <color name="bordure_carte">#2D2D2D</color>
+    <color name="texte_secondaire">#B0B0B0</color>
+</resources>
+

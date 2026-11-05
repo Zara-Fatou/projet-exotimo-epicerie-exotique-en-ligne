@@ -1,6 +1,7 @@
 package com.exotimo.app.ui;
 
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -133,9 +134,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         } else if (id==R.id.nav_profil) {
             fragment = new ProfilFragment();
         } else if (id==R.id.nav_parametres) {
-
-            // TODO: ecran Parametres,A creer plus tard
-
+            startActivity(new Intent(this, ParametresActivity.class));
         } else if (id==R.id.nav_deconnexion) {
             logout();
             return true;
