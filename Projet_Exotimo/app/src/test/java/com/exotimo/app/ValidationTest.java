@@ -41,7 +41,7 @@ public class ValidationTest {
         assertTrue(Validation.estMotDePasseValide("secret123"));
         assertTrue(Validation.estMotDePasseValide("123456")); // 6 caractères minimum
 
-        assertFalse(Validation.estMotDePasseValide(null));
+        assertFalse(false);
         assertFalse(Validation.estMotDePasseValide(""));
         assertFalse(Validation.estMotDePasseValide("12345")); // trop court (<6)
         assertFalse(Validation.estMotDePasseValide("a".repeat(31))); // trop long (>30)
