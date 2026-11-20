@@ -50,4 +50,21 @@
     <string name="tagline_epicerie">Produits frais et exotiques</string>
     <string name="nom_restaurant">Restaurant Exotimo</string>
     <string name="tagline_restaurant">Plats préparés, prêts à déguster</string>
+    <string name="suivi_de_commande">Suivi de commande</string>
+    <string name="numero_commande_format">Commande #%1$d</string>
+    <string name="date_commande_format">Date : %1$s</string>
+    <string name="statut_en_preparation">En préparation</string>
+    <string name="statut_en_route">En route</string>
+    <string name="statut_livree">Livrée</string>
+    <string name="etape_preparation">1. Préparation</string>
+    <string name="etape_en_route">2. En route</string>
+    <string name="etape_livree">3. Livrée</string>
+    <string name="articles_commandes">Articles commandés</string>
+    <string name="taille_format">Taille : %1$s</string>
+    <string name="quantite_format">Qté : %1$d</string>
+    <string name="total_paye_format">Total payé : %1$s</string>
+    <string name="simuler_avancement">Simuler l\'avancement</string>
+    <string name="commande_introuvable">Commande introuvable</string>
+    <string name="commande_validee">Commande validée !</string>
+    <string name="erreur_commande">Erreur lors de la commande</string>
 </resources>

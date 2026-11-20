@@ -10,9 +10,7 @@ import com.exotimo.app.reseau.Callback;
 import org.json.JSONObject;
 
 /**
- * Service gérant l'authentification des utilisateurs (connexion et inscription).
- * Communique avec l'API PHP hébergée (clients.php) de manière asynchrone
- * et synchronise les données avec le gestionnaire SQLite local (DataBaseManager).
+ * Service pour gérer la connexion et l'inscription des utilisateurs.
  */
 public class ServiceAuthentification {
 
@@ -24,13 +22,8 @@ public class ServiceAuthentification {
         this.apiClient = ApiClient.getInstance();
     }
 
-    // -----------------------------------------------------------------------
-    // Méthodes asynchrones (requêtes réseau hors thread UI)
-    // -----------------------------------------------------------------------
-
     /**
-     * Tente de connecter l'utilisateur via l'API réseau avec repli sur SQLite local.
-     * Réconcilie 'password' (Android/SQLite) et 'mot_de_passe' (MySQL/API).
+     * Connecte l'utilisateur via l'API ou la base de données locale.
      */
     public void connecterAsync(String email, String password, Callback<Long> callback) {
         try {
@@ -53,30 +46,28 @@ public class ServiceAuthentification {
                         }
 
                         if (id > 0) {
-                            // Synchroniser le profil distant dans la base locale
                             synchroniserUtilisateurLocal(id, email, password, json.optJSONObject("utilisateur"));
                             callback.onSucces(id);
                         } else {
-                            repliConnexionLocale(email, password, callback, "Identifiants invalides");
+                            connexionLocale(email, password, callback, "Identifiants invalides");
                         }
                     } catch (Exception e) {
-                        repliConnexionLocale(email, password, callback, e.getMessage());
+                        connexionLocale(email, password, callback, e.getMessage());
                     }
                 }
 
                 @Override
                 public void onErreur(String message) {
-                    // Repli transparent sur la base locale si le serveur est inaccessible
-                    repliConnexionLocale(email, password, callback, message);
+                    connexionLocale(email, password, callback, message);
                 }
             });
         } catch (Exception e) {
-            repliConnexionLocale(email, password, callback, e.getMessage());
+            connexionLocale(email, password, callback, e.getMessage());
         }
     }
 
     /**
-     * Inscrit un nouvel utilisateur via l'API distante avec réconciliation des champs.
+     * Inscrit un nouvel utilisateur.
      */
     public void inscrireAsync(String nom, String email, String password, Callback<Long> callback) {
         try {
@@ -96,25 +87,25 @@ public class ServiceAuthentification {
                             dataBaseManager.insertUser(nom, email, password, "particulier");
                             callback.onSucces(id);
                         } else {
-                            repliInscriptionLocale(nom, email, password, callback, "Échec de l'inscription distante");
+                            inscriptionLocale(nom, email, password, callback, "Échec de l'inscription");
                         }
                     } catch (Exception e) {
-                        repliInscriptionLocale(nom, email, password, callback, e.getMessage());
+                        inscriptionLocale(nom, email, password, callback, e.getMessage());
                     }
                 }
 
                 @Override
                 public void onErreur(String message) {
-                    repliInscriptionLocale(nom, email, password, callback, message);
+                    inscriptionLocale(nom, email, password, callback, message);
                 }
             });
         } catch (Exception e) {
-            repliInscriptionLocale(nom, email, password, callback, e.getMessage());
+            inscriptionLocale(nom, email, password, callback, e.getMessage());
         }
     }
 
     /**
-     * Vérifie de manière asynchrone si une adresse courriel est déjà utilisée.
+     * Vérifie si une adresse courriel est déjà utilisée.
      */
     public void emailDejaUtiliseAsync(String email, Callback<Boolean> callback) {
         apiClient.get("clients.php?check_email=" + email, new Callback<String>() {
@@ -136,10 +127,6 @@ public class ServiceAuthentification {
         });
     }
 
-    // -----------------------------------------------------------------------
-    // Méthodes synchrones (compatibilité existante et fonctionnement local)
-    // -----------------------------------------------------------------------
-
     public boolean emailDejaUtilise(String email) {
         return dataBaseManager.checkUserEmail(email);
     }
@@ -155,11 +142,7 @@ public class ServiceAuthentification {
         return dataBaseManager.verifierUtilisateur(email, password);
     }
 
-    // -----------------------------------------------------------------------
-    // Méthodes privées de synchronisation et repli
-    // -----------------------------------------------------------------------
-
-    private void repliConnexionLocale(String email, String password, Callback<Long> callback, String messageErreur) {
+    private void connexionLocale(String email, String password, Callback<Long> callback, String messageErreur) {
         long localId = dataBaseManager.verifierUtilisateur(email, password);
         if (localId != -1) {
             callback.onSucces(localId);
@@ -168,7 +151,7 @@ public class ServiceAuthentification {
         }
     }
 
-    private void repliInscriptionLocale(String nom, String email, String password, Callback<Long> callback, String messageErreur) {
+    private void inscriptionLocale(String nom, String email, String password, Callback<Long> callback, String messageErreur) {
         if (dataBaseManager.checkUserEmail(email)) {
             callback.onErreur("Cette adresse email est déjà utilisée.");
             return;

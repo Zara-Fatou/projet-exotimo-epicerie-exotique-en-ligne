@@ -29,10 +29,6 @@ public class Constantes {
     public static final double VALEUR_DOLLAR_PAR_POINT =
             RABAIS_DOLLARS_PAR_TRANCHE / POINTS_REFERENCE;
 
-    // --- Tailles des plats ---
-    // Les tailles sont représentées par de simples String ("Petit", "Moyen",
-    // "Grand") à travers toute l'appli (Produit.getPrixParTaille,
-    // ArticleCommande, GestionnairePanier, la colonne "taille" en base) :
-    // c'est cette chaîne-là qui doit être utilisée, pas un enum séparé.
+    // Taille par défaut des plats
     public static final String TAILLE_PAR_DEFAUT = "Moyen";
 }

@@ -13,10 +13,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.exotimo.app.R;
 import com.exotimo.app.modeles.ArticleCommande;
 import com.exotimo.app.modeles.Produit;
+import com.exotimo.app.utilitaires.GestionnairePanier;
 
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Adapter pour afficher les articles du panier.
+ */
 public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierViewHolder> {
 
     private final List<ArticleCommande> articles;
@@ -48,8 +52,7 @@ public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierView
         holder.imageArticle.setImageResource(produit.getImageResId());
         holder.quantiteArticle.setText(String.valueOf(article.getQuantite()));
 
-        // La taille n'a de sens que pour un plat (Repas) ; un produit
-        // d'épicerie n'a pas de taille (article.getTaille() est null).
+        // Afficher la taille seulement pour les repas
         if (produit.estRepas() && article.getTaille() != null) {
             holder.tailleArticle.setVisibility(View.VISIBLE);
             holder.tailleArticle.setText("Taille : " + article.getTaille());
@@ -65,11 +68,13 @@ public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierView
             if (qte > 1) {
                 item.setQuantite(qte - 1);
                 notifyItemChanged(currentPos);
+                GestionnairePanier.notifierChangement();
                 listener.onArticleChanged();
             } else {
                 articles.remove(currentPos);
                 notifyItemRemoved(currentPos);
                 notifyItemRangeChanged(currentPos, articles.size() - currentPos);
+                GestionnairePanier.notifierChangement();
                 listener.onArticleChanged();
             }
         });
@@ -80,6 +85,7 @@ public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierView
             ArticleCommande item = articles.get(currentPos);
             item.setQuantite(item.getQuantite() + 1);
             notifyItemChanged(currentPos);
+            GestionnairePanier.notifierChangement();
             listener.onArticleChanged();
         });
     }

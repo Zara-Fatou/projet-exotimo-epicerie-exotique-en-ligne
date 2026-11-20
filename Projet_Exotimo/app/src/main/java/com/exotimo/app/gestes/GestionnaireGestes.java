@@ -4,21 +4,11 @@ import android.content.Context;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 
-
 /**
- * Détecteur de gestes centralisé (tap simple, double-tap, swipe gauche /
- * droite) à instancier une seule fois par Fragment/vue plutôt que de
- * dupliquer un GestureDetector dans chacun des 8 fragments.
- *
- * Utilisation typique dans un Fragment :
- *   gestionnaireGestes = new GestionnaireGestes (requireContext(), new GestionnaireGestes.Callback() {
- *       public void onSwipeGauche() { ... }
- *   });
- *   maVue.setOnTouchListener((v, event) → gestionnaireGestes.onTouchEvent(event));
+ * Gère les gestes de l'utilisateur (tap simple, double-tap, swipe gauche et droite).
  */
 public class GestionnaireGestes {
 
-    /** Callback avec des implémentations par défaut vides : on ne surcharge que ce dont on a besoin. */
     public interface Callback {
         default void onTapSimple() {
         }
@@ -78,7 +68,6 @@ public class GestionnaireGestes {
         });
     }
 
-    /** À appeler depuis onTouch/dispatchTouchEvent de la vue surveillée. */
     public boolean onTouchEvent(MotionEvent event) {
         return detecteur.onTouchEvent(event);
     }

@@ -16,14 +16,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Client HTTP pour communiquer avec l'API PHP hébergée.
- * Exécute les requêtes réseau en arrière-plan et renvoie les réponses
- * sur le thread principal via Callback.
+ * Client HTTP pour envoyer les requêtes à l'API PHP.
  */
 public class ApiClient {
 
     private static final String BASE_URL_HTTPS = "https://exotimodb.free.je/api/";
-    private static final String BASE_URL_HTTP  = "http://exotimodb.free.je/api/";
+    private static final String BASE_URL_HTTP = "http://exotimodb.free.je/api/";
     private static final int TIMEOUT_MS = 8000;
 
     private static ApiClient instance;
@@ -93,7 +91,7 @@ public class ApiClient {
         try {
             return tenterConnexion(BASE_URL_HTTPS + endpoint, methode, corpsJson);
         } catch (IOException e) {
-            // Si HTTPS échoue (ex: certificat manquant sur hébergeur gratuit), tenter en HTTP
+            // Si HTTPS échoue, on essaie en HTTP
             return tenterConnexion(BASE_URL_HTTP + endpoint, methode, corpsJson);
         }
     }

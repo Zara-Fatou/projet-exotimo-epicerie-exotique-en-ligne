@@ -47,7 +47,7 @@ switch ($methode) {
     case 'POST':
         $donnees = lireJSON();
 
-        // Réconciliation : Vérification des identifiants (action login)
+        // Vérification des identifiants (action login)
         if ((isset($_GET['action']) && $_GET['action'] === 'login') || (isset($donnees['action']) && $donnees['action'] === 'login')) {
             $email = $donnees['email'] ?? '';
             $mdp = $donnees['mot_de_passe'] ?? ($donnees['password'] ?? '');
@@ -88,7 +88,6 @@ switch ($methode) {
 
         $nom = $donnees['nom'];
         $email = $donnees['email'];
-        // Réconciliation : Accepter mot_de_passe ou password
         $mdpClair = $donnees['mot_de_passe'] ?? ($donnees['password'] ?? null);
         $motDePasse = $mdpClair ? password_hash($mdpClair, PASSWORD_DEFAULT) : null;
         $telephone = $donnees['telephone'] ?? null;

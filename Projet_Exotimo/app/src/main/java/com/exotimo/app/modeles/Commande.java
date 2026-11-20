@@ -9,7 +9,7 @@ public class Commande {
     private final int idClient;
     private final double montantPaye;
     private String date;
-    private final String statut;
+    private String statut;
     private final List<ArticleCommande> articles = new ArrayList<>();
 
     public Commande(int id, int idClient, double montantPaye, String statut, String date) {
@@ -34,6 +34,10 @@ public class Commande {
 
     public String getStatut() {
         return statut;
+    }
+
+    public void setStatut(String statut) {
+        this.statut = statut;
     }
 
     public String getDate() {

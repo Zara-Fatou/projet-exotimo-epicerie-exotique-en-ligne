@@ -6,15 +6,12 @@ import com.exotimo.app.R;
 import com.exotimo.app.modeles.Produit;
 
 /**
- * Utilitaire de réconciliation pour convertir les noms d'images
- * stockés dans MySQL (chaîne de caractères ou URL) en identifiants
- * de ressources locales Android (R.drawable.*).
+ * Permet d'associer le nom d'une image de la base de données à une ressource drawable.
  */
 public class ImageMapper {
 
     /**
-     * Recherche la ressource drawable correspondant au nom fourni par l'API.
-     * En cas d'absence, renvoie une image par défaut selon la catégorie.
+     * Retourne l'identifiant drawable correspondant au nom d'image ou une image par défaut.
      */
     public static int obtenirImageResId(Context context, String nomImage, String categorie) {
         if (context != null && nomImage != null && !nomImage.trim().isEmpty()) {

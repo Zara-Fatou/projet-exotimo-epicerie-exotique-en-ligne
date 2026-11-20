@@ -21,20 +21,15 @@ import com.exotimo.app.utilitaires.GestionnairePanier;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Adapter pour afficher la liste des produits dans le catalogue.
+ */
 public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitViewHolder> {
 
     private static final String TAILLE_PAR_DEFAUT = "Moyen";
 
     private final List<Produit> produits;
-
-    // Taille actuellement choisie pour chaque produit du catalogue (seulement
-    // pertinent pour les Repas). Indexée par position dans la liste, pour que
-    // le choix de taille survive au recyclage des vues du RecyclerView.
     private final String[] taillesSelectionnees;
-
-    // Pareil pour l'état zoomé/dézoomé de l'image :
-    // un double-tap sur l'image d'un produit l'agrandit, un second la ramène
-    // à sa taille normale.
     private final boolean[] zoomActif;
 
     public ProduitAdapter(List<Produit> produits) {
@@ -59,8 +54,6 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
         holder.nomProduit.setText(produit.getNom());
         holder.imageProduit.setImageResource(produit.getImageResId());
 
-        // Remet l'image à son état zoomé/normal réel pour cette position,
-        // car la vue peut avoir été recyclée depuis un autre produit.
         holder.imageProduit.clearAnimation();
         float echelle = zoomActif[position] ? 1.3f : 1.0f;
         holder.imageProduit.setScaleX(echelle);
@@ -86,7 +79,6 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
             holder.btnTailleMoyen.setOnClickListener(choisirTaille);
             holder.btnTailleGrand.setOnClickListener(choisirTaille);
         } else {
-            // Produit d'épicerie : pas de taille, prix fixe à l'unité/au poids.
             holder.ligneTaille.setVisibility(View.GONE);
             holder.prixProduit.setText(String.format(Locale.CANADA, "%.2f $", produit.getPrixBase()));
         }
@@ -101,9 +93,7 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
             Toast.makeText(v.getContext(), message, Toast.LENGTH_SHORT).show();
         });
 
-        // Double-tap sur l'image : zoome (agrandit) ou dézoome, selon l'état
-        // courant. Utilise le détecteur de gestes centralisé plutôt que de
-        // gérer les MotionEvent à la main ici.
+        // Double-tap sur l'image pour zoomer ou dézoomer
         GestionnaireGestes gestionnaireGestes = new GestionnaireGestes(
                 holder.imageProduit.getContext(),
                 new GestionnaireGestes.Callback() {

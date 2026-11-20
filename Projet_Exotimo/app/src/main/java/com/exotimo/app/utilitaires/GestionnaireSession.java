@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 /**
- * Gestion de la session utilisateur avec persistance dans SharedPreferences.
+ * Gère la session de l'utilisateur connecté avec SharedPreferences.
  */
 public class GestionnaireSession {
 
@@ -12,7 +12,7 @@ public class GestionnaireSession {
     private static TypeService serviceChoisi = TypeService.EPICERIE;
 
     /**
-     * Initialise la session depuis les SharedPreferences si l'application vient d'être lancée.
+     * Charge l'utilisateur connecté depuis SharedPreferences au démarrage.
      */
     public static void initialiser(Context context) {
         if (context == null || idUtilisateurConnecte != null) {

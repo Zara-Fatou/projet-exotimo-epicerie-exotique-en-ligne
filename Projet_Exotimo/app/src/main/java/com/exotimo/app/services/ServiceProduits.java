@@ -18,9 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Service gérant le catalogue de produits (épicerie et restaurant).
- * Récupère les données depuis l'API distante et réconcilie les schémas
- * (nom d'image string vers drawable id, prix base, unités et temps de préparation).
+ * Service pour récupérer les produits d'épicerie et les plats du restaurant.
  */
 public class ServiceProduits {
 
@@ -33,10 +31,6 @@ public class ServiceProduits {
         this.dataBaseManager = DataBaseManager.getInstance(context);
         this.apiClient = ApiClient.getInstance();
     }
-
-    // -----------------------------------------------------------------------
-    // Méthodes asynchrones (réseau avec repli SQLite)
-    // -----------------------------------------------------------------------
 
     public void obtenirCatalogueEpicerieAsync(Callback<List<Produit>> callback) {
         obtenirCatalogueParCategorieAsync("epicerie", Produit.CATEGORIE_EPICERIE, callback);
@@ -67,19 +61,15 @@ public class ServiceProduits {
                     }
                 } catch (Exception ignored) {
                 }
-                repliProduitLocal(id, callback);
+                chargerProduitLocal(id, callback);
             }
 
             @Override
             public void onErreur(String message) {
-                repliProduitLocal(id, callback);
+                chargerProduitLocal(id, callback);
             }
         });
     }
-
-    // -----------------------------------------------------------------------
-    // Méthodes synchrones (accès immédiat local)
-    // -----------------------------------------------------------------------
 
     public List<Produit> obtenirCatalogueEpicerie() {
         return dataBaseManager.obtenirProduitsParCategorie(Produit.CATEGORIE_EPICERIE);
@@ -92,10 +82,6 @@ public class ServiceProduits {
     public Produit obtenirProduitParId(int id) {
         return dataBaseManager.obtenirProduitParId(id);
     }
-
-    // -----------------------------------------------------------------------
-    // Réconciliation des schémas et conversion
-    // -----------------------------------------------------------------------
 
     private void obtenirCatalogueParCategorieAsync(String paramUrl, String categorieLocale, Callback<List<Produit>> callback) {
         apiClient.get("produits.php?categorie=" + paramUrl, new Callback<String>() {
@@ -115,17 +101,16 @@ public class ServiceProduits {
                     if (!liste.isEmpty()) {
                         callback.onSucces(liste);
                     } else {
-                        // Si le serveur renvoie une liste vide, se replier sur la base locale
-                        repliCatalogueLocal(categorieLocale, callback);
+                        chargerCatalogueLocal(categorieLocale, callback);
                     }
                 } catch (Exception e) {
-                    repliCatalogueLocal(categorieLocale, callback);
+                    chargerCatalogueLocal(categorieLocale, callback);
                 }
             }
 
             @Override
             public void onErreur(String message) {
-                repliCatalogueLocal(categorieLocale, callback);
+                chargerCatalogueLocal(categorieLocale, callback);
             }
         });
     }
@@ -142,7 +127,6 @@ public class ServiceProduits {
         boolean estRepas = rawCategorie.contains("repas") || rawCategorie.contains("plat") || rawCategorie.contains("resto");
         String categorieNorm = estRepas ? Produit.CATEGORIE_REPAS : Produit.CATEGORIE_EPICERIE;
 
-        // Réconciliation de l'image (URL/nom fichier MySQL -> R.drawable local)
         int imageResId = ImageMapper.obtenirImageResId(context, rawImage, categorieNorm);
 
         if (estRepas) {
@@ -154,12 +138,12 @@ public class ServiceProduits {
         }
     }
 
-    private void repliCatalogueLocal(String categorieLocale, Callback<List<Produit>> callback) {
+    private void chargerCatalogueLocal(String categorieLocale, Callback<List<Produit>> callback) {
         List<Produit> produitsLocaux = dataBaseManager.obtenirProduitsParCategorie(categorieLocale);
         callback.onSucces(produitsLocaux);
     }
 
-    private void repliProduitLocal(int id, Callback<Produit> callback) {
+    private void chargerProduitLocal(int id, Callback<Produit> callback) {
         Produit p = dataBaseManager.obtenirProduitParId(id);
         if (p != null) {
             callback.onSucces(p);

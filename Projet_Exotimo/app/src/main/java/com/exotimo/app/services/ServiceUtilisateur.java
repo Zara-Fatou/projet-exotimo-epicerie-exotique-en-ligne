@@ -11,9 +11,7 @@ import com.exotimo.app.utilitaires.GestionnaireSession;
 import org.json.JSONObject;
 
 /**
- * Service gérant le profil utilisateur et le solde de points de fidélité.
- * Synchronise les informations générales avec l'API MySQL distante (clients.php)
- * et maintient les points de fidélité dans la base locale (DataBaseManager).
+ * Service pour gérer le profil utilisateur et les points de fidélité.
  */
 public class ServiceUtilisateur {
 
@@ -24,10 +22,6 @@ public class ServiceUtilisateur {
         this.dataBaseManager = DataBaseManager.getInstance(context);
         this.apiClient = ApiClient.getInstance();
     }
-
-    // -----------------------------------------------------------------------
-    // Méthodes asynchrones (réseau avec réconciliation et repli local)
-    // -----------------------------------------------------------------------
 
     public void getUtilisateurConnecteAsync(Callback<Utilisateur> callback) {
         Integer id = GestionnaireSession.getIdUtilisateurConnecte();
@@ -51,8 +45,7 @@ public class ServiceUtilisateur {
                     u.setTelephone(json.optString("telephone", ""));
                     u.setAdresse(json.optString("adresse", ""));
 
-                    // Réconciliation des points : la colonne n'existant pas côté MySQL,
-                    // on récupère le solde courant conservé dans SQLite local.
+                    // Récupérer le solde de points dans la base locale
                     Utilisateur local = dataBaseManager.obtenirUtilisateurParId(id);
                     if (local != null) {
                         u.setPoints(local.getPoints());
@@ -61,20 +54,19 @@ public class ServiceUtilisateur {
                         u.setPoints(0);
                     }
 
-                    // Mettre à jour les informations en cache local
                     dataBaseManager.mettreAJourUtilisateur(u);
 
                     if (callback != null) {
                         callback.onSucces(u);
                     }
                 } catch (Exception e) {
-                    repliUtilisateurLocal(id, callback);
+                    chargerUtilisateurLocal(id, callback);
                 }
             }
 
             @Override
             public void onErreur(String message) {
-                repliUtilisateurLocal(id, callback);
+                chargerUtilisateurLocal(id, callback);
             }
         });
     }
@@ -96,7 +88,6 @@ public class ServiceUtilisateur {
             apiClient.put("clients.php", corps, new Callback<String>() {
                 @Override
                 public void onSucces(String resultat) {
-                    // Mettre également à jour la base locale
                     dataBaseManager.mettreAJourUtilisateur(utilisateur);
                     if (callback != null) {
                         callback.onSucces(true);
@@ -105,7 +96,6 @@ public class ServiceUtilisateur {
 
                 @Override
                 public void onErreur(String message) {
-                    // Repli : mise à jour locale
                     boolean okLocal = dataBaseManager.mettreAJourUtilisateur(utilisateur);
                     if (callback != null) {
                         if (okLocal) {
@@ -123,10 +113,6 @@ public class ServiceUtilisateur {
             }
         }
     }
-
-    // -----------------------------------------------------------------------
-    // Méthodes synchrones (accès immédiat local)
-    // -----------------------------------------------------------------------
 
     public Utilisateur getUtilisateurParId(int id) {
         return dataBaseManager.obtenirUtilisateurParId(id);
@@ -161,11 +147,7 @@ public class ServiceUtilisateur {
         return false;
     }
 
-    // -----------------------------------------------------------------------
-    // Repli local
-    // -----------------------------------------------------------------------
-
-    private void repliUtilisateurLocal(int id, Callback<Utilisateur> callback) {
+    private void chargerUtilisateurLocal(int id, Callback<Utilisateur> callback) {
         Utilisateur u = dataBaseManager.obtenirUtilisateurParId(id);
         if (callback != null) {
             if (u != null) {

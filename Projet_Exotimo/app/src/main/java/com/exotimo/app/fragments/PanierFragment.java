@@ -99,22 +99,30 @@ public class PanierFragment extends Fragment implements PanierAdapter.OnArticleC
                             public void onSucces(Long idCommande) {
                                 if (!isAdded()) return;
                                 if (idCommande != null && idCommande != -1) {
-                                    Toast.makeText(getContext(), "Commande validée !", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(getContext(), R.string.commande_validee, Toast.LENGTH_SHORT).show();
                                     GestionnairePanier.viderPanier();
                                     if (checkboxUtiliserPoints != null) {
                                         checkboxUtiliserPoints.setChecked(false);
                                     }
                                     adapter.notifyDataSetChanged();
                                     mettreAJourTotaux();
+
+                                    // Navigation vers le nouvel écran de suivi de commande
+                                    if (getParentFragmentManager() != null) {
+                                        getParentFragmentManager().beginTransaction()
+                                                .replace(R.id.fragment_container, SuiviCommandeFragment.newInstance(idCommande.intValue()))
+                                                .addToBackStack(null)
+                                                .commit();
+                                    }
                                 } else {
-                                    Toast.makeText(getContext(), "Erreur lors de la commande", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(getContext(), R.string.erreur_commande, Toast.LENGTH_SHORT).show();
                                 }
                             }
 
                             @Override
                             public void onErreur(String message) {
                                 if (!isAdded()) return;
-                                Toast.makeText(getContext(), message != null ? message : "Erreur lors de la commande", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), message != null ? message : getString(R.string.erreur_commande), Toast.LENGTH_SHORT).show();
                             }
                         });
                     })

@@ -268,6 +268,38 @@ public class DataBaseManager extends SQLiteOpenHelper {
         return db.insert(DataBaseConfig.TABLE_COMMANDES, null, values);
     }
 
+    public boolean mettreAJourStatutCommande(int idCommande, String nouveauStatut) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(DataBaseConfig.COL_CMD_STATUT, nouveauStatut);
+        int lignesAffectees = db.update(DataBaseConfig.TABLE_COMMANDES, values,
+                DataBaseConfig.COL_CMD_ID + "=?", new String[]{String.valueOf(idCommande)});
+        return lignesAffectees > 0;
+    }
+
+    public Commande obtenirCommandeParId(int idCommande) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(DataBaseConfig.TABLE_COMMANDES, null,
+                DataBaseConfig.COL_CMD_ID + "=?", new String[]{String.valueOf(idCommande)},
+                null, null, null);
+
+        Commande commande = null;
+        if (cursor.moveToFirst()) {
+            int id = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_ID));
+            int idClient = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_ID_CLIENT));
+            double montantPaye = cursor.getDouble(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_MONTANT_PAYE));
+            String statut = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_STATUT));
+            String date = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_CMD_DATE));
+            commande = new Commande(id, idClient, montantPaye, statut, date);
+
+            for (ArticleCommande article : obtenirArticlesParCommande(id)) {
+                commande.ajouterArticle(article);
+            }
+        }
+        cursor.close();
+        return commande;
+    }
+
     public long insererArticleCommande(int idCommande, int idProduit, int quantite, String taille) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();

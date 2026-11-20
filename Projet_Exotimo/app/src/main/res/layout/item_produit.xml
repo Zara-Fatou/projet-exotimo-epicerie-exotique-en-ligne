@@ -28,11 +28,7 @@
         android:maxLines="2"
         android:ellipsize="end" />
 
-    <!--
-         Sélecteur de taille : visible seulement pour les plats (Repas).
-         Les produits d'épicerie sont vendus à l'unité/au poids, donc pas
-         de taille pour eux (voir Produit.estRepas() / adapters.ProduitAdapter).
-    -->
+    <!-- Sélecteur de taille pour les plats -->
     <LinearLayout
         android:id="@+id/ligne_taille"
         android:layout_width="match_parent"

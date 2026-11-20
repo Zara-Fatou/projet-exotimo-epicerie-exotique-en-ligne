@@ -152,12 +152,12 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
 
     /**
-     * Remplace le contenu du conteneur (fragment_container) par le Fragment donnÃ©.
+     * Remplace le contenu du conteneur (fragment_container) par le Fragment donné.
      */
-    private void chargerFragment(Fragment fragment){
+    private void chargerFragment(Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
-                .replace(R.id.fragment_container,fragment)
+                .replace(R.id.fragment_container, fragment)
                 .commit();
     }
 

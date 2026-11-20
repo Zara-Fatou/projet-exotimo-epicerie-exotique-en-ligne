@@ -105,7 +105,7 @@ switch ($methode) {
 
                 $prixBase = floatval($produit['prix']);
 
-                // Réconciliation taille et prix unitaire personnalisé
+                // Calcul du prix unitaire selon la taille
                 if (isset($article['prix_unitaire'])) {
                     $prixUnitaire = floatval($article['prix_unitaire']);
                 } else if (isset($article['taille'])) {

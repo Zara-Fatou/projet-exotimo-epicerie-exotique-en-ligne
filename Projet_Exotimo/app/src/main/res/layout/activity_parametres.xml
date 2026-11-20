@@ -1,12 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Layout de l'écran Paramètres.
-
-    Structure de l'écran (de haut en bas) :
-      1. Profil        — nom, email, téléphone, mot de passe + bouton Enregistrer
-      2. Adresse       — adresse de livraison
-      3. Préférences   — thème sombre, notifications, langue
--->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"

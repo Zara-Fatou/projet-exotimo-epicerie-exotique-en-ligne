@@ -21,9 +21,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Service gérant la passation et l'historique des commandes.
- * Transmet les commandes à l'API distante avec calcul du total tenant
- * compte de la taille des plats et du rabais de points, et gère le programme de points localement.
+ * Service pour gérer l'enregistrement et l'historique des commandes.
  */
 public class ServiceCommandes {
 
@@ -36,10 +34,6 @@ public class ServiceCommandes {
         this.dataBaseManager = DataBaseManager.getInstance(context);
         this.apiClient = ApiClient.getInstance();
     }
-
-    // -----------------------------------------------------------------------
-    // Méthodes asynchrones (réseau avec synchronisation SQLite locale)
-    // -----------------------------------------------------------------------
 
     public void passerCommandeAsync(int idClient, List<ArticleCommande> articles, Callback<Long> callback) {
         passerCommandeAsync(idClient, articles, 5.00, false, callback);
@@ -93,7 +87,6 @@ public class ServiceCommandes {
                 Produit p = article.getProduit();
                 ligne.put("produit_id", p != null ? p.getId() : 0);
                 ligne.put("quantite", article.getQuantite());
-                // Réconciliation de la taille : on transmet la taille et le prix unitaire ajusté
                 ligne.put("taille", article.getTaille() != null ? article.getTaille() : "");
                 double prixUnitaire = (p != null) ? p.getPrixParTaille(article.getTaille()) : 0.0;
                 ligne.put("prix_unitaire", prixUnitaire);
@@ -111,7 +104,7 @@ public class ServiceCommandes {
                     } catch (Exception ignored) {
                     }
 
-                    // Enregistrer également dans la base locale (avec conservation de la taille)
+                    // Sauvegarde aussi dans la base locale
                     enregistrerCommandeLocale(idClient, articles, total, idCommande);
                     if (finalPointsADebiter > 0 && context != null) {
                         new ServiceUtilisateur(context).debiterPoints(idClient, finalPointsADebiter);
@@ -125,7 +118,6 @@ public class ServiceCommandes {
 
                 @Override
                 public void onErreur(String message) {
-                    // Repli : enregistrement dans la base locale si le serveur est inaccessible
                     long idLocal = passerCommande(idClient, articles, fraisLivraison, utiliserPoints);
                     if (callback != null) {
                         callback.onSucces(idLocal);
@@ -193,10 +185,6 @@ public class ServiceCommandes {
         });
     }
 
-    // -----------------------------------------------------------------------
-    // Méthodes synchrones (fonctionnement local DataBaseManager)
-    // -----------------------------------------------------------------------
-
     public long passerCommande(int idClient, List<ArticleCommande> articles) {
         return passerCommande(idClient, articles, 5.00, false);
     }
@@ -234,7 +222,7 @@ public class ServiceCommandes {
 
         double total = Math.max(0.0, montantAvantRabais - rabaisPoints);
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.CANADA).format(new Date());
-        long idCommande = dataBaseManager.insererCommande(idClient, total, "En attente", date);
+        long idCommande = dataBaseManager.insererCommande(idClient, total, "En préparation", date);
 
         if (idCommande != -1) {
             for (ArticleCommande article : articles) {
@@ -253,13 +241,17 @@ public class ServiceCommandes {
         return dataBaseManager.obtenirCommandesParClient(idClient);
     }
 
-    // -----------------------------------------------------------------------
-    // Gestion locale des points et sauvegarde
-    // -----------------------------------------------------------------------
+    public Commande getCommandeParId(int idCommande) {
+        return dataBaseManager.obtenirCommandeParId(idCommande);
+    }
+
+    public boolean mettreAJourStatutCommande(int idCommande, String nouveauStatut) {
+        return dataBaseManager.mettreAJourStatutCommande(idCommande, nouveauStatut);
+    }
 
     private void enregistrerCommandeLocale(int idClient, List<ArticleCommande> articles, double total, long idDistant) {
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.CANADA).format(new Date());
-        long idCommande = dataBaseManager.insererCommande(idClient, total, "Confirmée", date);
+        long idCommande = dataBaseManager.insererCommande(idClient, total, "En préparation", date);
         long idFinal = (idCommande != -1) ? idCommande : idDistant;
 
         if (idFinal > 0) {

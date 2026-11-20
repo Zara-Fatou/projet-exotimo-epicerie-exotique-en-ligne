@@ -13,15 +13,15 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="16dp">
-        
+
         <ImageButton
             android:id="@+id/btn_retour_choix"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_revert" 
+            android:src="@android:drawable/ic_menu_revert"
             android:contentDescription="Retour" />
-            
+
         <TextView
             android:id="@+id/tv_titre_catalogue"
             android:layout_width="0dp"
@@ -31,16 +31,35 @@
             android:text="Catalogue"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="@android:color/black" />
-            
-        <ImageButton
-            android:id="@+id/btn_aller_panier"
+            android:textColor="@color/brun_cacao" />
+
+        <FrameLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_nav_panier"
-            android:padding="8dp"
-            android:contentDescription="Aller au panier" />
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btn_aller_panier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_nav_panier"
+                android:padding="8dp"
+                android:contentDescription="Aller au panier" />
+
+            <TextView
+                android:id="@+id/badge_panier"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_bouton_rond"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="@color/creme_ivoire"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+        </FrameLayout>
     </LinearLayout>
 
     <EditText
@@ -74,5 +93,12 @@
         android:paddingEnd="12dp"
         android:clipToPadding="false"
         tools:listitem="@layout/item_produit" />
+
+    <Button
+        android:id="@+id/btn_voir_panier"
+        style="@style/BoutonPrincipal"
+        android:layout_margin="16dp"
+        android:text="@string/voir_le_panier"
+        android:visibility="gone" />
 
 </LinearLayout>

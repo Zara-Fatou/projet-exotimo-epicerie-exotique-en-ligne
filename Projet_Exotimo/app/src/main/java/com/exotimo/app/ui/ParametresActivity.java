@@ -34,21 +34,16 @@ import com.exotimo.app.utilitaires.GestionnaireSession;
 import com.exotimo.app.utilitaires.Validation;
 
 /**
- * Écran Modifier le profil et paramètres de l'application.
- *
- * Permet de mettre à jour le profil (nom, email, téléphone, mot de passe, adresse)
- * et de configurer les préférences locales (thème sombre, notifications, langue).
+ * Activité pour modifier le profil utilisateur et les paramètres de l'application.
  */
 public class ParametresActivity extends AppCompatActivity {
 
-    // URL de l'API distante
     private static final String API_BASE_URL = "https://exotimodb.free.je/api/";
 
-    // Préférences partagées
-    private static final String PREFS_NAME         = "preferences_app";
-    private static final String PREF_THEME_SOMBRE  = "theme_sombre";
+    private static final String PREFS_NAME = "preferences_app";
+    private static final String PREF_THEME_SOMBRE = "theme_sombre";
     private static final String PREF_NOTIFICATIONS = "notifications_actives";
-    private static final String PREF_LANGUE        = "langue";
+    private static final String PREF_LANGUE = "langue";
 
     private final ExecutorService executeur = Executors.newSingleThreadExecutor();
 
@@ -79,7 +74,6 @@ public class ParametresActivity extends AppCompatActivity {
 
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
 
-        // Lecture de la session persistée
         Integer id = GestionnaireSession.getIdUtilisateurConnecte(this);
         utilisateurId = (id != null) ? id : -1;
 
@@ -89,17 +83,17 @@ public class ParametresActivity extends AppCompatActivity {
             return;
         }
 
-        editNom             = findViewById(R.id.editNom);
-        editEmail           = findViewById(R.id.editEmail);
-        editTelephone       = findViewById(R.id.editTelephone);
-        editMotDePasse      = findViewById(R.id.editMotDePasse);
-        editAdresse         = findViewById(R.id.editAdresse);
-        switchTheme         = findViewById(R.id.switchTheme);
+        editNom = findViewById(R.id.editNom);
+        editEmail = findViewById(R.id.editEmail);
+        editTelephone = findViewById(R.id.editTelephone);
+        editMotDePasse = findViewById(R.id.editMotDePasse);
+        editAdresse = findViewById(R.id.editAdresse);
+        switchTheme = findViewById(R.id.switchTheme);
         switchNotifications = findViewById(R.id.switchNotifications);
-        spinnerLangue       = findViewById(R.id.spinnerLangue);
+        spinnerLangue = findViewById(R.id.spinnerLangue);
         Button btnEnregistrerProfil = findViewById(R.id.btnEnregistrerProfil);
 
-        // Pré-remplissage immédiat depuis la base locale SQLite
+        // Charger les informations depuis la base locale
         Utilisateur localUser = DataBaseManager.getInstance(this).obtenirUtilisateurParId(utilisateurId);
         if (localUser != null) {
             if (localUser.getNom() != null) editNom.setText(localUser.getNom());
@@ -113,10 +107,6 @@ public class ParametresActivity extends AppCompatActivity {
 
         btnEnregistrerProfil.setOnClickListener(v -> enregistrerProfil());
     }
-
-    // -----------------------------------------------------------------------
-    // Préférences locales
-    // -----------------------------------------------------------------------
 
     private void configurerPreferences() {
         boolean themeSombre = prefs.getBoolean(PREF_THEME_SOMBRE, false);
@@ -163,10 +153,6 @@ public class ParametresActivity extends AppCompatActivity {
             public void onNothingSelected(android.widget.AdapterView<?> parent) {}
         });
     }
-
-    // -----------------------------------------------------------------------
-    // Profil utilisateur (API distante)
-    // -----------------------------------------------------------------------
 
     private void chargerProfil() {
         if (utilisateurId <= 0) return;
@@ -276,10 +262,9 @@ public class ParametresActivity extends AppCompatActivity {
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    // Repli local en cas d'absence de réseau
                     Utilisateur u = new Utilisateur(utilisateurId, nom, email, motDePasse, adresse, telephone, 0);
                     DataBaseManager.getInstance(ParametresActivity.this).mettreAJourUtilisateur(u);
-                    Toast.makeText(this, "Profil enregistré localement (mode hors ligne)", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Profil enregistré localement", Toast.LENGTH_SHORT).show();
                 });
             }
         });
