@@ -38,6 +38,9 @@
     <string name="total">Total</string>
     <string name="commander">COMMANDER</string>
     <string name="voir_le_panier">Voir le panier</string>
+    <string name="voir_le_panier_count">Voir le panier (%1$d)</string>
+    <string name="nb_articles_singulier">%1$d article</string>
+    <string name="nb_articles_pluriel">%1$d articles</string>
     <string name="points_disponibles">points disponibles</string>
     <string name="utiliser_vos_points">Utiliser vos points ?</string>
     <string name="comment_ca_marche">Comment ça marche</string>
@@ -67,4 +70,17 @@
     <string name="commande_introuvable">Commande introuvable</string>
     <string name="commande_validee">Commande validée !</string>
     <string name="erreur_commande">Erreur lors de la commande</string>
+    <string name="titre_paiement">Paiement</string>
+    <string name="recapitulatif_paiement">Récapitulatif de paiement</string>
+    <string name="montant_a_payer_format">Montant à payer : %1$s</string>
+    <string name="coordonnees_bancaires">Coordonnées bancaires</string>
+    <string name="hint_numero_carte">Numéro de carte (16 chiffres)</string>
+    <string name="hint_expiration">Date d\'expiration (MM/AA)</string>
+    <string name="hint_cvv">CVV (3 chiffres)</string>
+    <string name="bouton_payer">Payer</string>
+    <string name="paiement_en_cours">Traitement du paiement en cours…</string>
+    <string name="erreur_numero_carte">Numéro de carte invalide (16 chiffres requis)</string>
+    <string name="erreur_expiration">Date d\'expiration invalide (format MM/AA requis)</string>
+    <string name="erreur_cvv">Code CVV invalide (3 chiffres requis)</string>
+    <string name="paiement_reussi">Paiement accepté ! Commande validée.</string>
 </resources>

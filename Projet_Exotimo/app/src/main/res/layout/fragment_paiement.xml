@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            style="@style/TitreEcran"
+            android:text="@string/titre_paiement"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Carte Récapitulatif -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_carte_produit"
+            android:padding="16dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/recapitulatif_paiement"
+                android:textColor="@color/brun_cacao"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tv_montant_paiement"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/vert_foret"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Titre Formulaire Carte -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/coordonnees_bancaires"
+            android:textColor="@color/brun_cacao"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Numéro de carte -->
+        <EditText
+            android:id="@+id/champ_numero_carte"
+            style="@style/ChampTexte"
+            android:hint="@string/hint_numero_carte"
+            android:inputType="number"
+            android:digits="0123456789 "
+            android:maxLength="19" />
+
+        <!-- Ligne Expiration + CVV -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <EditText
+                android:id="@+id/champ_expiration"
+                style="@style/ChampTexte"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="0dp"
+                android:hint="@string/hint_expiration"
+                android:inputType="datetime"
+                android:maxLength="5" />
+
+            <EditText
+                android:id="@+id/champ_cvv"
+                style="@style/ChampTexte"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:layout_marginBottom="0dp"
+                android:hint="@string/hint_cvv"
+                android:inputType="number"
+                android:maxLength="3" />
+
+        </LinearLayout>
+
+        <!-- Message de statut / chargement -->
+        <TextView
+            android:id="@+id/tv_statut_chargement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/orange_mangue"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone" />
+
+        <!-- Bouton Payer -->
+        <Button
+            android:id="@+id/btn_payer"
+            style="@style/BoutonPrincipal"
+            android:text="@string/bouton_payer"
+            android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -38,14 +38,14 @@ public class OrdersFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        TextView toolbarTitle = getActivity() != null ? getActivity().findViewById(R.id.textView6) : null;
         if (toolbarTitle != null) {
             toolbarTitle.setText(R.string.mes_commandes);
         }
 
         binding.listeCommandes.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        Integer idUtilisateur = GestionnaireSession.getIdUtilisateurConnecte();
+        Integer idUtilisateur = GestionnaireSession.getIdUtilisateurConnecte(requireContext());
         if (idUtilisateur != null) {
             ServiceCommandes serviceCommandes = new ServiceCommandes(requireContext());
             // Affichage immédiat des commandes en cache local

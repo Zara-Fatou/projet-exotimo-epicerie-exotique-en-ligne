@@ -16,6 +16,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Service pour récupérer les produits d'épicerie et les plats du restaurant.
@@ -122,7 +123,7 @@ public class ServiceProduits {
         String nom = json.optString("nom", "Produit");
         double prix = json.optDouble("prix", json.optDouble("prix_base", 0.0));
         String rawImage = json.optString("image", "");
-        String rawCategorie = json.optString("categorie", "").toLowerCase();
+        String rawCategorie = json.optString("categorie", "").toLowerCase(Locale.ROOT);
 
         boolean estRepas = rawCategorie.contains("repas") || rawCategorie.contains("plat") || rawCategorie.contains("resto");
         String categorieNorm = estRepas ? Produit.CATEGORIE_REPAS : Produit.CATEGORIE_EPICERIE;

@@ -34,7 +34,7 @@ public class LoginFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        TextView toolbarTitle = getActivity() != null ? getActivity().findViewById(R.id.textView6) : null;
         if (toolbarTitle != null) {
             toolbarTitle.setText(R.string.titre_connexion);
         }

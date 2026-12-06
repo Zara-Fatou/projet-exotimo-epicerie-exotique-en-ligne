@@ -54,7 +54,26 @@ switch ($methode) {
             }
             $commandes = [];
             while ($ligne = $resultat->fetch_assoc()) {
+                $cmdId = intval($ligne['id']);
+                $stmtArt = $conn->prepare(
+                    "SELECT ac.id, ac.produit_id, p.nom AS produit_nom, ac.quantite, ac.prix_unitaire
+                     FROM articles_commande ac
+                     JOIN produits p ON p.id = ac.produit_id
+                     WHERE ac.commande_id = ?"
+                );
+                $stmtArt->bind_param("i", $cmdId);
+                $stmtArt->execute();
+                $resArt = $stmtArt->get_result();
+                $articles = [];
+                while ($art = $resArt->fetch_assoc()) {
+                    $articles[] = $art;
+                }
+                $stmtArt->close();
+                $ligne['articles'] = $articles;
                 $commandes[] = $ligne;
+            }
+            if (isset($stmt)) {
+                $stmt->close();
             }
             echo json_encode($commandes);
         }
@@ -76,7 +95,7 @@ switch ($methode) {
         }
 
         $utilisateurId = intval($donnees['utilisateur_id']);
-        $statut = $donnees['statut'] ?? 'en attente';
+        $statut = $donnees['statut'] ?? 'En préparation';
 
         $conn->begin_transaction();
 
@@ -130,11 +149,13 @@ switch ($methode) {
                 ];
             }
 
-            // Frais de livraison optionnels
+            // Frais de livraison et rabais de points optionnels
             $fraisLivraison = isset($donnees['frais_livraison']) ? floatval($donnees['frais_livraison']) : 0.0;
             if ($total > 0) {
                 $total += $fraisLivraison;
             }
+            $rabaisPoints = isset($donnees['rabais_points']) ? max(0.0, floatval($donnees['rabais_points'])) : 0.0;
+            $total = max(0.0, $total - $rabaisPoints);
 
             // 2. Créer la commande
             $stmt = $conn->prepare("INSERT INTO commandes (utilisateur_id, statut, total) VALUES (?, ?, ?)");

@@ -2,12 +2,14 @@ package com.exotimo.app.ui;
 
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
 
 import androidx.activity.EdgeToEdge;
@@ -38,6 +40,11 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SharedPreferences prefsApp = getSharedPreferences("preferences_app", MODE_PRIVATE);
+        boolean themeSombre = prefsApp.getBoolean("theme_sombre", false);
+        AppCompatDelegate.setDefaultNightMode(
+                themeSombre ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO
+        );
         super.onCreate(savedInstanceState);
         GestionnaireSession.initialiser(this);
         EdgeToEdge.enable(this);

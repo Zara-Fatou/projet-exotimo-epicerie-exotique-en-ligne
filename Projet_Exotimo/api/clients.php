@@ -120,9 +120,16 @@ switch ($methode) {
         $email = $donnees['email'] ?? null;
         $telephone = $donnees['telephone'] ?? null;
         $adresse = $donnees['adresse'] ?? null;
+        $mdpClair = $donnees['mot_de_passe'] ?? ($donnees['password'] ?? null);
 
-        $stmt = $conn->prepare("UPDATE utilisateurs SET nom = ?, email = ?, telephone = ?, adresse = ? WHERE id = ?");
-        $stmt->bind_param("ssssi", $nom, $email, $telephone, $adresse, $id);
+        if (!empty($mdpClair)) {
+            $motDePasse = password_hash($mdpClair, PASSWORD_DEFAULT);
+            $stmt = $conn->prepare("UPDATE utilisateurs SET nom = ?, email = ?, telephone = ?, adresse = ?, mot_de_passe = ? WHERE id = ?");
+            $stmt->bind_param("sssssi", $nom, $email, $telephone, $adresse, $motDePasse, $id);
+        } else {
+            $stmt = $conn->prepare("UPDATE utilisateurs SET nom = ?, email = ?, telephone = ?, adresse = ? WHERE id = ?");
+            $stmt->bind_param("ssssi", $nom, $email, $telephone, $adresse, $id);
+        }
 
         if ($stmt->execute()) {
             echo json_encode(["message" => "Client mis à jour"]);

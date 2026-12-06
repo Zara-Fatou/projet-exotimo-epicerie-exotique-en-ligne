@@ -10,17 +10,12 @@ import androidx.fragment.app.Fragment;
 
 import android.widget.TextView;
 import android.widget.Button;
-import android.widget.Toast;
 
 import com.exotimo.app.R;
 import com.exotimo.app.modeles.Utilisateur;
 import com.exotimo.app.reseau.Callback;
 import com.exotimo.app.services.ServiceUtilisateur;
 import com.exotimo.app.ui.MainActivity;
-
-import android.widget.EditText;
-import androidx.appcompat.app.AlertDialog;
-import com.exotimo.app.utilitaires.Validation;
 
 public class ProfilFragment extends Fragment {
 
@@ -35,7 +30,7 @@ public class ProfilFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        TextView toolbarTitle = getActivity() != null ? getActivity().findViewById(R.id.textView6) : null;
         if (toolbarTitle != null) {
             toolbarTitle.setText(R.string.profil);
         }

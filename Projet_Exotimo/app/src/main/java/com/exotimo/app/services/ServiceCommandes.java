@@ -77,6 +77,7 @@ public class ServiceCommandes {
         try {
             JSONObject payload = new JSONObject();
             payload.put("utilisateur_id", idClient);
+            payload.put("statut", "En préparation");
             payload.put("frais_livraison", fraisLivraison);
             payload.put("rabais_points", rabaisPoints);
             payload.put("total", total);
@@ -105,14 +106,15 @@ public class ServiceCommandes {
                     }
 
                     // Sauvegarde aussi dans la base locale
-                    enregistrerCommandeLocale(idClient, articles, total, idCommande);
+                    long idLocal = enregistrerCommandeLocale(idClient, articles, total, idCommande);
                     if (finalPointsADebiter > 0 && context != null) {
                         new ServiceUtilisateur(context).debiterPoints(idClient, finalPointsADebiter);
                     }
                     attribuerPointsFidelite(idClient, finalSousTotal);
 
+                    long idRetourne = (idLocal > 0) ? idLocal : (idCommande > 0 ? idCommande : System.currentTimeMillis());
                     if (callback != null) {
-                        callback.onSucces(idCommande > 0 ? idCommande : System.currentTimeMillis());
+                        callback.onSucces(idRetourne);
                     }
                 }
 
@@ -249,7 +251,7 @@ public class ServiceCommandes {
         return dataBaseManager.mettreAJourStatutCommande(idCommande, nouveauStatut);
     }
 
-    private void enregistrerCommandeLocale(int idClient, List<ArticleCommande> articles, double total, long idDistant) {
+    private long enregistrerCommandeLocale(int idClient, List<ArticleCommande> articles, double total, long idDistant) {
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.CANADA).format(new Date());
         long idCommande = dataBaseManager.insererCommande(idClient, total, "En préparation", date);
         long idFinal = (idCommande != -1) ? idCommande : idDistant;
@@ -260,6 +262,7 @@ public class ServiceCommandes {
                         article.getProduit().getId(), article.getQuantite(), article.getTaille());
             }
         }
+        return idFinal;
     }
 
     private void attribuerPointsFidelite(int idClient, double sousTotal) {

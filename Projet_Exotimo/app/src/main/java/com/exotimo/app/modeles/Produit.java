@@ -1,5 +1,7 @@
 package com.exotimo.app.modeles;
 
+import java.util.Locale;
+
 public class Produit {
 
     public static final String CATEGORIE_REPAS = "Repas";
@@ -69,7 +71,7 @@ public class Produit {
     Afficher les details du produit
      */
     public String afficherDetails() {
-        return nom + " - " + String.format("%.2f $", prixBase);
+        return nom + " - " + String.format(Locale.CANADA, "%.2f $", prixBase);
     }
 
 

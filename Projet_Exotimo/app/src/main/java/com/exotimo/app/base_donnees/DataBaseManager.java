@@ -168,6 +168,12 @@ public class DataBaseManager extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(DataBaseConfig.COL_UTIL_NOM, utilisateur.getNom());
+        if (utilisateur.getEmail() != null && !utilisateur.getEmail().isEmpty()) {
+            values.put(DataBaseConfig.COL_UTIL_EMAIL, utilisateur.getEmail());
+        }
+        if (utilisateur.getPassword() != null && !utilisateur.getPassword().isEmpty()) {
+            values.put(DataBaseConfig.COL_UTIL_PASSWORD, utilisateur.getPassword());
+        }
         values.put(DataBaseConfig.COL_UTIL_ADRESSE, utilisateur.getAdresse());
         values.put(DataBaseConfig.COL_UTIL_TELEPHONE, utilisateur.getTelephone());
         int lignesAffectees = db.update(DataBaseConfig.TABLE_UTILISATEURS, values,

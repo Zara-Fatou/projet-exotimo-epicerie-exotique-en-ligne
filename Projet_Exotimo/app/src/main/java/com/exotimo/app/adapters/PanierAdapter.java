@@ -55,7 +55,7 @@ public class PanierAdapter extends RecyclerView.Adapter<PanierAdapter.PanierView
         // Afficher la taille seulement pour les repas
         if (produit.estRepas() && article.getTaille() != null) {
             holder.tailleArticle.setVisibility(View.VISIBLE);
-            holder.tailleArticle.setText("Taille : " + article.getTaille());
+            holder.tailleArticle.setText(holder.itemView.getContext().getString(R.string.taille_format, article.getTaille()));
         } else {
             holder.tailleArticle.setVisibility(View.GONE);
         }

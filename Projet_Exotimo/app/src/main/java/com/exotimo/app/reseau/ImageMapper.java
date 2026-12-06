@@ -5,6 +5,8 @@ import android.content.Context;
 import com.exotimo.app.R;
 import com.exotimo.app.modeles.Produit;
 
+import java.util.Locale;
+
 /**
  * Permet d'associer le nom d'une image de la base de données à une ressource drawable.
  */
@@ -15,7 +17,7 @@ public class ImageMapper {
      */
     public static int obtenirImageResId(Context context, String nomImage, String categorie) {
         if (context != null && nomImage != null && !nomImage.trim().isEmpty()) {
-            String netoye = nomImage.trim().toLowerCase();
+            String netoye = nomImage.trim().toLowerCase(Locale.ROOT);
 
             // Si c'est un chemin ou une URL, ne garder que le nom du fichier
             int slash = netoye.lastIndexOf('/');

@@ -55,7 +55,7 @@ public class CatalogueFragment extends Fragment implements GestionnairePanier.On
         badgePanier = view.findViewById(R.id.badge_panier);
         btnVoirPanier = view.findViewById(R.id.btn_voir_panier);
 
-        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        TextView toolbarTitle = getActivity() != null ? getActivity().findViewById(R.id.textView6) : null;
         if (toolbarTitle != null) {
             toolbarTitle.setText(R.string.catalogue);
         }
@@ -167,7 +167,7 @@ public class CatalogueFragment extends Fragment implements GestionnairePanier.On
         if (btnVoirPanier != null) {
             if (nombreArticles > 0) {
                 btnVoirPanier.setVisibility(View.VISIBLE);
-                btnVoirPanier.setText(getString(R.string.voir_le_panier) + " (" + nombreArticles + ")");
+                btnVoirPanier.setText(getString(R.string.voir_le_panier_count, nombreArticles));
             } else {
                 btnVoirPanier.setVisibility(View.GONE);
             }

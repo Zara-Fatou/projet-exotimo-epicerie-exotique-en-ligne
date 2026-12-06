@@ -19,8 +19,6 @@ import com.exotimo.app.R;
 import com.exotimo.app.adapters.PanierAdapter;
 import com.exotimo.app.modeles.ArticleCommande;
 import com.exotimo.app.modeles.Utilisateur;
-import com.exotimo.app.reseau.Callback;
-import com.exotimo.app.services.ServiceCommandes;
 import com.exotimo.app.services.ServiceUtilisateur;
 import com.exotimo.app.utilitaires.Constantes;
 import com.exotimo.app.utilitaires.GestionnairePanier;
@@ -50,7 +48,7 @@ public class PanierFragment extends Fragment implements PanierAdapter.OnArticleC
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        TextView toolbarTitle = getActivity().findViewById(R.id.textView6);
+        TextView toolbarTitle = getActivity() != null ? getActivity().findViewById(R.id.textView6) : null;
         if (toolbarTitle != null) {
             toolbarTitle.setText(R.string.mon_panier);
         }
@@ -90,41 +88,16 @@ public class PanierFragment extends Fragment implements PanierAdapter.OnArticleC
                     .setTitle("Passez à la caisse")
                     .setMessage("Passez à la caisse.")
                     .setPositiveButton("Oui", (dialog, which) -> {
-                        ServiceCommandes serviceCommandes = new ServiceCommandes(requireContext());
-                        double sousTotal = GestionnairePanier.getTotal();
-                        double frais = (sousTotal > 0) ? 5.00 : 0.00;
+                        double totalCalcule = calculerMontantTotal();
+                        double frais = (GestionnairePanier.getTotal() > 0) ? 5.00 : 0.00;
 
-                        serviceCommandes.passerCommandeAsync(idUtilisateur, articles, frais, utiliserPoints, new Callback<Long>() {
-                            @Override
-                            public void onSucces(Long idCommande) {
-                                if (!isAdded()) return;
-                                if (idCommande != null && idCommande != -1) {
-                                    Toast.makeText(getContext(), R.string.commande_validee, Toast.LENGTH_SHORT).show();
-                                    GestionnairePanier.viderPanier();
-                                    if (checkboxUtiliserPoints != null) {
-                                        checkboxUtiliserPoints.setChecked(false);
-                                    }
-                                    adapter.notifyDataSetChanged();
-                                    mettreAJourTotaux();
-
-                                    // Navigation vers le nouvel écran de suivi de commande
-                                    if (getParentFragmentManager() != null) {
-                                        getParentFragmentManager().beginTransaction()
-                                                .replace(R.id.fragment_container, SuiviCommandeFragment.newInstance(idCommande.intValue()))
-                                                .addToBackStack(null)
-                                                .commit();
-                                    }
-                                } else {
-                                    Toast.makeText(getContext(), R.string.erreur_commande, Toast.LENGTH_SHORT).show();
-                                }
-                            }
-
-                            @Override
-                            public void onErreur(String message) {
-                                if (!isAdded()) return;
-                                Toast.makeText(getContext(), message != null ? message : getString(R.string.erreur_commande), Toast.LENGTH_SHORT).show();
-                            }
-                        });
+                        // Naviguer vers PaiementFragment sans encore créer la commande ni vider le panier
+                        if (getParentFragmentManager() != null) {
+                            getParentFragmentManager().beginTransaction()
+                                    .replace(R.id.fragment_container, PaiementFragment.newInstance(totalCalcule, utiliserPoints, frais))
+                                    .addToBackStack(null)
+                                    .commit();
+                        }
                     })
                     .setNegativeButton("Non", null)
                     .show();
@@ -136,6 +109,26 @@ public class PanierFragment extends Fragment implements PanierAdapter.OnArticleC
     @Override
     public void onArticleChanged() {
         mettreAJourTotaux();
+    }
+
+    private double calculerMontantTotal() {
+        double sousTotal = GestionnairePanier.getTotal();
+        double fraisLivraison = (sousTotal > 0) ? 5.00 : 0.00;
+        double montantAvantRabais = sousTotal + fraisLivraison;
+
+        int pointsDisponibles = 0;
+        if (getContext() != null) {
+            ServiceUtilisateur serviceUtilisateur = new ServiceUtilisateur(getContext());
+            Utilisateur user = serviceUtilisateur.getUtilisateurConnecte();
+            if (user != null) {
+                pointsDisponibles = Math.max(0, user.getPoints());
+            }
+        }
+
+        double equivalentDollars = pointsDisponibles * Constantes.VALEUR_DOLLAR_PAR_POINT;
+        boolean utiliserPoints = checkboxUtiliserPoints != null && checkboxUtiliserPoints.isChecked();
+        double rabais = utiliserPoints ? Math.min(equivalentDollars, montantAvantRabais) : 0.0;
+        return Math.max(0.0, montantAvantRabais - rabais);
     }
 
     private void mettreAJourTotaux() {

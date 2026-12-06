@@ -135,8 +135,8 @@ public class SuiviCommandeFragment extends Fragment {
             demarrerSimulationAutomatique();
         }
 
-        // 2. Vérification réseau asynchrone si possible
-        if (idClient != null) {
+        // 2. Si la commande n'a pas été trouvée en local, vérifier depuis l'API
+        if (commandeCourante == null && idClient != null) {
             serviceCommandes.getCommandesUtilisateurAsync(idClient, new Callback<List<Commande>>() {
                 @Override
                 public void onSucces(List<Commande> resultat) {
@@ -145,19 +145,23 @@ public class SuiviCommandeFragment extends Fragment {
                         if (c.getId() == commandeId) {
                             commandeCourante = c;
                             afficherCommande(commandeCourante);
-                            break;
+                            demarrerSimulationAutomatique();
+                            return;
                         }
+                    }
+                    if (commandeCourante == null && isAdded()) {
+                        Toast.makeText(getContext(), R.string.commande_introuvable, Toast.LENGTH_SHORT).show();
                     }
                 }
 
                 @Override
                 public void onErreur(String message) {
-                    // Les données locales restent affichées
+                    if (commandeCourante == null && isAdded()) {
+                        Toast.makeText(getContext(), R.string.commande_introuvable, Toast.LENGTH_SHORT).show();
+                    }
                 }
             });
-        }
-
-        if (commandeCourante == null && isAdded()) {
+        } else if (commandeCourante == null && isAdded()) {
             Toast.makeText(getContext(), R.string.commande_introuvable, Toast.LENGTH_SHORT).show();
         }
     }

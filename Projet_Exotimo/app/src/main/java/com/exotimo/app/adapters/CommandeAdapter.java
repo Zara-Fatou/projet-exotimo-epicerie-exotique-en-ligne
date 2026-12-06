@@ -33,12 +33,13 @@ public class CommandeAdapter extends RecyclerView.Adapter<CommandeAdapter.Comman
     public void onBindViewHolder(@NonNull CommandeViewHolder holder, int position) {
         Commande commande = commandes.get(position);
 
-        holder.numeroCommande.setText("Commande #" + commande.getId());
+        holder.numeroCommande.setText(holder.itemView.getContext().getString(R.string.numero_commande_format, commande.getId()));
         holder.statutCommande.setText(commande.getStatut());
         holder.dateCommande.setText(commande.getDate());
 
         int nbArticles = commande.getArticles().size();
-        holder.resumeArticles.setText(nbArticles + (nbArticles > 1 ? " articles" : " article"));
+        int resIdArticles = nbArticles > 1 ? R.string.nb_articles_pluriel : R.string.nb_articles_singulier;
+        holder.resumeArticles.setText(holder.itemView.getContext().getString(resIdArticles, nbArticles));
         holder.totalCommande.setText(String.format(Locale.CANADA, "%.2f $", commande.getMontantPaye()));
     }
 

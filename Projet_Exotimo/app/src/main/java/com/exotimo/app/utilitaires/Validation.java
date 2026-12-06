@@ -60,4 +60,25 @@ public final class Validation {
         return longueur >= Constantes.LONGUEUR_MIN_MOT_DE_PASSE
                 && longueur <= Constantes.LONGUEUR_MAX_MOT_DE_PASSE;
     }
+
+    public static boolean estNumeroCarteValide(String numero) {
+        if (numero == null) return false;
+        String nettoye = numero.replaceAll("\\s+", "");
+        return nettoye.matches("^[0-9]{16}$");
+    }
+
+    public static boolean estDateExpirationValide(String dateExp) {
+        if (dateExp == null) return false;
+        String nettoye = dateExp.trim();
+        if (!nettoye.matches("^(0[1-9]|1[0-2])/[0-9]{2}$")) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean estCvvValide(String cvv) {
+        if (cvv == null) return false;
+        String nettoye = cvv.trim();
+        return nettoye.matches("^[0-9]{3}$");
+    }
 }

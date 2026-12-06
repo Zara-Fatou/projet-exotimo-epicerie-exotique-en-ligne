@@ -64,6 +64,8 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
             afficherPrixEtSelection(holder, produit, taillesSelectionnees[position]);
 
             View.OnClickListener choisirTaille = v -> {
+                int posActuelle = holder.getBindingAdapterPosition();
+                if (posActuelle == RecyclerView.NO_POSITION || posActuelle >= produits.size()) return;
                 String taille;
                 if (v.getId() == R.id.btn_taille_petit) {
                     taille = "Petit";
@@ -72,8 +74,8 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
                 } else {
                     taille = "Moyen";
                 }
-                taillesSelectionnees[position] = taille;
-                afficherPrixEtSelection(holder, produit, taille);
+                taillesSelectionnees[posActuelle] = taille;
+                afficherPrixEtSelection(holder, produits.get(posActuelle), taille);
             };
             holder.btnTaillePetit.setOnClickListener(choisirTaille);
             holder.btnTailleMoyen.setOnClickListener(choisirTaille);
@@ -84,12 +86,15 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
         }
 
         holder.btnAjouterPanier.setOnClickListener(v -> {
-            String taille = produit.estRepas() ? taillesSelectionnees[position] : null;
-            GestionnairePanier.ajouterProduit(produit, 1, taille);
+            int posActuelle = holder.getBindingAdapterPosition();
+            if (posActuelle == RecyclerView.NO_POSITION || posActuelle >= produits.size()) return;
+            Produit prodActuel = produits.get(posActuelle);
+            String taille = prodActuel.estRepas() ? taillesSelectionnees[posActuelle] : null;
+            GestionnairePanier.ajouterProduit(prodActuel, 1, taille);
 
-            String message = produit.estRepas()
-                    ? produit.getNom() + " (" + taille + ") ajouté au panier"
-                    : produit.getNom() + " ajouté au panier";
+            String message = prodActuel.estRepas()
+                    ? prodActuel.getNom() + " (" + taille + ") ajouté au panier"
+                    : prodActuel.getNom() + " ajouté au panier";
             Toast.makeText(v.getContext(), message, Toast.LENGTH_SHORT).show();
         });
 
@@ -99,8 +104,10 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
                 new GestionnaireGestes.Callback() {
                     @Override
                     public void onDoubleTap() {
-                        boolean zoomer = !zoomActif[position];
-                        zoomActif[position] = zoomer;
+                        int posActuelle = holder.getBindingAdapterPosition();
+                        if (posActuelle == RecyclerView.NO_POSITION || posActuelle >= zoomActif.length) return;
+                        boolean zoomer = !zoomActif[posActuelle];
+                        zoomActif[posActuelle] = zoomer;
                         int animation = zoomer ? R.anim.zoom_in : R.anim.zoom_out;
                         holder.imageProduit.startAnimation(
                                 AnimationUtils.loadAnimation(holder.imageProduit.getContext(), animation));
