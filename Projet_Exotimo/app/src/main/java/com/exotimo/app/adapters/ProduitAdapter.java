@@ -1,5 +1,6 @@
 package com.exotimo.app.adapters;
 
+import android.app.AlertDialog;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.exotimo.app.R;
 import com.exotimo.app.gestes.GestionnaireGestes;
 import com.exotimo.app.modeles.Produit;
+import com.exotimo.app.modeles.Repas;
 import com.exotimo.app.utilitaires.GestionnairePanier;
 
 import java.util.List;
@@ -60,6 +62,34 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
         holder.imageProduit.setScaleY(echelle);
 
         if (produit.estRepas()) {
+            String description = produit.getDescription();
+            if (description != null && !description.isEmpty()) {
+                holder.descriptionProduit.setVisibility(View.VISIBLE);
+                holder.descriptionProduit.setText(description);
+                View.OnClickListener afficherDetailRepas = v -> {
+                    int posActuelle = holder.getBindingAdapterPosition();
+                    if (posActuelle == RecyclerView.NO_POSITION || posActuelle >= produits.size()) return;
+                    Produit plat = produits.get(posActuelle);
+                    StringBuilder details = new StringBuilder(plat.getDescription());
+                    if (plat instanceof Repas) {
+                        int temps = ((Repas) plat).getTempsPreparationMinutes();
+                        details.append("\n\n")
+                                .append(v.getContext().getString(R.string.temps_preparation_format, temps));
+                    }
+                    new AlertDialog.Builder(v.getContext())
+                            .setTitle(plat.getNom())
+                            .setMessage(details.toString())
+                            .setPositiveButton(R.string.fermer, null)
+                            .show();
+                };
+                holder.descriptionProduit.setOnClickListener(afficherDetailRepas);
+                holder.nomProduit.setOnClickListener(afficherDetailRepas);
+            } else {
+                holder.descriptionProduit.setVisibility(View.GONE);
+                holder.descriptionProduit.setOnClickListener(null);
+                holder.nomProduit.setOnClickListener(null);
+            }
+
             holder.ligneTaille.setVisibility(View.VISIBLE);
             afficherPrixEtSelection(holder, produit, taillesSelectionnees[position]);
 
@@ -81,6 +111,9 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
             holder.btnTailleMoyen.setOnClickListener(choisirTaille);
             holder.btnTailleGrand.setOnClickListener(choisirTaille);
         } else {
+            holder.descriptionProduit.setVisibility(View.GONE);
+            holder.descriptionProduit.setOnClickListener(null);
+            holder.nomProduit.setOnClickListener(null);
             holder.ligneTaille.setVisibility(View.GONE);
             holder.prixProduit.setText(String.format(Locale.CANADA, "%.2f $", produit.getPrixBase()));
         }
@@ -145,6 +178,7 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
 
         ImageView imageProduit;
         TextView nomProduit;
+        TextView descriptionProduit;
         TextView prixProduit;
         Button btnAjouterPanier;
         View ligneTaille;
@@ -156,6 +190,7 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ProduitV
             super(itemView);
             imageProduit = itemView.findViewById(R.id.image_produit);
             nomProduit = itemView.findViewById(R.id.nom_produit);
+            descriptionProduit = itemView.findViewById(R.id.description_produit);
             prixProduit = itemView.findViewById(R.id.prix_produit);
             btnAjouterPanier = itemView.findViewById(R.id.btn_ajouter_panier);
             ligneTaille = itemView.findViewById(R.id.ligne_taille);

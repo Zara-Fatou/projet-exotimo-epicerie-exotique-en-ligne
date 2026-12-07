@@ -53,7 +53,8 @@ public class DataBaseManager extends SQLiteOpenHelper {
                 DataBaseConfig.COL_PROD_IMAGE_RES_ID + " INTEGER, " +
                 DataBaseConfig.COL_PROD_CATEGORIE + " TEXT NOT NULL, " +
                 DataBaseConfig.COL_PROD_UNITE + " TEXT, " +
-                DataBaseConfig.COL_PROD_TEMPS_PREPARATION + " INTEGER)");
+                DataBaseConfig.COL_PROD_TEMPS_PREPARATION + " INTEGER, " +
+                DataBaseConfig.COL_PROD_DESCRIPTION + " TEXT)");
 
         db.execSQL("CREATE TABLE " + DataBaseConfig.TABLE_COMMANDES + " (" +
                 DataBaseConfig.COL_CMD_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -80,6 +81,17 @@ public class DataBaseManager extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        if (oldVersion == 2 && newVersion == 3) {
+            db.execSQL("ALTER TABLE " + DataBaseConfig.TABLE_PRODUITS + " ADD COLUMN " +
+                    DataBaseConfig.COL_PROD_DESCRIPTION + " TEXT");
+            for (Produit plat : DonneesDemo.creerCatalogueRestaurant()) {
+                ContentValues values = new ContentValues();
+                values.put(DataBaseConfig.COL_PROD_DESCRIPTION, plat.getDescription());
+                db.update(DataBaseConfig.TABLE_PRODUITS, values,
+                        DataBaseConfig.COL_PROD_NOM + "=?", new String[]{plat.getNom()});
+            }
+            return;
+        }
         db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_ARTICLES_COMMANDE);
         db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_COMMANDES);
         db.execSQL("DROP TABLE IF EXISTS " + DataBaseConfig.TABLE_PRODUITS);
@@ -207,6 +219,7 @@ public class DataBaseManager extends SQLiteOpenHelper {
         values.put(DataBaseConfig.COL_PROD_PRIX_BASE, produit.getPrixBase());
         values.put(DataBaseConfig.COL_PROD_IMAGE_RES_ID, produit.getImageResId());
         values.put(DataBaseConfig.COL_PROD_CATEGORIE, produit.getCategorie());
+        values.put(DataBaseConfig.COL_PROD_DESCRIPTION, produit.getDescription());
 
         if (produit instanceof Epicerie) {
             values.put(DataBaseConfig.COL_PROD_UNITE, ((Epicerie) produit).getUnite());
@@ -253,9 +266,12 @@ public class DataBaseManager extends SQLiteOpenHelper {
         int imageResId = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_IMAGE_RES_ID));
         String categorie = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_CATEGORIE));
 
+        int descIndex = cursor.getColumnIndex(DataBaseConfig.COL_PROD_DESCRIPTION);
+        String description = (descIndex >= 0 && !cursor.isNull(descIndex)) ? cursor.getString(descIndex) : "";
+
         if (Produit.CATEGORIE_REPAS.equals(categorie)) {
             int temps = cursor.getInt(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_TEMPS_PREPARATION));
-            return new Repas(id, nom, prixBase, imageResId, temps);
+            return new Repas(id, nom, prixBase, imageResId, temps, description);
         } else {
             String unite = cursor.getString(cursor.getColumnIndexOrThrow(DataBaseConfig.COL_PROD_UNITE));
             return new Epicerie(id, nom, prixBase, imageResId, unite);

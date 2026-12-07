@@ -9,6 +9,7 @@ import com.exotimo.app.modeles.Repas;
 import com.exotimo.app.reseau.ApiClient;
 import com.exotimo.app.reseau.Callback;
 import com.exotimo.app.reseau.ImageMapper;
+import com.exotimo.app.utilitaires.DonneesDemo;
 import com.exotimo.app.utilitaires.TypeService;
 
 import org.json.JSONArray;
@@ -124,6 +125,7 @@ public class ServiceProduits {
         double prix = json.optDouble("prix", json.optDouble("prix_base", 0.0));
         String rawImage = json.optString("image", "");
         String rawCategorie = json.optString("categorie", "").toLowerCase(Locale.ROOT);
+        String description = json.optString("description", "").trim();
 
         boolean estRepas = rawCategorie.contains("repas") || rawCategorie.contains("plat") || rawCategorie.contains("resto");
         String categorieNorm = estRepas ? Produit.CATEGORIE_REPAS : Produit.CATEGORIE_EPICERIE;
@@ -132,11 +134,23 @@ public class ServiceProduits {
 
         if (estRepas) {
             int tempsPreparation = json.optInt("temps_preparation", 25);
-            return new Repas(id, nom, prix, imageResId, tempsPreparation);
+            if (description.isEmpty()) {
+                description = trouverDescriptionParDefaut(nom);
+            }
+            return new Repas(id, nom, prix, imageResId, tempsPreparation, description);
         } else {
             String unite = json.optString("unite", "kg");
             return new Epicerie(id, nom, prix, imageResId, unite);
         }
+    }
+
+    private String trouverDescriptionParDefaut(String nomPlat) {
+        for (Produit plat : DonneesDemo.creerCatalogueRestaurant()) {
+            if (plat.getNom().equalsIgnoreCase(nomPlat)) {
+                return plat.getDescription();
+            }
+        }
+        return "";
     }
 
     private void chargerCatalogueLocal(String categorieLocale, Callback<List<Produit>> callback) {

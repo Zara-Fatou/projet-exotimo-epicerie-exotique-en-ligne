@@ -28,6 +28,17 @@
         android:maxLines="2"
         android:ellipsize="end" />
 
+    <TextView
+        android:id="@+id/description_produit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/texte_secondaire"
+        android:textSize="12sp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:visibility="gone" />
+
     <!-- Sélecteur de taille pour les plats -->
     <LinearLayout
         android:id="@+id/ligne_taille"

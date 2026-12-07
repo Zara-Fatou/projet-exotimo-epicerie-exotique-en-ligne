@@ -86,7 +86,7 @@ public class PanierFragment extends Fragment implements PanierAdapter.OnArticleC
 
             new AlertDialog.Builder(requireContext())
                     .setTitle("Passez à la caisse")
-                    .setMessage("Passez à la caisse.")
+                    .setMessage(R.string.message_passer_caisse)
                     .setPositiveButton("Oui", (dialog, which) -> {
                         double totalCalcule = calculerMontantTotal();
                         double frais = (GestionnairePanier.getTotal() > 0) ? 5.00 : 0.00;

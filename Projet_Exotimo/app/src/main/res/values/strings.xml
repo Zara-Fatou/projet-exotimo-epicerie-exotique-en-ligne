@@ -83,4 +83,6 @@
     <string name="erreur_expiration">Date d\'expiration invalide (format MM/AA requis)</string>
     <string name="erreur_cvv">Code CVV invalide (3 chiffres requis)</string>
     <string name="paiement_reussi">Paiement accepté ! Commande validée.</string>
+    <string name="temps_preparation_format">Prêt en %1$d min</string>
+    <string name="message_passer_caisse">Passez à la caisse pour paiement par Carte….</string>
 </resources>

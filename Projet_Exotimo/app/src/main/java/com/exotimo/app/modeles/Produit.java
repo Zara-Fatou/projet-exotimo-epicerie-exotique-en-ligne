@@ -12,14 +12,19 @@ public class Produit {
     private final double prixBase;
     private final int imageResId;
     private final String categorie;
+    private final String description;
 
     public Produit(int id, String nom, double prixBase, int imageResId, String categorie) {
+        this(id, nom, prixBase, imageResId, categorie, "");
+    }
 
+    public Produit(int id, String nom, double prixBase, int imageResId, String categorie, String description) {
         this.id = id;
         this.nom = nom;
         this.prixBase = prixBase;
         this.imageResId = imageResId;
         this.categorie = categorie;
+        this.description = description != null ? description : "";
     }
 
 
@@ -42,6 +47,10 @@ public class Produit {
 
     public String getCategorie() {
         return categorie;
+    }
+
+    public String getDescription() {
+        return description;
     }
     public boolean estRepas() {
         return CATEGORIE_REPAS.equals(categorie);

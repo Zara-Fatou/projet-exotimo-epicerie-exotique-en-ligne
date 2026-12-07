@@ -5,7 +5,11 @@ public class Repas extends Produit {
     private final int tempsPreparationMinutes;
 
     public Repas(int id, String nom, double prixBase, int imageResId, int tempsPreparationMinutes) {
-        super(id, nom, prixBase, imageResId, Produit.CATEGORIE_REPAS);
+        this(id, nom, prixBase, imageResId, tempsPreparationMinutes, "");
+    }
+
+    public Repas(int id, String nom, double prixBase, int imageResId, int tempsPreparationMinutes, String description) {
+        super(id, nom, prixBase, imageResId, Produit.CATEGORIE_REPAS, description);
         this.tempsPreparationMinutes = tempsPreparationMinutes;
     }
 

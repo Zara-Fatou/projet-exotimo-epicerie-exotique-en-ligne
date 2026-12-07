@@ -37,4 +37,13 @@ public class ProduitTest {
         assertEquals(3.50, epicerie.getPrixParTaille("Grand"), 0.001);
         assertEquals(3.50, epicerie.getPrixParTaille(null), 0.001);
     }
+
+    @Test
+    public void testDescriptionRepas() {
+        Repas repas = new Repas(3, "Ndole", 18.99, 0, 30, "Feuilles de ndolé aux arachides et crevettes.");
+        assertEquals("Feuilles de ndolé aux arachides et crevettes.", repas.getDescription());
+
+        Repas sansDesc = new Repas(4, "Sushi", 18.49, 0, 30);
+        assertEquals("", sansDesc.getDescription());
+    }
 }

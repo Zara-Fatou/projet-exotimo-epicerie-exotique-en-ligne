@@ -21,7 +21,7 @@ switch ($methode) {
         if (isset($_GET['id'])) {
             // Un seul client
             $id = intval($_GET['id']);
-            $stmt = $conn->prepare("SELECT id, nom, email, telephone, adresse, date_inscription FROM utilisateurs WHERE id = ?");
+            $stmt = $conn->prepare("SELECT id, nom, email, telephone, adresse FROM utilisateurs WHERE id = ?");
             $stmt->bind_param("i", $id);
             $stmt->execute();
             $resultat = $stmt->get_result();
@@ -35,7 +35,7 @@ switch ($methode) {
             $stmt->close();
         } else {
             // Tous les clients
-            $resultat = $conn->query("SELECT id, nom, email, telephone, adresse, date_inscription FROM utilisateurs ORDER BY id DESC");
+            $resultat = $conn->query("SELECT id, nom, email, telephone, adresse FROM utilisateurs ORDER BY id DESC");
             $clients = [];
             while ($ligne = $resultat->fetch_assoc()) {
                 $clients[] = $ligne;
