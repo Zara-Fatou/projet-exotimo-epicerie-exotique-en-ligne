@@ -87,7 +87,7 @@ public class LoginFragment extends Fragment {
 
                         getParentFragmentManager()
                                 .beginTransaction()
-                                .replace(R.id.fragment_container, new ChoixServiceFragment())
+                                .replace(R.id.fragment_container, new HomeFragment())
                                 .commit();
                     } else {
                         Toast.makeText(requireContext(), "Email ou mot de passe incorrect", Toast.LENGTH_SHORT).show();

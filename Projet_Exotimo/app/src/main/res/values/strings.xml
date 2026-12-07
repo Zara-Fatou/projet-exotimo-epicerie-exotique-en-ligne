@@ -85,4 +85,10 @@
     <string name="paiement_reussi">Paiement accepté ! Commande validée.</string>
     <string name="temps_preparation_format">Prêt en %1$d min</string>
     <string name="message_passer_caisse">Passez à la caisse pour paiement par Carte….</string>
+    <string name="voir_le_catalogue">Voir le catalogue</string>
+    <string name="voir_le_menu">Voir le menu</string>
+    <string name="bienvenue_utilisateur">Bienvenue, %1$s !</string>
+    <string name="bienvenue_generique">Bienvenue !</string>
+    <string name="adresse_exotimo">123 Rue Principale, Québec, QC G1V 2M2</string>
+    <string name="telephone_exotimo">Téléphone : 418-555-1234</string>
 </resources>

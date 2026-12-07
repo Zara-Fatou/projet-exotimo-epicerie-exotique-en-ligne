@@ -79,15 +79,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }
 
         if (savedInstanceState == null){
-            if (GestionnaireSession.estConnecte()) {
-                getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new ChoixServiceFragment())
-                        .commit();
-            } else {
-                getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new HomeFragment())
-                        .commit();
-            }
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, new HomeFragment())
+                    .commit();
             navView.setCheckedItem(R.id.nav_accueil);
         }
 
