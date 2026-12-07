@@ -84,7 +84,7 @@ public class HomeFragment extends Fragment {
             btnVoirMenu.setOnClickListener(v -> {
                 getParentFragmentManager()
                         .beginTransaction()
-                        .replace(R.id.fragment_container, new CatalogueFragment())
+                        .replace(R.id.fragment_container, new ChoixServiceFragment())
                         .addToBackStack(null)
                         .commit();
             });
