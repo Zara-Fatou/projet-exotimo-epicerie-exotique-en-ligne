@@ -23,7 +23,7 @@ Exotimo, c'est une épicerie et un petit resto exotique où tu peux te connecter
 
 ## Installer l'app
 
-Télécharge `app-debug.apk` dans la section [Releases](../../releases) de ce dépôt et installe-le sur un téléphone Android (il faut autoriser les sources inconnues dans les paramètres du téléphone).
+Télécharge `app-debug.apk` dans la section [Releases (v1.0)](https://github.com/Zara-Fatou/projet-exotimo-epicerie-exotique-en-ligne/releases/tag/v1.0) de ce dépôt et installe-le sur un téléphone Android (il faut autoriser les sources inconnues dans les paramètres du téléphone).
 
 ## Auteure
 
